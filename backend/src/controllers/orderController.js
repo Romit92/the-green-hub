@@ -1,0 +1,164 @@
+const Order = require('../models/Order');
+const Cart = require('../models/Cart');
+const CartService = require('../services/cartService');
+const ApiResponse = require('../utils/apiResponse');
+const { ORDER_STATUSES, PAYMENT_METHODS } = require('../utils/constants');
+
+// @desc Create order from cart
+// @route POST /api/orders
+const createOrder = async (req, res, next) => {
+  try {
+    const userId = req.user ? req.user.id : null;
+    const guestId = req.headers['x-guest-id'] || req.body.guestId || 'guest_default';
+    const { deliveryAddress, paymentMethod = PAYMENT_METHODS.UPI } = req.body;
+
+    if (!deliveryAddress || !deliveryAddress.formattedAddress) {
+      return ApiResponse.error(res, 'Please provide delivery address details', 400);
+    }
+
+    // Retrieve active cart
+    const cart = userId ? await Cart.findOne({ user: userId }) : await Cart.findOne({ guestId });
+    if (!cart || !cart.items || cart.items.length === 0) {
+      return ApiResponse.error(res, 'Cannot place order with an empty cart', 400);
+    }
+
+    // CRITICAL: Calculate totals on the server. Never trust client totals.
+    const totals = CartService.calculateTotals(cart);
+
+    // Generate unique order number (e.g. TGH-84920)
+    const randomNum = Math.floor(10000 + Math.random() * 90000);
+    const orderNumber = `TGH-${randomNum}`;
+
+    const orderItems = cart.items.map((item) => ({
+      productId: item.productId,
+      name: item.name,
+      thumbnail: item.thumbnail,
+      quantity: item.quantity,
+      unit: item.unit,
+      unitPriceINR: item.unitPriceINR,
+      totalPriceINR: item.unitPriceINR * item.quantity
+    }));
+
+    const itemsSummary = cart.items.map((it) => `${it.quantity}x ${it.name} (${it.unit})`).join('; ');
+    const itemsCount = cart.items.reduce((sum, it) => sum + it.quantity, 0);
+
+    const order = await Order.create({
+      orderNumber,
+      user: userId,
+      guestId,
+      items: orderItems,
+      itemsSummary,
+      itemsCount,
+      subtotalINR: totals.subtotalINR,
+      productSavingsINR: totals.productSavingsINR,
+      deliveryFeeINR: totals.deliveryFeeINR,
+      coldChainFeeINR: totals.coldChainFeeINR,
+      tipINR: totals.tipINR,
+      couponCode: totals.couponCode,
+      couponDiscountINR: totals.couponDiscountINR,
+      bottleReturnCreditINR: totals.bottleReturnCreditINR,
+      totalINR: totals.totalINR,
+      currency: 'INR',
+      orderStatus: ORDER_STATUSES.OUT_FOR_DELIVERY,
+      estimatedDeliveryTime: '11 mins (4:45 PM)',
+      deliveryAddress: {
+        name: deliveryAddress.name || 'Ananya Sharma',
+        phone: deliveryAddress.phone || '+91 98450 12345',
+        formattedAddress: deliveryAddress.formattedAddress,
+        city: deliveryAddress.city || 'Bengaluru',
+        pincode: deliveryAddress.pincode || '560038'
+      },
+      paymentMethod,
+      paymentStatus: 'paid',
+      courier: {
+        name: 'Ramesh S.',
+        rating: 4.9,
+        phone: '+91 98450 99881',
+        vehicleType: 'Electric Scooter (EV)'
+      },
+      verificationPin: '8492'
+    });
+
+    // Clear cart after placing order
+    cart.items = [];
+    cart.appliedCoupon = null;
+    await cart.save();
+
+    return ApiResponse.success(res, order, 'Order placed successfully! Delivery in ~11 mins', 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Get all orders
+// @route GET /api/orders
+const getOrders = async (req, res, next) => {
+  try {
+    const userId = req.user ? req.user.id : null;
+    const guestId = req.headers['x-guest-id'] || req.query.guestId || 'guest_default';
+
+    const query = userId ? { user: userId } : { guestId };
+    const orders = await Order.find(query).sort({ createdAt: -1 });
+
+    return ApiResponse.success(res, orders, 'Orders fetched successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Get order details by orderNumber or id
+// @route GET /api/orders/:orderNumber
+const getOrderById = async (req, res, next) => {
+  try {
+    const param = req.params.orderNumber;
+    const isObjectId = param.match(/^[0-9a-fA-F]{24}$/);
+
+    const order = await Order.findOne({
+      $or: [{ orderNumber: param }, ...(isObjectId ? [{ _id: param }] : [])]
+    });
+
+    if (!order) {
+      return ApiResponse.error(res, 'Order not found', 404);
+    }
+
+    return ApiResponse.success(res, order, 'Order details fetched');
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Update order status
+// @route PATCH /api/orders/:orderNumber/status
+const updateOrderStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body;
+    if (!status || !Object.values(ORDER_STATUSES).includes(status)) {
+      return ApiResponse.error(
+        res,
+        `Invalid status. Valid values: ${Object.values(ORDER_STATUSES).join(', ')}`,
+        400
+      );
+    }
+
+    const order = await Order.findOneAndUpdate(
+      { orderNumber: req.params.orderNumber },
+      { orderStatus: status },
+      { new: true }
+    );
+
+    if (!order) {
+      return ApiResponse.error(res, 'Order not found', 404);
+    }
+
+    return ApiResponse.success(res, order, `Order status updated to ${status}`);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  createOrder,
+  getOrders,
+  getOrderById,
+  updateOrderStatus
+};

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenly | 100% Pure Vegetarian Grocery & Daily Essentials</title>
+  <meta name="description" content="Shop 100% pure vegetarian groceries, farm-fresh vegetables, organic A2 milk, whole wheat flour, and artisanal daily essentials delivered in 15 minutes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-content">
+      <span><i class="fa-solid fa-leaf"></i> 100% Pure Vegetarian Certified</span>
+      <span class="dot">•</span>
+      <span><i class="fa-solid fa-bolt"></i> Delivered Chilled in 15 Minutes</span>
+      <span class="dot">•</span>
+      <span><i class="fa-solid fa-ticket"></i> Use Code <strong>GREENFIRST</strong> for ₹50 OFF</span>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" id="brandLogo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-seedling"></i>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Greenly</span>
+          <span class="brand-tag">Pure Veg Grocery</span>
+        </div>
+      </a>
+
+      <!-- Location Selector -->
+      <div class="location-pill" id="locationSelector">
+        <i class="fa-solid fa-location-dot loc-icon"></i>
+        <div class="loc-text">
+          <span class="loc-title">Deliver to <strong>Home</strong></span>
+          <span class="loc-address">Indiranagar, Bengaluru - 560038</span>
+        </div>
+        <i class="fa-solid fa-chevron-down caret-icon"></i>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, A2 ghee, chakki atta..." autocomplete="off">
+        <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Right Nav Action Controls -->
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="vegBadgeBtn" title="100% Pure Vegetarian">
+          <span class="veg-symbol"><span class="veg-dot"></span></span>
+          <span class="veg-text">Pure Veg</span>
+        </button>
+
+        <button class="nav-action-btn" id="ordersHistoryBtn">
+          <i class="fa-solid fa-receipt"></i>
+          <span>My Orders</span>
+        </button>
+
+        <button class="cart-trigger-btn" id="cartTriggerBtn">
+          <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-badge-count" id="cartBadgeCount">0</span>
+          </div>
+          <div class="cart-total-info">
+            <span class="cart-label">My Cart</span>
+            <span class="cart-total-price" id="cartTotalPrice">₹0</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+    
+    <!-- Hero Banner Carousel -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-chip"><i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest</span>
+          <h1 class="hero-title">Pure Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
+          <p class="hero-desc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.</p>
+          <div class="hero-features">
+            <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> 15-Min Express Delivery</div>
+            <div class="feature-item"><i class="fa-solid fa-recycle"></i> ₹20 Glass Bottle Return Credit</div>
+            <div class="feature-item"><i class="fa-solid fa-snowflake"></i> Chilled Supply Chain</div>
+          </div>
+        </div>
+        <div class="hero-promo-badge">
+          <div class="promo-circle">
+            <span class="promo-discount">₹50 OFF</span>
+            <span class="promo-code-text">CODE: GREENFIRST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Explore Categories</h2>
+          <p class="section-subtitle">Handpicked 100% vegetarian daily necessities</p>
+        </div>
+        <button class="view-all-btn" id="resetCategoryFilterBtn">
+          Show All Items <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Categories Pills Scrollbar -->
+      <div class="category-pills-bar" id="categoryPillsBar">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Filter & Sort Bar -->
+    <section class="toolbar-section">
+      <div class="toolbar-container">
+        <div class="active-filter-label" id="activeFilterLabel">
+          Showing <strong id="productCount">0</strong> Fresh Vegetarian Products
+        </div>
+
+        <div class="toolbar-controls">
+          <!-- Subcategory Filter Pills -->
+          <div class="subcat-pills-bar" id="subcatPillsBar" style="display: none;"></div>
+
+          <!-- Sort Select -->
+          <div class="sort-wrapper">
+            <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort By:</label>
+            <select id="sortSelect">
+              <option value="default">Relevance & Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="products-section">
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-products-state" id="emptyProductsState" style="display: none;">
+        <i class="fa-solid fa-basket-shopping-slash empty-icon"></i>
+        <h3>No matching vegetarian products found</h3>
+        <p>Try searching for another keyword or selecting a different category.</p>
+        <button class="btn-primary" id="clearFiltersBtn">Reset All Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer Overlay & Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <i class="fa-solid fa-bag-shopping drawer-icon"></i>
+        <div>
+          <h3>Your Pure Veg Basket</h3>
+          <span class="drawer-subtitle" id="drawerItemCount">0 items</span>
+        </div>
+      </div>
+      <button class="close-drawer-btn" id="closeCartBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="delivery-progress-card" id="deliveryProgressCard">
+      <div class="progress-text" id="progressText">Add items to get FREE Delivery!</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List Container -->
+    <div class="drawer-body">
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <!-- Empty Cart View -->
+      <div class="empty-cart-view" id="emptyCartView">
+        <div class="empty-cart-illustration">🌱</div>
+        <h4>Your basket is empty</h4>
+        <p>Explore farm-fresh produce and daily dairy essentials to build your basket.</p>
+        <button class="btn-primary" id="startShoppingBtn">Start Shopping</button>
+      </div>
+
+      <!-- Bottle Recycling & Special Instructions (When Cart Non-Empty) -->
+      <div class="cart-extras-section" id="cartExtrasSection">
+        <!-- Glass Bottle Return Incentive -->
+        <div class="recycle-incentive-card">
+          <label class="recycle-checkbox-label">
+            <input type="checkbox" id="recycleBottlesCheckbox">
+            <div class="checkbox-custom"></div>
+            <div class="recycle-info">
+              <span class="recycle-title"><i class="fa-solid fa-recycle"></i> Return Glass Milk Bottles</span>
+              <span class="recycle-desc">Hand over empty glass bottles to courier for <strong>₹20 Instant Credit</strong></span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Coupon Code Promo Box -->
+        <div class="promo-box">
+          <div class="promo-input-wrapper">
+            <i class="fa-solid fa-ticket promo-icon"></i>
+            <input type="text" id="couponInput" placeholder="Enter Promo Code (Try: GREENFIRST)" uppercase>
+            <button class="btn-apply-coupon" id="applyCouponBtn">Apply</button>
+          </div>
+          <div class="applied-coupon-badge" id="appliedCouponBadge" style="display: none;">
+            <span><i class="fa-solid fa-circle-check"></i> Code <strong>GREENFIRST</strong> applied (₹50 OFF)</span>
+            <button class="remove-coupon-btn" id="removeCouponBtn"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Delivery Partner Tip -->
+        <div class="tip-section">
+          <div class="tip-header">
+            <span><i class="fa-solid fa-hand-holding-heart"></i> Delivery Partner Tip</span>
+            <span class="tip-sub">100% goes to driver</span>
+          </div>
+          <div class="tip-options">
+            <button class="tip-btn" data-tip="10">₹10</button>
+            <button class="tip-btn active" data-tip="20">₹20</button>
+            <button class="tip-btn" data-tip="30">₹30</button>
+            <button class="tip-btn" data-tip="50">₹50</button>
+          </div>
+        </div>
+
+        <!-- Bill Summary Card -->
+        <div class="bill-summary-card">
+          <h4>Bill Details</h4>
+          <div class="bill-row">
+            <span>Item Total (MRP)</span>
+            <span id="billMrpTotal">₹0</span>
+          </div>
+          <div class="bill-row green-text">
+            <span>Product Discount</span>
+            <span id="billDiscountTotal">-₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Fee</span>
+            <span id="billDeliveryFee">₹25</span>
+          </div>
+          <div class="bill-row">
+            <span>Cold-Chain Packaging</span>
+            <span>₹4</span>
+          </div>
+          <div class="bill-row green-text" id="billBottleReturnRow" style="display: none;">
+            <span>Bottle Return Credit</span>
+            <span>-₹20</span>
+          </div>
+          <div class="bill-row green-text" id="billCouponRow" style="display: none;">
+            <span>Promo Coupon (GREENFIRST)</span>
+            <span>-₹50</span>
+          </div>
+          <div class="bill-row" id="billTipRow">
+            <span>Delivery Tip</span>
+            <span id="billTipVal">₹20</span>
+          </div>
+          <div class="bill-row total-row">
+            <span>To Pay</span>
+            <span class="grand-total-price" id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Checkout CTA -->
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="footer-delivery-address">
+        <i class="fa-solid fa-house"></i>
+        <span>Delivering to <strong>Indiranagar, Bengaluru</strong></span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">
+        <span>Proceed to Pay</span>
+        <span class="checkout-amount" id="checkoutAmount">₹0 <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Order Success Modal -->
+  <div class="modal-overlay" id="orderModalOverlay">
+    <div class="modal-card">
+      <div class="modal-success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p class="order-num-text">Order ID: <strong id="modalOrderNum">#GRN-84920</strong></p>
+      
+      <!-- Order Status Timeline -->
+      <div class="order-timeline">
+        <div class="timeline-step completed">
+          <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+          <div class="step-details">
+            <strong>Order Received</strong>
+            <span>Items verified 100% Vegetarian</span>
+          </div>
+        </div>
+        <div class="timeline-step active">
+          <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+          <div class="step-details">
+            <strong>Packing at Dark Store</strong>
+            <span>Cold-chain packed at 4°C</span>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+          <div class="step-details">
+            <strong>Out for Express Delivery</strong>
+            <span>Estimated in 12 mins</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-summary-box">
+        <div class="summary-line">
+          <span>Items Ordered:</span>
+          <strong id="modalItemCount">3 items</strong>
+        </div>
+        <div class="summary-line">
+          <span>Total Paid:</span>
+          <strong id="modalTotalPaid">₹294</strong>
+        </div>
+        <div class="summary-line">
+          <span>Payment Method:</span>
+          <strong>UPI / Pay on Delivery</strong>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="closeModalBtn">Back to Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

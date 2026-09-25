@@ -1,0 +1,53 @@
+const Address = require('../models/Address');
+const ApiResponse = require('../utils/apiResponse');
+
+// @desc Get saved addresses
+// @route GET /api/addresses
+const getAddresses = async (req, res, next) => {
+  try {
+    const userId = req.user ? req.user.id : null;
+    const query = userId ? { user: userId } : {};
+
+    let addresses = await Address.find(query);
+    if (addresses.length === 0) {
+      // Provide default fallback address
+      const defaultAddr = await Address.create({
+        user: userId,
+        name: 'Ananya Sharma',
+        phone: '+91 98450 12345',
+        house: 'Flat 402, Sunrise Apartments',
+        street: '12th Main Road, Indiranagar',
+        landmark: 'Near Metro Station',
+        city: 'Bengaluru',
+        state: 'Karnataka',
+        pincode: '560038',
+        addressType: 'Home',
+        isDefault: true
+      });
+      addresses = [defaultAddr];
+    }
+
+    return ApiResponse.success(res, addresses, 'Addresses fetched successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Add new delivery address
+// @route POST /api/addresses
+const addAddress = async (req, res, next) => {
+  try {
+    const userId = req.user ? req.user.id : null;
+    const addressData = { ...req.body, user: userId };
+
+    const address = await Address.create(addressData);
+    return ApiResponse.success(res, address, 'Address added successfully', 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  getAddresses,
+  addAddress
+};
