@@ -1524,6 +1524,246 @@ body {
   to { transform: translateX(0); opacity: 1; }
 }
 
+/* Address Modal Styles */
+.address-modal-card {
+  max-width: 580px;
+  width: 90%;
+  padding: 28px;
+  background: rgba(14, 28, 20, 0.96);
+  border: 1px solid var(--border-emerald);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(16, 185, 129, 0.15);
+}
+
+.address-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.address-modal-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.address-modal-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.address-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+
+.address-card-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.address-card-item:hover {
+  border-color: var(--border-emerald);
+  background: var(--bg-card-hover);
+}
+
+.address-card-item.selected {
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.1);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.addr-card-left {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.addr-type-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.address-card-item.selected .addr-type-icon {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.addr-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.addr-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addr-label {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.addr-badge-active {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--primary);
+  color: #0b150f;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+.addr-name-phone {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.addr-full-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.addr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-icon-action {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: var(--transition-fast);
+}
+
+.btn-icon-action:hover {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--primary-light);
+  border-color: var(--border-emerald);
+}
+
+.btn-add-new-addr {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Address Form */
+#addressForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.addr-type-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.addr-type-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+
+.addr-type-btn.active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 768px) {
   .hero-card {
@@ -1551,5 +1791,9 @@ body {
   }
   .product-img-wrapper {
     height: 130px;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 10px;
   }
 }

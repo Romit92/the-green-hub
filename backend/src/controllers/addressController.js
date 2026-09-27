@@ -38,8 +38,10 @@ const getAddresses = async (req, res, next) => {
 const addAddress = async (req, res, next) => {
   try {
     const userId = req.user ? req.user.id : null;
+    if (req.body.isDefault) {
+      await Address.updateMany({ user: userId }, { isDefault: false });
+    }
     const addressData = { ...req.body, user: userId };
-
     const address = await Address.create(addressData);
     return ApiResponse.success(res, address, 'Address added successfully', 201);
   } catch (error) {
@@ -47,7 +49,40 @@ const addAddress = async (req, res, next) => {
   }
 };
 
+// @desc Update existing address
+// @route PUT /api/addresses/:id
+const updateAddress = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (req.body.isDefault) {
+      const userId = req.user ? req.user.id : null;
+      await Address.updateMany({ user: userId }, { isDefault: false });
+    }
+    const updated = await Address.findByIdAndUpdate(id, req.body, { new: true, runValidators: true });
+    if (!updated) {
+      return ApiResponse.error(res, 'Address not found', 404);
+    }
+    return ApiResponse.success(res, updated, 'Address updated successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc Delete address
+// @route DELETE /api/addresses/:id
+const deleteAddress = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    await Address.findByIdAndDelete(id);
+    return ApiResponse.success(res, null, 'Address deleted successfully');
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAddresses,
-  addAddress
+  addAddress,
+  updateAddress,
+  deleteAddress
 };

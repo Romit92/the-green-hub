@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = {
     categories: [],
     products: [],
+    addresses: [],
+    selectedAddress: null,
     selectedCategoryId: 'all',
     selectedSubcategory: 'all',
     searchQuery: '',
@@ -35,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // DOM Element References
+  const locationSelector = document.getElementById('locationSelector');
   const categoryPillsBar = document.getElementById('categoryPillsBar');
   const subcatPillsBar = document.getElementById('subcatPillsBar');
   const productsGrid = document.getElementById('productsGrid');
@@ -45,6 +48,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const productCount = document.getElementById('productCount');
   const resetCategoryFilterBtn = document.getElementById('resetCategoryFilterBtn');
   const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+
+  // Address Modal & Form DOM
+  const addressModalOverlay = document.getElementById('addressModalOverlay');
+  const closeAddressModalBtn = document.getElementById('closeAddressModalBtn');
+  const addressListView = document.getElementById('addressListView');
+  const addressCardsList = document.getElementById('addressCardsList');
+  const showAddAddressFormBtn = document.getElementById('showAddAddressFormBtn');
+  const addressForm = document.getElementById('addressForm');
+  const addrFormId = document.getElementById('addrFormId');
+  const addrName = document.getElementById('addrName');
+  const addrPhone = document.getElementById('addrPhone');
+  const addrHouse = document.getElementById('addrHouse');
+  const addrStreet = document.getElementById('addrStreet');
+  const addrCity = document.getElementById('addrCity');
+  const addrPincode = document.getElementById('addrPincode');
+  const cancelAddrFormBtn = document.getElementById('cancelAddrFormBtn');
+  let selectedAddrType = 'Home';
   
   // Cart & Drawer DOM
   const cartTriggerBtn = document.getElementById('cartTriggerBtn');
@@ -120,8 +140,247 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize App Data
   async function initApp() {
-    await Promise.all([loadCategories(), loadProducts(), loadCart()]);
+    await Promise.all([loadCategories(), loadProducts(), loadCart(), loadAddresses()]);
     setupEventListeners();
+  }
+
+  // Address State & Functions
+  async function loadAddresses() {
+    const res = await fetchAPI('/api/addresses');
+    if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
+      state.addresses = res.data;
+    } else {
+      // Default fallback if empty
+      state.addresses = [
+        {
+          _id: 'default_addr_1',
+          name: 'Ananya Sharma',
+          phone: '+91 98450 12345',
+          house: 'Flat 402, Sunrise Apartments',
+          street: '12th Main Road, Indiranagar',
+          city: 'Bengaluru',
+          pincode: '560038',
+          addressType: 'Home',
+          isDefault: true
+        }
+      ];
+    }
+    const defaultAddr = state.addresses.find((a) => a.isDefault) || state.addresses[0];
+    selectAddress(defaultAddr);
+  }
+
+  function selectAddress(addr) {
+    if (!addr) return;
+    state.selectedAddress = addr;
+    if (locationSelector) {
+      const locTitle = locationSelector.querySelector('.loc-title');
+      const locAddress = locationSelector.querySelector('.loc-address');
+      if (locTitle) locTitle.innerHTML = `Deliver to <strong>${addr.addressType || 'Home'}</strong>`;
+      if (locAddress) locAddress.textContent = `${addr.street || addr.house}, ${addr.city} - ${addr.pincode}`;
+    }
+    
+    const footerAddress = document.querySelector('.footer-delivery-address span');
+    if (footerAddress) {
+      footerAddress.innerHTML = `Delivering to <strong>${addr.street || addr.house}, ${addr.city}</strong>`;
+    }
+    renderAddresses();
+  }
+
+  function renderAddresses() {
+    if (!addressCardsList) return;
+    addressCardsList.innerHTML = state.addresses
+      .map((addr) => {
+        const isSelected = state.selectedAddress && (state.selectedAddress._id === addr._id || state.selectedAddress.id === addr.id);
+        const iconClass = addr.addressType === 'Work' ? 'fa-briefcase' : addr.addressType === 'Other' ? 'fa-location-dot' : 'fa-house';
+
+        return `
+        <div class="address-card-item ${isSelected ? 'selected' : ''}" data-id="${addr._id || addr.id}">
+          <div class="addr-card-left">
+            <div class="addr-type-icon"><i class="fa-solid ${iconClass}"></i></div>
+            <div class="addr-details">
+              <div class="addr-header-row">
+                <span class="addr-label">${addr.addressType || 'Home'}</span>
+                ${isSelected ? '<span class="addr-badge-active">Selected</span>' : ''}
+              </div>
+              <span class="addr-name-phone">${addr.name} • ${addr.phone}</span>
+              <span class="addr-full-text">${addr.house}, ${addr.street}, ${addr.city} - ${addr.pincode}</span>
+            </div>
+          </div>
+          <div class="addr-actions">
+            <button class="btn-icon-action btn-edit-addr" data-id="${addr._id || addr.id}" title="Edit Address">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            ${
+              state.addresses.length > 1
+                ? `
+              <button class="btn-icon-action btn-delete-addr" data-id="${addr._id || addr.id}" title="Delete Address">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            `
+                : ''
+            }
+          </div>
+        </div>
+      `;
+      })
+      .join('');
+
+    addressCardsList.querySelectorAll('.address-card-item').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-icon-action')) return;
+        const id = card.getAttribute('data-id');
+        const targetAddr = state.addresses.find((a) => a._id === id || a.id === id);
+        if (targetAddr) {
+          selectAddress(targetAddr);
+          showToast(`Delivery location set to ${targetAddr.addressType || 'Home'}`);
+          closeAddressModal();
+        }
+      });
+    });
+
+    addressCardsList.querySelectorAll('.btn-edit-addr').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        openEditAddressForm(id);
+      });
+    });
+
+    addressCardsList.querySelectorAll('.btn-delete-addr').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        deleteAddress(id);
+      });
+    });
+  }
+
+  function openAddressModal() {
+    renderAddresses();
+    showAddressListView();
+    addressModalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAddressModal() {
+    addressModalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function showAddressListView() {
+    addressListView.style.display = 'block';
+    addressForm.style.display = 'none';
+  }
+
+  function openAddAddressForm() {
+    addrFormId.value = '';
+    addrName.value = '';
+    addrPhone.value = '';
+    addrHouse.value = '';
+    addrStreet.value = '';
+    addrCity.value = 'Bengaluru';
+    addrPincode.value = '560038';
+    setAddrType('Home');
+    addressListView.style.display = 'none';
+    addressForm.style.display = 'flex';
+  }
+
+  function openEditAddressForm(id) {
+    const addr = state.addresses.find((a) => a._id === id || a.id === id);
+    if (!addr) return;
+    addrFormId.value = addr._id || addr.id || '';
+    addrName.value = addr.name || '';
+    addrPhone.value = addr.phone || '';
+    addrHouse.value = addr.house || '';
+    addrStreet.value = addr.street || '';
+    addrCity.value = addr.city || 'Bengaluru';
+    addrPincode.value = addr.pincode || '560038';
+    setAddrType(addr.addressType || 'Home');
+    addressListView.style.display = 'none';
+    addressForm.style.display = 'flex';
+  }
+
+  function setAddrType(type) {
+    selectedAddrType = type;
+    document.querySelectorAll('.addr-type-btn').forEach((btn) => {
+      if (btn.getAttribute('data-type') === type) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  async function handleSaveAddress(e) {
+    e.preventDefault();
+    const id = addrFormId.value;
+    const addressData = {
+      name: addrName.value.trim(),
+      phone: addrPhone.value.trim(),
+      house: addrHouse.value.trim(),
+      street: addrStreet.value.trim(),
+      city: addrCity.value.trim(),
+      state: 'Karnataka',
+      pincode: addrPincode.value.trim(),
+      addressType: selectedAddrType,
+      isDefault: true
+    };
+
+    if (!addressData.name || !addressData.phone || !addressData.house || !addressData.street) {
+      showToast('Please fill in all required fields', 'fa-triangle-exclamation');
+      return;
+    }
+
+    if (id && !id.startsWith('default_addr_') && !id.startsWith('addr_')) {
+      const res = await fetchAPI(`/api/addresses/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify(addressData)
+      });
+      if (res && res.success && res.data) {
+        const idx = state.addresses.findIndex((a) => a._id === id || a.id === id);
+        if (idx !== -1) state.addresses[idx] = res.data;
+        selectAddress(res.data);
+      } else {
+        const idx = state.addresses.findIndex((a) => a._id === id || a.id === id);
+        if (idx !== -1) state.addresses[idx] = { ...state.addresses[idx], ...addressData };
+        selectAddress(state.addresses[idx]);
+      }
+      showToast('Address updated successfully');
+    } else {
+      const res = await fetchAPI('/api/addresses', {
+        method: 'POST',
+        body: JSON.stringify(addressData)
+      });
+      if (res && res.success && res.data) {
+        state.addresses.push(res.data);
+        selectAddress(res.data);
+      } else {
+        const newAddr = { _id: id || 'addr_' + Date.now(), ...addressData };
+        if (id) {
+          const idx = state.addresses.findIndex((a) => a._id === id || a.id === id);
+          if (idx !== -1) state.addresses[idx] = newAddr;
+        } else {
+          state.addresses.push(newAddr);
+        }
+        selectAddress(newAddr);
+      }
+      showToast('New address saved successfully');
+    }
+
+    closeAddressModal();
+  }
+
+  async function deleteAddress(id) {
+    if (!id.startsWith('default_addr_') && !id.startsWith('addr_')) {
+      await fetchAPI(`/api/addresses/${id}`, { method: 'DELETE' });
+    }
+    state.addresses = state.addresses.filter((a) => a._id !== id && a.id !== id);
+    if (state.selectedAddress && (state.selectedAddress._id === id || state.selectedAddress.id === id)) {
+      selectAddress(state.addresses[0]);
+    } else {
+      renderAddresses();
+    }
+    showToast('Address deleted');
   }
 
   // 1. Load Categories
@@ -486,6 +745,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Setup Event Listeners
   function setupEventListeners() {
+    // Location Selector & Address Modal
+    if (locationSelector) {
+      locationSelector.addEventListener('click', openAddressModal);
+    }
+    if (closeAddressModalBtn) {
+      closeAddressModalBtn.addEventListener('click', closeAddressModal);
+    }
+    if (addressModalOverlay) {
+      addressModalOverlay.addEventListener('click', (e) => {
+        if (e.target === addressModalOverlay) closeAddressModal();
+      });
+    }
+    if (showAddAddressFormBtn) {
+      showAddAddressFormBtn.addEventListener('click', openAddAddressForm);
+    }
+    if (cancelAddrFormBtn) {
+      cancelAddrFormBtn.addEventListener('click', showAddressListView);
+    }
+    if (addressForm) {
+      addressForm.addEventListener('submit', handleSaveAddress);
+    }
+    document.querySelectorAll('.addr-type-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setAddrType(btn.getAttribute('data-type'));
+      });
+    });
+
     // Drawer Toggles
     cartTriggerBtn.addEventListener('click', openCartDrawer);
     closeCartBtn.addEventListener('click', closeCartDrawer);
@@ -604,13 +890,14 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutBtn.addEventListener('click', async () => {
       if (state.cart.items.length === 0) return;
 
+      const addr = state.selectedAddress || {};
       const orderPayload = {
         deliveryAddress: {
-          recipientName: 'Romit',
-          phone: '+91 9876543210',
-          streetAddress: '102, Green Palms, Indiranagar',
-          city: 'Bengaluru',
-          pincode: '560038'
+          recipientName: addr.name || 'Ananya Sharma',
+          phone: addr.phone || '+91 98450 12345',
+          streetAddress: `${addr.house || ''}, ${addr.street || 'Indiranagar'}`.trim(),
+          city: addr.city || 'Bengaluru',
+          pincode: addr.pincode || '560038'
         },
         paymentMethod: 'UPI'
       };
