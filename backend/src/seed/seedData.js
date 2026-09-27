@@ -103,7 +103,7 @@ const products = [
     vegetarian: true,
     featured: true,
     bestseller: true,
-    badge: 'Shimla Orchard',
+    badge: '',
     rating: 4.8,
     reviewCount: 310,
     tags: ['apple', 'apples', 'fruits', 'shimla', 'fresh']
@@ -127,7 +127,7 @@ const products = [
     vegetarian: true,
     featured: true,
     bestseller: true,
-    badge: 'Farm to Fork',
+    badge: '',
     rating: 4.7,
     reviewCount: 520,
     tags: ['tomato', 'tomatoes', 'vegetables', 'fresh', 'tamatar']
@@ -151,7 +151,7 @@ const products = [
     vegetarian: true,
     featured: true,
     bestseller: true,
-    badge: 'Bottle Return ₹20',
+    badge: '',
     rating: 4.9,
     reviewCount: 680,
     tags: ['milk', 'dairy', 'cow milk', 'fresh milk', 'organic']
@@ -175,7 +175,7 @@ const products = [
     vegetarian: true,
     featured: true,
     bestseller: true,
-    badge: 'Crafted Today',
+    badge: '',
     rating: 4.9,
     reviewCount: 420,
     tags: ['paneer', 'dairy', 'cottage cheese', 'protein', 'malai']
@@ -199,7 +199,7 @@ const products = [
     vegetarian: true,
     featured: true,
     bestseller: true,
-    badge: 'Stone Ground',
+    badge: '',
     rating: 4.8,
     reviewCount: 390,
     tags: ['atta', 'flour', 'wheat', 'sharbati', 'roti']

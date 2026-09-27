@@ -267,8 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
         <div class="product-card">
           <div class="card-top-badges">
-            ${discountPercent > 0 ? `<span class="discount-tag">${discountPercent}% OFF</span>` : '<span></span>'}
-            ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ''}
+            ${discountPercent > 0 ? `<span class="discount-tag">${discountPercent}% OFF</span>` : ''}
           </div>
 
           <div class="product-img-wrapper">
