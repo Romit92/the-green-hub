@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle Container -->
+  <rect width="512" height="512" rx="140" fill="url(#bgGrad)"/>
+  
+  <!-- White Seedling Sprout Emblem -->
+  <g fill="#FFFFFF" transform="translate(0, 8)">
+    <!-- Central Stem -->
+    <rect x="236" y="240" width="40" height="124" rx="20"/>
+    <!-- Left Leaf -->
+    <path d="M 246 254 C 220 250 130 220 120 140 C 200 125 250 175 254 232 Z"/>
+    <!-- Right Leaf -->
+    <path d="M 266 254 C 292 250 382 220 392 140 C 312 125 262 175 258 232 Z"/>
+  </g>
+</svg>
