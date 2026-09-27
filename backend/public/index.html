@@ -437,6 +437,46 @@
     </div>
   </div>
 
+  <!-- My Orders History Modal -->
+  <div class="modal-overlay" id="ordersModalOverlay">
+    <div class="modal-card orders-modal-card">
+      <div class="orders-modal-header">
+        <div class="orders-header-title">
+          <div class="orders-header-icon-box">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+          <div>
+            <h3>My Orders</h3>
+            <p class="orders-modal-sub">View your past orders & express deliveries</p>
+          </div>
+        </div>
+        <button class="close-drawer-btn" id="closeOrdersModalBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="orders-modal-body">
+        <!-- Loading Indicator -->
+        <div class="orders-loading-state" id="ordersLoadingState" style="display: none;">
+          <i class="fa-solid fa-circle-notch fa-spin"></i> Loading your order history...
+        </div>
+
+        <!-- Orders Cards Container -->
+        <div class="orders-list-container" id="ordersListContainer">
+          <!-- Rendered dynamically via JavaScript -->
+        </div>
+
+        <!-- Empty Orders View -->
+        <div class="empty-orders-view" id="emptyOrdersView" style="display: none;">
+          <div class="empty-orders-illustration">📦</div>
+          <h4>No orders placed yet</h4>
+          <p>Your order history will appear here once you place an order.</p>
+          <button class="btn-primary" id="startShoppingFromOrdersBtn">Start Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 

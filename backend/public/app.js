@@ -6,8 +6,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Application State
   const state = {
-    categories: [],
-    products: [],
+    orders: [],
     addresses: [],
     selectedAddress: null,
     selectedCategoryId: 'all',
@@ -38,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // DOM Element References
   const locationSelector = document.getElementById('locationSelector');
+  const ordersHistoryBtn = document.getElementById('ordersHistoryBtn');
   const categoryPillsBar = document.getElementById('categoryPillsBar');
   const subcatPillsBar = document.getElementById('subcatPillsBar');
   const productsGrid = document.getElementById('productsGrid');
@@ -65,6 +65,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const addrPincode = document.getElementById('addrPincode');
   const cancelAddrFormBtn = document.getElementById('cancelAddrFormBtn');
   let selectedAddrType = 'Home';
+
+  // Orders Modal DOM
+  const ordersModalOverlay = document.getElementById('ordersModalOverlay');
+  const closeOrdersModalBtn = document.getElementById('closeOrdersModalBtn');
+  const ordersListContainer = document.getElementById('ordersListContainer');
+  const ordersLoadingState = document.getElementById('ordersLoadingState');
+  const emptyOrdersView = document.getElementById('emptyOrdersView');
+  const startShoppingFromOrdersBtn = document.getElementById('startShoppingFromOrdersBtn');
   
   // Cart & Drawer DOM
   const cartTriggerBtn = document.getElementById('cartTriggerBtn');
@@ -381,6 +389,114 @@ document.addEventListener('DOMContentLoaded', () => {
       renderAddresses();
     }
     showToast('Address deleted');
+  }
+
+  // Order History Logic
+  async function loadOrders() {
+    if (ordersLoadingState) ordersLoadingState.style.display = 'block';
+    if (emptyOrdersView) emptyOrdersView.style.display = 'none';
+
+    const res = await fetchAPI('/api/orders');
+    if (ordersLoadingState) ordersLoadingState.style.display = 'none';
+
+    if (res && res.success && Array.isArray(res.data) && res.data.length > 0) {
+      state.orders = res.data;
+      renderOrdersList();
+    } else {
+      state.orders = [];
+      if (ordersListContainer) ordersListContainer.innerHTML = '';
+      if (emptyOrdersView) emptyOrdersView.style.display = 'flex';
+    }
+  }
+
+  function renderOrdersList() {
+    if (!ordersListContainer) return;
+    if (state.orders.length === 0) {
+      ordersListContainer.innerHTML = '';
+      if (emptyOrdersView) emptyOrdersView.style.display = 'flex';
+      return;
+    }
+    if (emptyOrdersView) emptyOrdersView.style.display = 'none';
+
+    ordersListContainer.innerHTML = state.orders
+      .map((order) => {
+        const orderDate = new Date(order.createdAt || Date.now()).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        const statusClass = (order.orderStatus || 'out_for_delivery').toLowerCase().replace(/\s+/g, '_');
+        const items = order.items || [];
+        const totalINR = order.totalINR || (order.paymentSummary ? order.paymentSummary.grandTotalINR : 0);
+
+        return `
+        <div class="order-card-item">
+          <div class="order-card-top">
+            <div class="order-id-group">
+              <span class="order-num">#${order.orderNumber || 'TGH-84920'}</span>
+              <span class="order-date"><i class="fa-regular fa-clock"></i> ${orderDate}</span>
+            </div>
+            <span class="order-status-badge ${statusClass}">
+              <i class="fa-solid fa-circle-dot"></i> ${order.orderStatus || 'Out for Delivery'}
+            </span>
+          </div>
+
+          <div class="order-items-scroll">
+            ${items
+              .map(
+                (item) => `
+              <div class="order-item-thumb-box">
+                <img src="${item.thumbnail || ''}" class="order-item-thumb-img" alt="${item.name}" onerror="this.src='favicon.svg'">
+                <div class="order-item-info">
+                  <span class="order-item-name">${item.name}</span>
+                  <span class="order-item-qty">${item.quantity} x ₹${item.unitPriceINR || item.priceINR || 0}</span>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="order-card-bottom">
+            <div class="order-total-group">
+              <span class="order-total-label">Total Paid (${items.length} items)</span>
+              <span class="order-total-price">₹${totalINR}</span>
+            </div>
+            <button class="btn-secondary btn-track-order" data-num="${order.orderNumber}">
+              <i class="fa-solid fa-location-arrow"></i> Track Order
+            </button>
+          </div>
+        </div>
+      `;
+      })
+      .join('');
+
+    ordersListContainer.querySelectorAll('.btn-track-order').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const num = btn.getAttribute('data-num');
+        const order = state.orders.find((o) => o.orderNumber === num);
+        if (order) {
+          closeOrdersModal();
+          modalOrderNum.textContent = `#${order.orderNumber}`;
+          modalItemCount.textContent = `${order.items ? order.items.length : 1} items`;
+          modalTotalPaid.textContent = `₹${order.totalINR || (order.paymentSummary ? order.paymentSummary.grandTotalINR : 0)}`;
+          orderModalOverlay.classList.add('active');
+        }
+      });
+    });
+  }
+
+  function openOrdersModal() {
+    loadOrders();
+    ordersModalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOrdersModal() {
+    ordersModalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
   }
 
   // 1. Load Categories
@@ -756,6 +872,22 @@ document.addEventListener('DOMContentLoaded', () => {
       addressModalOverlay.addEventListener('click', (e) => {
         if (e.target === addressModalOverlay) closeAddressModal();
       });
+    }
+
+    // My Orders Modal Listeners
+    if (ordersHistoryBtn) {
+      ordersHistoryBtn.addEventListener('click', openOrdersModal);
+    }
+    if (closeOrdersModalBtn) {
+      closeOrdersModalBtn.addEventListener('click', closeOrdersModal);
+    }
+    if (ordersModalOverlay) {
+      ordersModalOverlay.addEventListener('click', (e) => {
+        if (e.target === ordersModalOverlay) closeOrdersModal();
+      });
+    }
+    if (startShoppingFromOrdersBtn) {
+      startShoppingFromOrdersBtn.addEventListener('click', closeOrdersModal);
     }
     if (showAddAddressFormBtn) {
       showAddAddressFormBtn.addEventListener('click', openAddAddressForm);
