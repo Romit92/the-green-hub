@@ -30,12 +30,11 @@ const autoSeed = async () => {
     const Product = require('../models/Product');
     const { categories, products } = require('../seed/seedData');
 
-    const catCount = await Category.countDocuments();
-    if (catCount === 0) {
-      await Category.insertMany(categories);
-      await Product.insertMany(products);
-      console.log('[Greenly DB] Initial database seeded with categories and products.');
-    }
+    await Category.deleteMany();
+    await Product.deleteMany();
+    await Category.insertMany(categories);
+    await Product.insertMany(products);
+    console.log(`[Greenly DB] Database seeded with ${categories.length} categories and ${products.length} products.`);
   } catch (err) {
     console.error(`[Greenly DB] Auto-seed error: ${err.message}`);
   }

@@ -11,8 +11,11 @@ class CartService {
     let mrpTotalINR = 0;
 
     for (const item of items) {
-      subtotalINR += item.unitPriceINR * item.quantity;
-      mrpTotalINR += item.mrpINR * item.quantity;
+      const price = Number(item.unitPriceINR || item.sellingPriceINR || item.priceINR || 0);
+      const mrp = Number(item.mrpINR || price || 0);
+      const qty = Number(item.quantity || 1);
+      subtotalINR += price * qty;
+      mrpTotalINR += mrp * qty;
     }
 
     const productSavingsINR = Math.max(0, mrpTotalINR - subtotalINR);
@@ -46,22 +49,32 @@ class CartService {
       }
     }
 
-    const totalINR = Math.max(
+    const totalINR = subtotalINR > 0 ? Math.max(
       0,
       subtotalINR + deliveryFeeINR + coldChainFeeINR + tipINR - couponDiscountINR - bottleReturnCreditINR
-    );
+    ) : 0;
+
+    const amountNeededForFreeDelivery = subtotalINR > 0 ? Math.max(0, PRICING_CONFIG.FREE_DELIVERY_THRESHOLD - subtotalINR) : PRICING_CONFIG.FREE_DELIVERY_THRESHOLD;
+    const isFreeDelivery = subtotalINR >= PRICING_CONFIG.FREE_DELIVERY_THRESHOLD;
 
     return {
       subtotalINR,
       mrpTotalINR,
       productSavingsINR,
+      discountINR: productSavingsINR,
       deliveryFeeINR,
       coldChainFeeINR,
+      packagingFeeINR: coldChainFeeINR,
       tipINR,
       couponCode,
       couponDiscountINR,
       bottleReturnCreditINR,
+      bottleCreditINR: bottleReturnCreditINR,
       totalINR,
+      grandTotalINR: totalINR,
+      freeDeliveryGoalINR: PRICING_CONFIG.FREE_DELIVERY_THRESHOLD,
+      amountNeededForFreeDelivery,
+      isFreeDelivery,
       currency: PRICING_CONFIG.CURRENCY,
       currencySymbol: PRICING_CONFIG.CURRENCY_SYMBOL
     };

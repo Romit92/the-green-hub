@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedSubcategory: 'all',
     searchQuery: '',
     sortOrder: 'default',
+    dietFilter: 'veg',
     cart: {
       items: [],
       recycleBottles: false,
@@ -44,10 +45,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const emptyProductsState = document.getElementById('emptyProductsState');
   const searchInput = document.getElementById('searchInput');
   const clearSearchBtn = document.getElementById('clearSearchBtn');
+  const searchSuggestionsDropdown = document.getElementById('searchSuggestionsDropdown');
   const sortSelect = document.getElementById('sortSelect');
   const productCount = document.getElementById('productCount');
   const resetCategoryFilterBtn = document.getElementById('resetCategoryFilterBtn');
   const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+  const vegBadgeBtn = document.getElementById('vegBadgeBtn');
+  const nonVegBadgeBtn = document.getElementById('nonVegBadgeBtn');
+  const heroChip = document.getElementById('heroChip');
+  const heroTitle = document.getElementById('heroTitle');
+  const heroDesc = document.getElementById('heroDesc');
+  const activeFilterLabel = document.getElementById('activeFilterLabel');
 
   // Address Modal & Form DOM
   const addressModalOverlay = document.getElementById('addressModalOverlay');
@@ -148,8 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize App Data
   async function initApp() {
+    updateThemeUI();
     await Promise.all([loadCategories(), loadProducts(), loadCart(), loadAddresses()]);
     setupEventListeners();
+  }
+
+  // Update Theme & Hero Content for Diet Selection
+  function updateThemeUI() {
+    if (state.dietFilter === 'non-veg') {
+      document.body.classList.add('non-veg-theme');
+      if (vegBadgeBtn) vegBadgeBtn.classList.remove('active-diet');
+      if (nonVegBadgeBtn) nonVegBadgeBtn.classList.add('active-diet');
+
+      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-drumstick-bite"></i> 100% Fresh Non-Veg';
+      if (heroTitle) heroTitle.innerHTML = 'Fresh <span class="non-veg-symbol" style="display:inline-flex; vertical-align:middle; margin:0 4px;"><span class="non-veg-triangle"></span></span>-Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
+      if (heroDesc) heroDesc.textContent = 'Farm-raised poultry, fresh sea catches, tender mutton cuts & premium free-range eggs delivered chilled.';
+      if (activeFilterLabel) {
+        activeFilterLabel.innerHTML = `Showing <strong id="productCount">${state.products ? state.products.length : 0}</strong> Fresh Non-Vegetarian Products`;
+      }
+    } else {
+      state.dietFilter = 'veg';
+      document.body.classList.remove('non-veg-theme');
+      if (nonVegBadgeBtn) nonVegBadgeBtn.classList.remove('active-diet');
+      if (vegBadgeBtn) vegBadgeBtn.classList.add('active-diet');
+
+      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest';
+      if (heroTitle) heroTitle.innerHTML = 'Pure <span class="veg-symbol" style="display:inline-flex; vertical-align:middle; margin:0 4px;"><span class="veg-dot"></span></span> Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
+      if (heroDesc) heroDesc.textContent = 'Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.';
+      if (activeFilterLabel) {
+        activeFilterLabel.innerHTML = `Showing <strong id="productCount">${state.products ? state.products.length : 0}</strong> Fresh Vegetarian Products`;
+      }
+    }
   }
 
   // Address State & Functions
@@ -595,6 +632,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Load Products with Filters
   async function loadProducts() {
     let queryParams = [];
+    if (state.dietFilter && state.dietFilter !== 'all') {
+      queryParams.push(`diet=${encodeURIComponent(state.dietFilter)}`);
+    }
     if (state.selectedCategoryId !== 'all') {
       queryParams.push(`category=${encodeURIComponent(state.selectedCategoryId)}`);
     }
@@ -651,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="product-info">
             <div class="product-meta">
-              <span class="veg-symbol"><span class="veg-dot"></span></span>
+              ${p.vegetarian === false || p.dietType === 'non-veg' ? '<span class="non-veg-symbol" title="Non-Vegetarian"><span class="non-veg-triangle"></span></span>' : '<span class="veg-symbol" title="Pure Vegetarian"><span class="veg-dot"></span></span>'}
               <span class="brand-name-tag">${p.brand || 'Greenly'}</span>
               ${p.rating ? `<span class="rating-badge"><i class="fa-solid fa-star"></i> ${p.rating}</span>` : ''}
             </div>
@@ -759,11 +799,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Update Cart Drawer & Navbar Badges
   function updateCartUI() {
     const totalCount = state.cart.items.reduce((sum, i) => sum + i.quantity, 0);
-    const totals = state.cart.totals;
+    const totals = state.cart.totals || {};
+    const grandTotal = totals.grandTotalINR !== undefined ? totals.grandTotalINR : (totals.totalINR !== undefined ? totals.totalINR : 0);
 
     // Navbar trigger
     cartBadgeCount.textContent = totalCount;
-    cartTotalPrice.textContent = `₹${totals.grandTotalINR || 0}`;
+    cartTotalPrice.textContent = `₹${grandTotal}`;
 
     // Drawer header
     drawerItemCount.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
@@ -839,10 +880,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Bill Details
     billMrpTotal.textContent = `₹${totals.mrpTotalINR || 0}`;
-    billDiscountTotal.textContent = `-₹${totals.discountINR || 0}`;
-    billDeliveryFee.textContent = totals.isFreeDelivery ? 'FREE' : `₹${totals.deliveryFeeINR}`;
+    billDiscountTotal.textContent = `-₹${totals.discountINR !== undefined ? totals.discountINR : (totals.productSavingsINR || 0)}`;
+    billDeliveryFee.textContent = totals.isFreeDelivery ? 'FREE' : `₹${totals.deliveryFeeINR !== undefined ? totals.deliveryFeeINR : 25}`;
 
-    if (totals.bottleCreditINR > 0) {
+    if ((totals.bottleCreditINR || totals.bottleReturnCreditINR || 0) > 0) {
       billBottleReturnRow.style.display = 'flex';
     } else {
       billBottleReturnRow.style.display = 'none';
@@ -855,12 +896,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     billTipVal.textContent = `₹${totals.tipINR || 0}`;
-    billGrandTotal.textContent = `₹${totals.grandTotalINR || 0}`;
-    checkoutAmount.innerHTML = `₹${totals.grandTotalINR || 0} <i class="fa-solid fa-arrow-right"></i>`;
+    billGrandTotal.textContent = `₹${grandTotal}`;
+    checkoutAmount.innerHTML = `₹${grandTotal} <i class="fa-solid fa-arrow-right"></i>`;
   }
 
   // 4. Setup Event Listeners
   function setupEventListeners() {
+    // Diet Toggle Buttons (Pure Veg / Pure Non-Veg)
+    if (vegBadgeBtn) {
+      vegBadgeBtn.addEventListener('click', () => {
+        state.dietFilter = 'veg';
+        updateThemeUI();
+        loadProducts();
+      });
+    }
+
+    if (nonVegBadgeBtn) {
+      nonVegBadgeBtn.addEventListener('click', () => {
+        state.dietFilter = 'non-veg';
+        updateThemeUI();
+        loadProducts();
+      });
+    }
+
     // Location Selector & Address Modal
     if (locationSelector) {
       locationSelector.addEventListener('click', openAddressModal);
@@ -920,21 +978,157 @@ document.addEventListener('DOMContentLoaded', () => {
       cartDrawer.classList.remove('active');
     }
 
-    // Search Input Real-Time
+    // Search Input Real-Time & Live Suggestions
     let searchTimeout;
+    let suggestionTimeout;
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+
+    async function fetchAndRenderSuggestions(query) {
+      if (!query || query.trim().length === 0) {
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+        return;
+      }
+
+      const trimmed = query.trim();
+      const res = await fetchAPI(`/api/products?search=${encodeURIComponent(trimmed)}`);
+      if (!res || !res.success || !searchSuggestionsDropdown) return;
+
+      const matchingProducts = res.data.products || [];
+
+      if (matchingProducts.length === 0) {
+        searchSuggestionsDropdown.innerHTML = `
+          <div class="no-suggestions-box">
+            <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px; opacity: 0.6;"></i>
+            No products found matching "<strong>${escapeHTML(trimmed)}</strong>"
+          </div>
+        `;
+        searchSuggestionsDropdown.style.display = 'block';
+        return;
+      }
+
+      // Prioritize products that have the query in their name first
+      matchingProducts.sort((a, b) => {
+        const aNameMatch = a.name.toLowerCase().includes(trimmed.toLowerCase());
+        const bNameMatch = b.name.toLowerCase().includes(trimmed.toLowerCase());
+        if (aNameMatch && !bNameMatch) return -1;
+        if (!aNameMatch && bNameMatch) return 1;
+        return 0;
+      });
+
+      const suggestions = matchingProducts.slice(0, 6);
+
+      let html = '';
+
+      suggestions.forEach((p) => {
+        const escapedName = escapeHTML(p.name);
+        const safeQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${safeQuery})`, 'gi');
+        const highlightedName = escapedName.replace(regex, '<mark>$1</mark>');
+
+        html += `
+          <div class="suggestion-item" data-id="${p.productId}" data-name="${escapeHTML(p.name)}">
+            <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" class="suggestion-thumb" alt="${escapedName}" onerror="this.src='favicon.svg'">
+            <div class="suggestion-info">
+              <span class="suggestion-name">${highlightedName}</span>
+            </div>
+          </div>
+        `;
+      });
+
+      searchSuggestionsDropdown.innerHTML = html;
+      searchSuggestionsDropdown.style.display = 'block';
+
+      function triggerSearchAndScroll() {
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+        loadProducts();
+        setTimeout(() => {
+          const gridContainer = document.querySelector('.products-section') || productsGrid;
+          if (gridContainer) {
+            gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+      }
+
+      // Click handler for suggestion items
+      searchSuggestionsDropdown.querySelectorAll('.suggestion-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const name = item.getAttribute('data-name');
+          searchInput.value = name;
+          state.searchQuery = name;
+          clearSearchBtn.style.display = 'block';
+          triggerSearchAndScroll();
+        });
+      });
+    }
+
+    // Bind Search Icon Click
+    const searchIconEl = document.querySelector('.search-icon');
+    if (searchIconEl) {
+      searchIconEl.addEventListener('click', () => {
+        state.searchQuery = searchInput.value;
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+        loadProducts();
+        setTimeout(() => {
+          const gridContainer = document.querySelector('.products-section') || productsGrid;
+          if (gridContainer) {
+            gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+      });
+    }
+
     searchInput.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       clearSearchBtn.style.display = state.searchQuery.length > 0 ? 'block' : 'none';
+
+      clearTimeout(suggestionTimeout);
+      suggestionTimeout = setTimeout(() => {
+        fetchAndRenderSuggestions(state.searchQuery);
+      }, 150);
+
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
         loadProducts();
       }, 300);
     });
 
+    searchInput.addEventListener('focus', () => {
+      if (searchInput.value.trim().length > 0) {
+        fetchAndRenderSuggestions(searchInput.value.trim());
+      }
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+      } else if (e.key === 'Enter') {
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+        loadProducts();
+        setTimeout(() => {
+          const gridContainer = document.querySelector('.products-section') || productsGrid;
+          if (gridContainer) {
+            gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) {
+        if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
+      }
+    });
+
     clearSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
       state.searchQuery = '';
       clearSearchBtn.style.display = 'none';
+      if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
       loadProducts();
     });
 
@@ -1027,6 +1221,7 @@ document.addEventListener('DOMContentLoaded', () => {
         deliveryAddress: {
           recipientName: addr.name || 'Ananya Sharma',
           phone: addr.phone || '+91 98450 12345',
+          formattedAddress: `${addr.house || ''}, ${addr.street || 'Indiranagar'}, ${addr.city || 'Bengaluru'} - ${addr.pincode || '560038'}`.trim(),
           streetAddress: `${addr.house || ''}, ${addr.street || 'Indiranagar'}`.trim(),
           city: addr.city || 'Bengaluru',
           pincode: addr.pincode || '560038'

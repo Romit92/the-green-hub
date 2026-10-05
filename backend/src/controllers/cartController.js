@@ -59,12 +59,11 @@ const addItem = async (req, res, next) => {
     }
 
     const product = await Product.findOne({
-      $or: [{ productId }, { _id: productId.match(/^[0-9a-fA-F]{24}$/) ? productId : null }],
-      vegetarian: true
+      $or: [{ productId }, { _id: productId.match(/^[0-9a-fA-F]{24}$/) ? productId : null }]
     });
 
     if (!product) {
-      return ApiResponse.error(res, 'Vegetarian product not found or out of stock', 404);
+      return ApiResponse.error(res, 'Product not found or out of stock', 404);
     }
 
     const cart = await getOrCreateCart(req);

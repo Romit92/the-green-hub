@@ -54,16 +54,6 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Health Check API
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    status: 'online',
-    appName: 'Greenly Backend',
-    motto: '100% Vegetarian Grocery & Daily Essentials',
-    currency: 'INR (₹)',
-    timestamp: new Date().toISOString()
-  });
-});
 
 // Mount Routes
 app.use('/api/auth', authRoutes);

@@ -61,14 +61,24 @@
         <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
           <i class="fa-solid fa-xmark"></i>
         </button>
+
+        <!-- Live Search Suggestions Dropdown -->
+        <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
       </div>
 
       <!-- Right Nav Action Controls -->
       <div class="nav-actions">
-        <button class="nav-action-btn" id="vegBadgeBtn" title="100% Pure Vegetarian">
-          <span class="veg-symbol"><span class="veg-dot"></span></span>
-          <span class="veg-text">Pure Veg</span>
-        </button>
+        <!-- Unified Segmented Switch Container -->
+        <div class="diet-segmented-switch" id="dietSegmentedSwitch">
+          <button class="diet-segment-btn active-diet" id="vegBadgeBtn" title="Filter Pure Veg" type="button">
+            <span class="veg-symbol"><span class="veg-dot"></span></span>
+            <span class="segment-text">Pure Veg</span>
+          </button>
+          <button class="diet-segment-btn" id="nonVegBadgeBtn" title="Filter Pure Non-Veg" type="button">
+            <span class="non-veg-symbol"><span class="non-veg-triangle"></span></span>
+            <span class="segment-text">Pure Non-Veg</span>
+          </button>
+        </div>
 
         <button class="nav-action-btn" id="ordersHistoryBtn">
           <i class="fa-solid fa-receipt"></i>
@@ -96,12 +106,11 @@
     <section class="hero-section">
       <div class="hero-card">
         <div class="hero-content">
-          <span class="hero-chip"><i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest</span>
-          <h1 class="hero-title">Pure Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
-          <p class="hero-desc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.</p>
+          <span class="hero-chip" id="heroChip"><i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest</span>
+          <h1 class="hero-title" id="heroTitle">Pure <span class="veg-symbol" style="display:inline-flex; vertical-align:middle; margin: 0 4px;"><span class="veg-dot"></span></span> Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
+          <p class="hero-desc" id="heroDesc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.</p>
           <div class="hero-features">
             <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> 15-Min Express Delivery</div>
-            <div class="feature-item"><i class="fa-solid fa-recycle"></i> ₹20 Glass Bottle Return Credit</div>
             <div class="feature-item"><i class="fa-solid fa-snowflake"></i> Chilled Supply Chain</div>
           </div>
         </div>

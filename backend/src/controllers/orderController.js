@@ -12,7 +12,11 @@ const createOrder = async (req, res, next) => {
     const guestId = req.headers['x-guest-id'] || req.body.guestId || 'guest_default';
     const { deliveryAddress, paymentMethod = PAYMENT_METHODS.UPI } = req.body;
 
-    if (!deliveryAddress || !deliveryAddress.formattedAddress) {
+    const formattedAddr = deliveryAddress
+      ? (deliveryAddress.formattedAddress || deliveryAddress.streetAddress || `${deliveryAddress.house || ''}, ${deliveryAddress.street || ''}, ${deliveryAddress.city || ''}`)
+      : null;
+
+    if (!deliveryAddress || !formattedAddr) {
       return ApiResponse.error(res, 'Please provide delivery address details', 400);
     }
 
@@ -64,7 +68,7 @@ const createOrder = async (req, res, next) => {
       deliveryAddress: {
         name: deliveryAddress.name || 'Ananya Sharma',
         phone: deliveryAddress.phone || '+91 98450 12345',
-        formattedAddress: deliveryAddress.formattedAddress,
+        formattedAddress: formattedAddr,
         city: deliveryAddress.city || 'Bengaluru',
         pincode: deliveryAddress.pincode || '560038'
       },

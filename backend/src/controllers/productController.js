@@ -5,13 +5,17 @@ const ApiResponse = require('../utils/apiResponse');
 // @route GET /api/products
 const getProducts = async (req, res, next) => {
   try {
-    const { category, subcategory, search, featured, bestseller, sort } = req.query;
+    const { category, subcategory, search, featured, bestseller, sort, diet } = req.query;
 
-    // Strict baseline query: MUST always be vegetarian
     const query = {
-      vegetarian: true,
       available: true
     };
+
+    if (diet === 'veg') {
+      query.vegetarian = true;
+    } else if (diet === 'non-veg') {
+      query.vegetarian = false;
+    }
 
     if (category) {
       query.categoryId = category;
@@ -29,14 +33,42 @@ const getProducts = async (req, res, next) => {
       query.bestseller = true;
     }
 
-    if (search) {
-      const searchRegex = new RegExp(search.trim(), 'i');
-      query.$or = [
-        { name: searchRegex },
-        { brand: searchRegex },
-        { subcategory: searchRegex },
-        { tags: searchRegex }
-      ];
+    if (search && search.trim() !== '') {
+      const rawSearch = search.trim();
+      const tokens = rawSearch.toLowerCase().split(/\s+/).filter((t) => t.length > 0);
+
+      const tokenConditions = tokens.map((token) => {
+        let singular = token;
+        if (token.length > 3 && token.endsWith('ies')) {
+          singular = token.slice(0, -3) + 'y';
+        } else if (token.length > 3 && token.endsWith('es')) {
+          singular = token.slice(0, -2);
+        } else if (token.length > 3 && token.endsWith('s')) {
+          singular = token.slice(0, -1);
+        }
+
+        const pattern = singular !== token ? `(${token}|${singular})` : token;
+        const tokenRegex = new RegExp(pattern, 'i');
+
+        return {
+          $or: [
+            { name: tokenRegex },
+            { brand: tokenRegex },
+            { subcategory: tokenRegex },
+            { categoryId: tokenRegex },
+            { description: tokenRegex },
+            { tags: tokenRegex },
+            { slug: tokenRegex }
+          ]
+        };
+      });
+
+      if (tokenConditions.length > 0) {
+        query.$and = tokenConditions;
+      }
+
+      delete query.categoryId;
+      delete query.subcategory;
     }
 
     let productQuery = Product.find(query);
@@ -81,12 +113,11 @@ const getProductById = async (req, res, next) => {
         { productId: param },
         { slug: param },
         ...(isObjectId ? [{ _id: param }] : [])
-      ],
-      vegetarian: true
+      ]
     });
 
     if (!product) {
-      return ApiResponse.error(res, 'Product not found or not vegetarian', 404);
+      return ApiResponse.error(res, 'Product not found', 404);
     }
 
     return ApiResponse.success(res, product, 'Product fetched successfully');

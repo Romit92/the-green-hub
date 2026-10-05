@@ -81,16 +81,14 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: true
     },
-    // CRITICAL: Must always be 100% vegetarian
     vegetarian: {
       type: Boolean,
-      default: true,
-      validate: {
-        validator: function (v) {
-          return v === true;
-        },
-        message: 'Greenly only allows 100% vegetarian products.'
-      }
+      default: true
+    },
+    dietType: {
+      type: String,
+      enum: ['veg', 'non-veg'],
+      default: 'veg'
     },
     ingredients: {
       type: String,
@@ -138,7 +136,7 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Pre-save validation: Check for non-vegetarian terms
+// Pre-save validation: Calculate discount percentage
 productSchema.pre('save', function (next) {
   // Ensure selling price does not exceed MRP
   if (this.sellingPriceINR > this.mrpINR) {
@@ -152,12 +150,8 @@ productSchema.pre('save', function (next) {
     this.discountPercentage = 0;
   }
 
-  // Pure vegetarian scan
-  const fullText = `${this.name} ${this.description} ${this.ingredients} ${this.tags.join(' ')}`.toLowerCase();
-  for (const term of FORBIDDEN_NON_VEG_TERMS) {
-    if (fullText.includes(term)) {
-      return next(new Error(`Greenly strictly forbids non-vegetarian products. Detected banned keyword: "${term}"`));
-    }
+  if (!this.vegetarian && this.dietType === 'veg') {
+    this.dietType = 'non-veg';
   }
 
   next();
