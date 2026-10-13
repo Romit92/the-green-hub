@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Greenly | 100% Pure Vegetarian Grocery & Daily Essentials</title>
-  <meta name="description" content="Shop 100% pure vegetarian groceries, farm-fresh vegetables, organic A2 milk, whole wheat flour, and artisanal daily essentials delivered in 15 minutes.">
+  <title>Greenly | Premium Grocery & Daily Essentials</title>
+  <meta name="description" content="Shop premium groceries, farm-fresh vegetables, organic A2 milk, whole wheat flour, and artisanal daily essentials delivered in 15 minutes.">
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -25,8 +25,6 @@
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
     <div class="announcement-content">
-      <span><i class="fa-solid fa-leaf"></i> 100% Pure Vegetarian Certified</span>
-      <span class="dot">•</span>
       <span><i class="fa-solid fa-bolt"></i> Delivered Chilled in 15 Minutes</span>
       <span class="dot">•</span>
       <span><i class="fa-solid fa-ticket"></i> Use Code <strong>GREENFIRST</strong> for ₹50 OFF</span>
@@ -69,16 +67,7 @@
       <!-- Right Nav Action Controls -->
       <div class="nav-actions">
         <!-- Unified Segmented Switch Container -->
-        <div class="diet-segmented-switch" id="dietSegmentedSwitch">
-          <button class="diet-segment-btn active-diet" id="vegBadgeBtn" title="Filter Pure Veg" type="button">
-            <span class="veg-symbol"><span class="veg-dot"></span></span>
-            <span class="segment-text">Pure Veg</span>
-          </button>
-          <button class="diet-segment-btn" id="nonVegBadgeBtn" title="Filter Pure Non-Veg" type="button">
-            <span class="non-veg-symbol"><span class="non-veg-triangle"></span></span>
-            <span class="segment-text">Pure Non-Veg</span>
-          </button>
-        </div>
+
 
         <button class="nav-action-btn" id="ordersHistoryBtn">
           <i class="fa-solid fa-receipt"></i>
@@ -107,7 +96,7 @@
       <div class="hero-card">
         <div class="hero-content">
           <span class="hero-chip" id="heroChip"><i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest</span>
-          <h1 class="hero-title" id="heroTitle">Pure <span class="veg-symbol" style="display:inline-flex; vertical-align:middle; margin: 0 4px;"><span class="veg-dot"></span></span> Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
+          <h1 class="hero-title" id="heroTitle">Fresh & Natural Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
           <p class="hero-desc" id="heroDesc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.</p>
           <div class="hero-features">
             <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> 15-Min Express Delivery</div>
@@ -128,7 +117,7 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">Explore Categories</h2>
-          <p class="section-subtitle">Handpicked 100% vegetarian daily necessities</p>
+          <p class="section-subtitle">Handpicked daily necessities</p>
         </div>
         <button class="view-all-btn" id="resetCategoryFilterBtn">
           Show All Items <i class="fa-solid fa-arrow-right"></i>
@@ -144,25 +133,27 @@
     <!-- Filter & Sort Bar -->
     <section class="toolbar-section">
       <div class="toolbar-container">
-        <div class="active-filter-label" id="activeFilterLabel">
-          Showing <strong id="productCount">0</strong> Fresh Vegetarian Products
-        </div>
+        <div class="toolbar-filters-group">
+          <!-- Diet Type Filter Pills -->
+          <div class="diet-filter-wrapper" id="dietFilterWrapper">
+            <button class="diet-filter-btn active" data-diet="all" type="button">All</button>
+            <button class="diet-filter-btn" data-diet="veg" type="button">Veg</button>
+            <button class="diet-filter-btn" data-diet="non-veg" type="button">Non-Veg</button>
+          </div>
 
-        <div class="toolbar-controls">
           <!-- Subcategory Filter Pills -->
           <div class="subcat-pills-bar" id="subcatPillsBar" style="display: none;"></div>
+        </div>
 
-          <!-- Sort Select -->
-          <div class="sort-wrapper">
-            <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort By:</label>
-            <select id="sortSelect">
-              <option value="default">Relevance & Featured</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="discount">Highest Discount</option>
-              <option value="rating">Top Rated</option>
-            </select>
-          </div>
+        <!-- Sort Select -->
+        <div class="sort-wrapper">
+          <select id="sortSelect">
+            <option value="default">Relevance & Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="discount">Highest Discount</option>
+            <option value="rating">Top Rated</option>
+          </select>
         </div>
       </div>
     </section>
@@ -176,7 +167,7 @@
       <!-- Empty State -->
       <div class="empty-products-state" id="emptyProductsState" style="display: none;">
         <i class="fa-solid fa-basket-shopping-slash empty-icon"></i>
-        <h3>No matching vegetarian products found</h3>
+        <h3>No matching products found</h3>
         <p>Try searching for another keyword or selecting a different category.</p>
         <button class="btn-primary" id="clearFiltersBtn">Reset All Filters</button>
       </div>
@@ -190,7 +181,7 @@
       <div class="drawer-title-group">
         <i class="fa-solid fa-bag-shopping drawer-icon"></i>
         <div>
-          <h3>Your Pure Veg Basket</h3>
+          <h3>Your Shopping Basket</h3>
           <span class="drawer-subtitle" id="drawerItemCount">0 items</span>
         </div>
       </div>
@@ -215,7 +206,7 @@
 
       <!-- Empty Cart View -->
       <div class="empty-cart-view" id="emptyCartView">
-        <div class="empty-cart-illustration">🌱</div>
+        <div class="empty-cart-illustration"><i class="fa-solid fa-basket-shopping" style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
         <h4>Your basket is empty</h4>
         <p>Explore farm-fresh produce and daily dairy essentials to build your basket.</p>
         <button class="btn-primary" id="startShoppingBtn">Start Shopping</button>
@@ -329,7 +320,7 @@
           <div class="step-icon"><i class="fa-solid fa-check"></i></div>
           <div class="step-details">
             <strong>Order Received</strong>
-            <span>Items verified 100% Vegetarian</span>
+            <span>Items verified for quality</span>
           </div>
         </div>
         <div class="timeline-step active">
@@ -477,7 +468,7 @@
 
         <!-- Empty Orders View -->
         <div class="empty-orders-view" id="emptyOrdersView" style="display: none;">
-          <div class="empty-orders-illustration">📦</div>
+          <div class="empty-orders-illustration"><i class="fa-solid fa-box-open" style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
           <h4>No orders placed yet</h4>
           <p>Your order history will appear here once you place an order.</p>
           <button class="btn-primary" id="startShoppingFromOrdersBtn">Start Shopping</button>
@@ -488,6 +479,73 @@
 
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Professional Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo" style="text-decoration: none; color: var(--text-primary); display: inline-flex; align-items: center; gap: 10px;">
+            <img src="favicon.svg" alt="Greenly Logo" width="36" height="36" style="border-radius: 10px;">
+            <span style="font-size: 20px; font-weight: 800;">Greenly</span>
+          </a>
+          <p>Farm-fresh groceries, stone-ground flours, cold-pressed oils, dairy, and daily essentials delivered to your doorstep in 15 minutes.</p>
+          <div class="footer-badges">
+            <span class="f-badge"><i class="fa-solid fa-shield-halved"></i> 100% Quality Guaranteed</span>
+            <span class="f-badge"><i class="fa-solid fa-truck-fast"></i> Express Delivery</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#resetCategoryFilterBtn">Fruits & Vegetables</a></li>
+            <li><a href="#resetCategoryFilterBtn">Dairy & Breakfast</a></li>
+            <li><a href="#resetCategoryFilterBtn">Grocery & Grains</a></li>
+            <li><a href="#resetCategoryFilterBtn">Cooking Oils & Ghee</a></li>
+            <li><a href="#resetCategoryFilterBtn">Fresh Meat & Seafood</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Return & Refund Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact & Locations</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Indiranagar Hub, 100ft Road, Bengaluru, Karnataka 560038</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>+91 80 4000 9000</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>support@greenlyhub.in</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Greenly Retail Pvt. Ltd. All rights reserved.</div>
+        <div class="payment-methods" title="Secured Payment Methods">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fa-solid fa-credit-card" title="RuPay / Cards"></i>
+          <i class="fa-solid fa-mobile-screen-button" title="UPI & Net Banking"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <!-- JavaScript App Logic -->
   <script src="app.js"></script>

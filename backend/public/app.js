@@ -1,6 +1,5 @@
 /**
- * GREENLY PURE VEG GROCERY — WEB CLIENT JAVASCRIPT
- * Live API Synchronization with Express Backend (/api/*)
+ * Greenly Storefront Web Client Script
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedSubcategory: 'all',
     searchQuery: '',
     sortOrder: 'default',
-    dietFilter: 'veg',
+    dietFilter: 'all',
     cart: {
       items: [],
       recycleBottles: false,
@@ -163,29 +162,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Update Theme & Hero Content for Diet Selection
   function updateThemeUI() {
+    document.querySelectorAll('.diet-filter-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.diet === state.dietFilter);
+    });
+
     if (state.dietFilter === 'non-veg') {
       document.body.classList.add('non-veg-theme');
-      if (vegBadgeBtn) vegBadgeBtn.classList.remove('active-diet');
-      if (nonVegBadgeBtn) nonVegBadgeBtn.classList.add('active-diet');
-
-      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-drumstick-bite"></i> 100% Fresh Non-Veg';
-      if (heroTitle) heroTitle.innerHTML = 'Fresh <span class="non-veg-symbol" style="display:inline-flex; vertical-align:middle; margin:0 4px;"><span class="non-veg-triangle"></span></span>-Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
+      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-drumstick-bite"></i> Fresh Poultry & Meats';
+      if (heroTitle) heroTitle.innerHTML = 'Fresh Non-Veg Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
       if (heroDesc) heroDesc.textContent = 'Farm-raised poultry, fresh sea catches, tender mutton cuts & premium free-range eggs delivered chilled.';
-      if (activeFilterLabel) {
-        activeFilterLabel.innerHTML = `Showing <strong id="productCount">${state.products ? state.products.length : 0}</strong> Fresh Non-Vegetarian Products`;
-      }
-    } else {
-      state.dietFilter = 'veg';
+    } else if (state.dietFilter === 'veg') {
       document.body.classList.remove('non-veg-theme');
-      if (nonVegBadgeBtn) nonVegBadgeBtn.classList.remove('active-diet');
-      if (vegBadgeBtn) vegBadgeBtn.classList.add('active-diet');
-
-      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest';
-      if (heroTitle) heroTitle.innerHTML = 'Pure <span class="veg-symbol" style="display:inline-flex; vertical-align:middle; margin:0 4px;"><span class="veg-dot"></span></span> Vegetarian Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
+      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-leaf"></i> Organic Veg Harvest';
+      if (heroTitle) heroTitle.innerHTML = 'Fresh & Natural Goodness,<br><span class="highlight">Direct to Your Kitchen.</span>';
       if (heroDesc) heroDesc.textContent = 'Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.';
-      if (activeFilterLabel) {
-        activeFilterLabel.innerHTML = `Showing <strong id="productCount">${state.products ? state.products.length : 0}</strong> Fresh Vegetarian Products`;
-      }
+    } else {
+      document.body.classList.remove('non-veg-theme');
+      if (heroChip) heroChip.innerHTML = '<i class="fa-solid fa-store"></i> All Groceries & Meats';
+      if (heroTitle) heroTitle.innerHTML = 'Fresh & Natural Essentials,<br><span class="highlight">Direct to Your Kitchen.</span>';
+      if (heroDesc) heroDesc.textContent = 'Explore fresh produce, dairy, bakery, beverages, cold-pressed oils, fresh poultry & wild seafood.';
     }
   }
 
@@ -566,10 +561,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     state.categories.forEach((cat) => {
       const isActive = state.selectedCategoryId === cat.categoryId;
-      const imgSrc = cat.image || 'https://lh3.googleusercontent.com/aida-public/AB6AXuCtJ6aPlYI-ROTDfAkotnh9VO8Z_X0opQYYRXNTUcPmvILUpzRQSaiYqmyNLT4eOT3yoqsFNVklQ-Ipfuug4PoJaNTism2U-GQeZ9CeiJGFeZYRX4mK-tUvtmtHM7QRXPYxOG192uP51TnOjlrG4dYzoe_J2y29Z2IHXUqclUVoH2h5KAAvMnRbVyzmF7UXVlK6oBP9F0-UwGXMI1b0uLy-FhlhHRuMF6V4sUCsDh7Yqx7ro57SSlUN9w';
+      const imgSrc = cat.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
       html += `
         <div class="cat-pill ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
-          <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCtJ6aPlYI-ROTDfAkotnh9VO8Z_X0opQYYRXNTUcPmvILUpzRQSaiYqmyNLT4eOT3yoqsFNVklQ-Ipfuug4PoJaNTism2U-GQeZ9CeiJGFeZYRX4mK-tUvtmtHM7QRXPYxOG192uP51TnOjlrG4dYzoe_J2y29Z2IHXUqclUVoH2h5KAAvMnRbVyzmF7UXVlK6oBP9F0-UwGXMI1b0uLy-FhlhHRuMF6V4sUCsDh7Yqx7ro57SSlUN9w'">
+          <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           <span class="cat-name">${cat.name}</span>
         </div>
       `;
@@ -662,7 +657,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render Products Grid
   function renderProductsGrid() {
-    productCount.textContent = state.products.length;
+    if (productCount) {
+      productCount.textContent = state.products.length;
+    }
 
     if (state.products.length === 0) {
       productsGrid.style.display = 'none';
@@ -686,12 +683,11 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="product-img-wrapper">
-            <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" alt="${p.name}" loading="lazy" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCtJ6aPlYI-ROTDfAkotnh9VO8Z_X0opQYYRXNTUcPmvILUpzRQSaiYqmyNLT4eOT3yoqsFNVklQ-Ipfuug4PoJaNTism2U-GQeZ9CeiJGFeZYRX4mK-tUvtmtHM7QRXPYxOG192uP51TnOjlrG4dYzoe_J2y29Z2IHXUqclUVoH2h5KAAvMnRbVyzmF7UXVlK6oBP9F0-UwGXMI1b0uLy-FhlhHRuMF6V4sUCsDh7Yqx7ro57SSlUN9w'">
+            <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           </div>
 
           <div class="product-info">
             <div class="product-meta">
-              ${p.vegetarian === false || p.dietType === 'non-veg' ? '<span class="non-veg-symbol" title="Non-Vegetarian"><span class="non-veg-triangle"></span></span>' : '<span class="veg-symbol" title="Pure Vegetarian"><span class="veg-dot"></span></span>'}
               <span class="brand-name-tag">${p.brand || 'Greenly'}</span>
               ${p.rating ? `<span class="rating-badge"><i class="fa-solid fa-star"></i> ${p.rating}</span>` : ''}
             </div>
@@ -824,7 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .map(
           (item) => `
         <div class="cart-item-card">
-          <img src="${item.thumbnail || ''}" class="cart-item-img" alt="${item.name}" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCtJ6aPlYI-ROTDfAkotnh9VO8Z_X0opQYYRXNTUcPmvILUpzRQSaiYqmyNLT4eOT3yoqsFNVklQ-Ipfuug4PoJaNTism2U-GQeZ9CeiJGFeZYRX4mK-tUvtmtHM7QRXPYxOG192uP51TnOjlrG4dYzoe_J2y29Z2IHXUqclUVoH2h5KAAvMnRbVyzmF7UXVlK6oBP9F0-UwGXMI1b0uLy-FhlhHRuMF6V4sUCsDh7Yqx7ro57SSlUN9w'">
+          <img src="${item.thumbnail || ''}" class="cart-item-img" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           <div class="cart-item-details">
             <h4 class="cart-item-title">${item.name}</h4>
             <span class="cart-item-unit">${item.unit || ''}</span>
@@ -1026,15 +1022,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       suggestions.forEach((p) => {
         const escapedName = escapeHTML(p.name);
-        const safeQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`(${safeQuery})`, 'gi');
-        const highlightedName = escapedName.replace(regex, '<mark>$1</mark>');
 
         html += `
           <div class="suggestion-item" data-id="${p.productId}" data-name="${escapeHTML(p.name)}">
             <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" class="suggestion-thumb" alt="${escapedName}" onerror="this.src='favicon.svg'">
             <div class="suggestion-info">
-              <span class="suggestion-name">${highlightedName}</span>
+              <span class="suggestion-name">${escapedName}</span>
             </div>
           </div>
         `;
@@ -1130,6 +1123,15 @@ document.addEventListener('DOMContentLoaded', () => {
       clearSearchBtn.style.display = 'none';
       if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
       loadProducts();
+    });
+
+    // Diet Filter Buttons (All / Veg / Non-Veg)
+    document.querySelectorAll('.diet-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.dietFilter = btn.dataset.diet;
+        updateThemeUI();
+        loadProducts();
+      });
     });
 
     // Sort Select
