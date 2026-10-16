@@ -136,7 +136,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavOrdersBtn = document.getElementById('mobileNavOrdersBtn');
   const mobileNavCartBtn = document.getElementById('mobileNavCartBtn');
   const mobileNavCartBadge = document.getElementById('mobileNavCartBadge');
-  const mobileNavAddressBtn = document.getElementById('mobileNavAddressBtn');
+  const mobileNavProfileBtn = document.getElementById('mobileNavProfileBtn');
+  const profileHeaderBtn = document.getElementById('profileHeaderBtn');
+  const profileModalOverlay = document.getElementById('profileModalOverlay');
+  const closeProfileModalBtn = document.getElementById('closeProfileModalBtn');
+  const profileMainView = document.getElementById('profileMainView');
+  const profileEditView = document.getElementById('profileEditView');
+  const profileEditBtn = document.getElementById('profileEditBtn');
+  const backToProfileBtn = document.getElementById('backToProfileBtn');
+  const cancelEditProfileBtn = document.getElementById('cancelEditProfileBtn');
+  const editProfileForm = document.getElementById('editProfileForm');
+  const editProfileName = document.getElementById('editProfileName');
+  const editProfilePhone = document.getElementById('editProfilePhone');
+  const editProfileEmail = document.getElementById('editProfileEmail');
+  const profileDisplayName = document.getElementById('profileDisplayName');
+  const profileDisplayPhone = document.getElementById('profileDisplayPhone');
+  const profileDisplayEmail = document.getElementById('profileDisplayEmail');
+  const profileAvatar = document.getElementById('profileAvatar');
+  const profileStatOrders = document.getElementById('profileStatOrders');
+  const profileCurrentAddressSubtitle = document.getElementById('profileCurrentAddressSubtitle');
+  const profileMenuOrdersBtn = document.getElementById('profileMenuOrdersBtn');
+  const profileMenuAddressBtn = document.getElementById('profileMenuAddressBtn');
+  const profileMenuCouponsBtn = document.getElementById('profileMenuCouponsBtn');
+  const profileMenuRecycleBtn = document.getElementById('profileMenuRecycleBtn');
+  const profileMenuHelpBtn = document.getElementById('profileMenuHelpBtn');
+  const profileVegToggle = document.getElementById('profileVegToggle');
+  const profileLogoutBtn = document.getElementById('profileLogoutBtn');
 
   // Helper: Toast Notifications
   function showToast(message, icon = 'fa-circle-check') {
@@ -1304,11 +1329,174 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    if (mobileNavAddressBtn) {
-      mobileNavAddressBtn.addEventListener('click', () => {
+    // Profile Interface Logic
+    function getUserProfile() {
+      const saved = localStorage.getItem('greenly_user_profile');
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {}
+      }
+      return {
+        name: 'Ananya Sharma',
+        phone: '+91 98450 12345',
+        email: 'ananya.sharma@greenly.in'
+      };
+    }
+
+    function syncProfileDisplay() {
+      const user = getUserProfile();
+      if (profileDisplayName) profileDisplayName.textContent = user.name;
+      if (profileDisplayPhone) profileDisplayPhone.innerHTML = `<i class="fa-solid fa-phone"></i> ${user.phone}`;
+      if (profileDisplayEmail) profileDisplayEmail.innerHTML = `<i class="fa-solid fa-envelope"></i> ${user.email}`;
+      if (profileAvatar) {
+        const initials = user.name
+          .split(' ')
+          .map((n) => n[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2) || 'AS';
+        profileAvatar.textContent = initials;
+      }
+      if (profileStatOrders && state.orders) {
+        profileStatOrders.textContent = Math.max(state.orders.length, 12);
+      }
+      if (profileCurrentAddressSubtitle && state.addresses && state.addresses.length > 0) {
+        const def = state.addresses.find((a) => a.isDefault) || state.addresses[0];
+        profileCurrentAddressSubtitle.textContent = `${def.house || ''}, ${def.street || ''}`;
+      }
+    }
+
+    function openProfileModal() {
+      syncProfileDisplay();
+      if (profileMainView) profileMainView.style.display = 'block';
+      if (profileEditView) profileEditView.style.display = 'none';
+      if (profileModalOverlay) {
+        profileModalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeProfileModal() {
+      if (profileModalOverlay) {
+        profileModalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
+      if (mobileNavHomeBtn) mobileNavHomeBtn.classList.add('active');
+    }
+
+    if (profileHeaderBtn) {
+      profileHeaderBtn.addEventListener('click', openProfileModal);
+    }
+
+    if (mobileNavProfileBtn) {
+      mobileNavProfileBtn.addEventListener('click', () => {
         document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavAddressBtn.classList.add('active');
+        mobileNavProfileBtn.classList.add('active');
+        openProfileModal();
+      });
+    }
+
+    if (closeProfileModalBtn) {
+      closeProfileModalBtn.addEventListener('click', closeProfileModal);
+    }
+
+    if (profileModalOverlay) {
+      profileModalOverlay.addEventListener('click', (e) => {
+        if (e.target === profileModalOverlay) closeProfileModal();
+      });
+    }
+
+    if (profileEditBtn) {
+      profileEditBtn.addEventListener('click', () => {
+        const user = getUserProfile();
+        if (editProfileName) editProfileName.value = user.name;
+        if (editProfilePhone) editProfilePhone.value = user.phone;
+        if (editProfileEmail) editProfileEmail.value = user.email;
+        if (profileMainView) profileMainView.style.display = 'none';
+        if (profileEditView) profileEditView.style.display = 'block';
+      });
+    }
+
+    if (backToProfileBtn) {
+      backToProfileBtn.addEventListener('click', () => {
+        if (profileMainView) profileMainView.style.display = 'block';
+        if (profileEditView) profileEditView.style.display = 'none';
+      });
+    }
+
+    if (cancelEditProfileBtn) {
+      cancelEditProfileBtn.addEventListener('click', () => {
+        if (profileMainView) profileMainView.style.display = 'block';
+        if (profileEditView) profileEditView.style.display = 'none';
+      });
+    }
+
+    if (editProfileForm) {
+      editProfileForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const updated = {
+          name: editProfileName.value.trim() || 'Ananya Sharma',
+          phone: editProfilePhone.value.trim() || '+91 98450 12345',
+          email: editProfileEmail.value.trim() || 'ananya.sharma@greenly.in'
+        };
+        localStorage.setItem('greenly_user_profile', JSON.stringify(updated));
+        syncProfileDisplay();
+        if (profileMainView) profileMainView.style.display = 'block';
+        if (profileEditView) profileEditView.style.display = 'none';
+        showToast('Profile updated successfully!', 'fa-user-check');
+      });
+    }
+
+    if (profileMenuOrdersBtn) {
+      profileMenuOrdersBtn.addEventListener('click', () => {
+        closeProfileModal();
+        openOrdersModal();
+      });
+    }
+
+    if (profileMenuAddressBtn) {
+      profileMenuAddressBtn.addEventListener('click', () => {
+        closeProfileModal();
         openAddressModal();
+      });
+    }
+
+    if (profileMenuCouponsBtn) {
+      profileMenuCouponsBtn.addEventListener('click', () => {
+        showToast('Coupon GREENFIRST active: ₹50 OFF on orders above ₹299!', 'fa-ticket');
+      });
+    }
+
+    if (profileMenuRecycleBtn) {
+      profileMenuRecycleBtn.addEventListener('click', () => {
+        showToast('Bottle Return: Hand glass bottles to your rider for ₹20 instant credit!', 'fa-recycle');
+      });
+    }
+
+    if (profileMenuHelpBtn) {
+      profileMenuHelpBtn.addEventListener('click', () => {
+        showToast('Connecting to Greenly 24x7 WhatsApp Care (+91 80 4000 9000)...', 'fa-headset');
+      });
+    }
+
+    if (profileVegToggle) {
+      profileVegToggle.addEventListener('change', () => {
+        const isVeg = profileVegToggle.checked;
+        state.dietFilter = isVeg ? 'veg' : 'all';
+        document.querySelectorAll('.diet-filter-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.diet === state.dietFilter);
+        });
+        loadProducts();
+        showToast(isVeg ? 'Veg Mode activated' : 'Showing all products', 'fa-leaf');
+      });
+    }
+
+    if (profileLogoutBtn) {
+      profileLogoutBtn.addEventListener('click', () => {
+        showToast('Logged out of Ananya Sharma account.', 'fa-right-from-bracket');
+        closeProfileModal();
       });
     }
 

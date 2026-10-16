@@ -22,7 +22,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=3.3">
 </head>
 
 <body>
@@ -75,6 +75,11 @@
           <button class="nav-action-btn" id="ordersHistoryBtn" type="button" title="My Orders">
             <i class="fa-solid fa-receipt"></i>
             <span>My Orders</span>
+          </button>
+
+          <button class="nav-action-btn" id="profileHeaderBtn" type="button" title="My Profile">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
           </button>
 
           <button class="cart-trigger-btn" id="cartTriggerBtn" type="button" title="My Cart">
@@ -489,6 +494,205 @@
     </div>
   </div>
 
+  <!-- User Profile Modal Interface -->
+  <div class="modal-overlay" id="profileModalOverlay">
+    <div class="modal-card profile-modal-card">
+      <div class="profile-modal-header">
+        <div class="profile-header-title">
+          <div class="profile-header-icon-box">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div>
+            <h3>My Profile</h3>
+            <p class="profile-modal-sub">Account, delivery addresses & eco-credits</p>
+          </div>
+        </div>
+        <button class="close-drawer-btn" id="closeProfileModalBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="profile-modal-body">
+        <!-- View 1: Main Profile Dashboard -->
+        <div id="profileMainView">
+          <!-- User Identity Card -->
+          <div class="profile-user-card">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" id="profileAvatar">AS</div>
+              <div class="profile-avatar-badge" title="Verified Account"><i class="fa-solid fa-check"></i></div>
+            </div>
+            <div class="profile-user-meta">
+              <div class="profile-user-top">
+                <h4 class="profile-user-name" id="profileDisplayName">Ananya Sharma</h4>
+                <button class="profile-edit-btn" id="profileEditBtn" type="button">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+              </div>
+              <p class="profile-user-phone" id="profileDisplayPhone"><i class="fa-solid fa-phone"></i> +91 98450 12345</p>
+              <p class="profile-user-email" id="profileDisplayEmail"><i class="fa-solid fa-envelope"></i> ananya.sharma@greenly.in</p>
+              <div class="profile-membership-pill">
+                <i class="fa-solid fa-crown"></i> Greenly Elite Member • 15-Min Priority
+              </div>
+            </div>
+          </div>
+
+          <!-- Eco & Wallet Impact Bar -->
+          <div class="profile-stats-grid">
+            <div class="profile-stat-box wallet-box">
+              <div class="stat-icon-wrap"><i class="fa-solid fa-wallet"></i></div>
+              <div class="stat-meta">
+                <span class="stat-val">₹150</span>
+                <span class="stat-lbl">Green Wallet</span>
+              </div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="stat-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></div>
+              <div class="stat-meta">
+                <span class="stat-val" id="profileStatOrders">12</span>
+                <span class="stat-lbl">Total Orders</span>
+              </div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="stat-icon-wrap eco"><i class="fa-solid fa-recycle"></i></div>
+              <div class="stat-meta">
+                <span class="stat-val">6</span>
+                <span class="stat-lbl">Bottles Returned</span>
+              </div>
+            </div>
+            <div class="profile-stat-box">
+              <div class="stat-icon-wrap eco"><i class="fa-solid fa-leaf"></i></div>
+              <div class="stat-meta">
+                <span class="stat-val">14.2 kg</span>
+                <span class="stat-lbl">CO₂ Offset</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Menu Sections -->
+          <div class="profile-menu-section">
+            <h5 class="profile-section-title">Account & Orders</h5>
+            <div class="profile-menu-list">
+              <div class="profile-menu-item" id="profileMenuOrdersBtn">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box"><i class="fa-solid fa-receipt"></i></div>
+                  <div>
+                    <span class="menu-title">Order History</span>
+                    <span class="menu-subtitle">View past orders, track delivery & reorder</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+              </div>
+
+              <div class="profile-menu-item" id="profileMenuAddressBtn">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                  <div>
+                    <span class="menu-title">Delivery Addresses</span>
+                    <span class="menu-subtitle" id="profileCurrentAddressSubtitle">Flat 402, Sunrise Apts, Indiranagar</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+              </div>
+
+              <div class="profile-menu-item" id="profileMenuCouponsBtn">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box"><i class="fa-solid fa-ticket"></i></div>
+                  <div>
+                    <span class="menu-title">Coupons & Vouchers</span>
+                    <span class="menu-subtitle">GREENFIRST (₹50 OFF) available</span>
+                  </div>
+                </div>
+                <span class="menu-badge">1 Active</span>
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-menu-section">
+            <h5 class="profile-section-title">Preferences & Green Rewards</h5>
+            <div class="profile-menu-list">
+              <div class="profile-menu-item toggle-item">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box veg"><i class="fa-solid fa-leaf"></i></div>
+                  <div>
+                    <span class="menu-title">Veg Mode Only</span>
+                    <span class="menu-subtitle">Browse strictly vegetarian products</span>
+                  </div>
+                </div>
+                <label class="theme-switch" for="profileVegToggle">
+                  <input type="checkbox" id="profileVegToggle">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+              <div class="profile-menu-item" id="profileMenuRecycleBtn">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box eco"><i class="fa-solid fa-recycle"></i></div>
+                  <div>
+                    <span class="menu-title">Glass Bottle Return Program</span>
+                    <span class="menu-subtitle">Get ₹20 instant credit per returnable glass bottle</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+              </div>
+
+              <div class="profile-menu-item" id="profileMenuHelpBtn">
+                <div class="menu-item-left">
+                  <div class="menu-icon-box"><i class="fa-solid fa-headset"></i></div>
+                  <div>
+                    <span class="menu-title">24x7 Customer Support</span>
+                    <span class="menu-subtitle">Instant WhatsApp assistance & FAQs</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right menu-arrow"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sign Out Action -->
+          <div class="profile-footer-action">
+            <button class="btn-logout" id="profileLogoutBtn" type="button">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i> Switch Account / Log Out
+            </button>
+            <span class="app-version-tag">Greenly Web v3.3 • Made with 💚 in Bengaluru</span>
+          </div>
+        </div>
+
+        <!-- View 2: Edit Profile Sub-View -->
+        <div id="profileEditView" style="display: none;">
+          <form id="editProfileForm">
+            <div class="edit-profile-header">
+              <button type="button" class="back-link-btn" id="backToProfileBtn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Profile
+              </button>
+              <h4>Edit Personal Details</h4>
+            </div>
+
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="editProfileName" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" id="editProfilePhone" required placeholder="+91 98765 43210">
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="editProfileEmail" placeholder="your.name@example.com">
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" id="cancelEditProfileBtn">Cancel</button>
+              <button type="submit" class="btn-save" id="saveEditProfileBtn">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -597,14 +801,14 @@
       </div>
       <span>Cart</span>
     </button>
-    <button class="mobile-nav-item" id="mobileNavAddressBtn" type="button">
-      <i class="fa-solid fa-location-dot"></i>
-      <span>Address</span>
+    <button class="mobile-nav-item" id="mobileNavProfileBtn" type="button">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
     </button>
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=3.2"></script>
+  <script src="app.js?v=3.3"></script>
 </body>
 
 </html>
