@@ -547,6 +547,54 @@ const products = [
     rating: 4.9,
     reviewCount: 240,
     tags: ['bread', 'sourdough', 'wheat bread', 'bakery', 'fresh bread', 'toast', 'loaf', 'whole wheat bread']
+  },
+  {
+    productId: 'p_herbal_dishwash_gel',
+    name: 'Herbal Citrus Dishwash Gel (Concentrate)',
+    slug: 'herbal-citrus-dishwash-gel',
+    brand: 'Greenly Eco',
+    categoryId: 'cat_household_care',
+    subcategory: 'Dishwash & Kitchen',
+    description: '100% plant-based degreasing formula infused with lemon peel oil and neem extract. Tough on grease, gentle on hands.',
+    images: ['https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80'],
+    thumbnail: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80',
+    unit: 'Bottle',
+    quantity: '500 ml',
+    mrpINR: 160,
+    sellingPriceINR: 135,
+    stock: 50,
+    available: true,
+    vegetarian: true,
+    featured: true,
+    bestseller: true,
+    badge: 'Plant Powered',
+    rating: 4.8,
+    reviewCount: 190,
+    tags: ['dishwash', 'cleaner', 'household', 'kitchen', 'cleaning', 'eco friendly']
+  },
+  {
+    productId: 'p_neem_floor_cleaner',
+    name: 'Natural Neem & Lemongrass Floor Cleaner',
+    slug: 'natural-neem-lemongrass-floor-cleaner',
+    brand: 'Greenly Eco',
+    categoryId: 'cat_household_care',
+    subcategory: 'Floor & Surface Cleaners',
+    description: 'Naturally disinfectant botanical floor cleaner powered by pure organic neem oil and fresh lemongrass essential oil.',
+    images: ['https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=600&q=80'],
+    thumbnail: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=600&q=80',
+    unit: 'Bottle',
+    quantity: '1 L',
+    mrpINR: 220,
+    sellingPriceINR: 185,
+    stock: 45,
+    available: true,
+    vegetarian: true,
+    featured: false,
+    bestseller: true,
+    badge: 'Chemical Free',
+    rating: 4.9,
+    reviewCount: 210,
+    tags: ['floor cleaner', 'neem', 'household', 'surface cleaner', 'cleaning']
   }
 ];
 
@@ -560,7 +608,7 @@ const seedDB = async () => {
     await Category.insertMany(categories);
     await Product.insertMany(products);
 
-    console.log('[Seed] Categories & 100% Vegetarian Products seeded successfully');
+    console.log('[Seed] Categories & Products seeded successfully');
     process.exit(0);
   } catch (err) {
     console.error(`[Seed Error]: ${err.message}`);

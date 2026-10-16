@@ -443,7 +443,7 @@ fun HomeScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
 
                                 val trustPoints = listOf(
-                                    "100% Vegetarian & Plant Sourced — Never any meat or fish",
+                                    "100% Farm Fresh & Pure Sourced — Quality Guaranteed",
                                     "Zero Artificial Carbide or Wax Coating on Fruits",
                                     "Cold-Chain Stored at strict 4°C until Doorstep Delivery",
                                     "Return Glass Milk Bottles for ₹20 Wallet Credit"

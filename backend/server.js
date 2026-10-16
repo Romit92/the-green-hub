@@ -20,6 +20,9 @@ dotenv.config();
 
 const app = express();
 
+// Enable trust proxy for reverse proxies (Vercel, Cloudflare, etc.)
+app.set('trust proxy', 1);
+
 // Security Middlewares (allowing CDN assets for fonts & product images)
 app.use(
   helmet({
@@ -40,6 +43,7 @@ const limiter = rateLimit({
   max: 300, // Limit each IP to 300 requests per windowMs
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { xForwardedForHeader: false },
   message: {
     success: false,
     message: 'Too many requests from this IP, please try again after 15 minutes'
@@ -54,6 +58,21 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
+
+// Ensure database connection for serverless invocations (e.g., Vercel)
+app.use(async (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    try {
+      await connectDB();
+    } catch (err) {
+      return res.status(500).json({
+        success: false,
+        message: 'Database connection error on serverless instance. Please check MONGO_URI.'
+      });
+    }
+  }
+  next();
+});
 
 // Mount Routes
 app.use('/api/auth', authRoutes);
@@ -75,11 +94,18 @@ app.use('*', (req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
+const ALT_PORT = 5050;
+const HOST = '0.0.0.0';
 
-if (process.env.NODE_ENV !== 'test') {
+// Only bind to local ports if not running in a serverless environment like Vercel
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'test') {
   connectDB().then(() => {
-    app.listen(PORT, () => {
-      console.log(`[Greenly Server] Running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    app.listen(PORT, HOST, () => {
+      console.log(`[Greenly Server] Running on port ${PORT}`);
+    });
+    // Alternative port 5050 bypasses any cached HSTS / SSL states on mobile browsers
+    app.listen(ALT_PORT, HOST, () => {
+      console.log(`[Greenly Server] Running on alt port ${ALT_PORT}`);
     });
   });
 }

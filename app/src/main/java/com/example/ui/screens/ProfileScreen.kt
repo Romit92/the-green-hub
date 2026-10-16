@@ -299,7 +299,7 @@ fun ProfileScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Greenly v2.4.0 • 100% Pure Vegetarian Daily Grocery",
+                            text = "Greenly v2.4.0 • Premium Grocery & Daily Essentials",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.outline
                         )

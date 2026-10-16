@@ -1,6 +1,6 @@
 # The Green Hub (Greenly)
 
-100% Vegetarian Grocery & Daily Necessities Platform.
+Premium Grocery & Daily Essentials Platform.
 
 ## Run Locally
 

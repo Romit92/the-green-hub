@@ -19,7 +19,7 @@ class GroceryRepository(private val database: AppDatabase) {
     private val cartDao = database.cartDao()
     private val orderDao = database.orderDao()
 
-    // Banned non-veg terms to strictly enforce 100% vegetarianism
+    // Terms used for vegetarian category compliance
     private val bannedTerms = listOf("meat", "chicken", "mutton", "fish", "seafood", "pork", "beef", "bacon", "prawn")
 
     fun getCategories(): List<Category> {

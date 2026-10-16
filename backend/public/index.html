@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Greenly | Premium Grocery & Daily Essentials</title>
-  <meta name="description" content="Shop premium groceries, farm-fresh vegetables, organic A2 milk, whole wheat flour, and artisanal daily essentials delivered in 15 minutes.">
-  
+  <meta name="description"
+    content="Shop premium groceries, farm-fresh vegetables, organic A2 milk, whole wheat flour, and artisanal daily essentials delivered in 15 minutes.">
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="shortcut icon" href="favicon.svg">
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
+
 <body>
 
   <!-- Top Announcement Bar -->
@@ -34,70 +39,71 @@
   <!-- Header Navigation -->
   <header class="navbar">
     <div class="nav-container">
-      <!-- Brand Logo -->
-      <a href="#" class="brand-logo" id="brandLogo">
-        <img src="favicon.svg" alt="Greenly Logo" width="42" height="42" style="border-radius: 12px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);">
-        <div class="logo-text">
-          <span class="brand-name">Greenly</span>
-        </div>
-      </a>
+      <!-- Row 1: Brand Logo & Location Selector in a single flex line -->
+      <div class="nav-row-top">
+        <a href="#" class="brand-logo" id="brandLogo">
+          <img src="favicon.svg" alt="Greenly Logo" width="36" height="36"
+            style="border-radius: 10px; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);">
+          <div class="logo-text">
+            <span class="brand-name">Greenly</span>
+          </div>
+        </a>
 
-      <!-- Location Selector -->
-      <div class="location-pill" id="locationSelector">
-        <i class="fa-solid fa-location-dot loc-icon"></i>
-        <div class="loc-text">
-          <span class="loc-title">Deliver to <strong>Home</strong></span>
-          <span class="loc-address">Indiranagar, Bengaluru - 560038</span>
+        <div class="location-pill" id="locationSelector">
+          <i class="fa-solid fa-location-dot loc-icon"></i>
+          <div class="loc-text">
+            <span class="loc-title">Deliver to <strong>Home</strong></span>
+            <span class="loc-address">Indiranagar, Bengaluru - 560038</span>
+          </div>
+          <i class="fa-solid fa-chevron-down caret-icon"></i>
         </div>
-        <i class="fa-solid fa-chevron-down caret-icon"></i>
       </div>
 
-      <!-- Search Bar -->
-      <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, A2 ghee, chakki atta..." autocomplete="off">
-        <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      <!-- Row 2: Nav Actions (My Orders & My Cart) + Wide Search Bar -->
+      <div class="nav-row-bottom">
+        <div class="nav-actions">
+          <button class="nav-action-btn" id="ordersHistoryBtn" type="button" title="My Orders">
+            <i class="fa-solid fa-receipt"></i>
+            <span>My Orders</span>
+          </button>
 
-        <!-- Live Search Suggestions Dropdown -->
-        <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
-      </div>
+          <button class="cart-trigger-btn" id="cartTriggerBtn" type="button" title="My Cart">
+            <div class="cart-icon-wrapper">
+              <i class="fa-solid fa-basket-shopping"></i>
+              <span class="cart-badge-count" id="cartBadgeCount">0</span>
+            </div>
+            <div class="cart-total-info">
+              <span class="cart-label">My Cart</span>
+              <span class="cart-total-price" id="cartTotalPrice">₹0</span>
+            </div>
+          </button>
+        </div>
 
-      <!-- Right Nav Action Controls -->
-      <div class="nav-actions">
-        <!-- Unified Segmented Switch Container -->
-
-
-        <button class="nav-action-btn" id="ordersHistoryBtn">
-          <i class="fa-solid fa-receipt"></i>
-          <span>My Orders</span>
-        </button>
-
-        <button class="cart-trigger-btn" id="cartTriggerBtn">
-          <div class="cart-icon-wrapper">
-            <i class="fa-solid fa-basket-shopping"></i>
-            <span class="cart-badge-count" id="cartBadgeCount">0</span>
-          </div>
-          <div class="cart-total-info">
-            <span class="cart-label">My Cart</span>
-            <span class="cart-total-price" id="cartTotalPrice">₹0</span>
-          </div>
-        </button>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, ghee..."
+            autocomplete="off">
+          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Container -->
   <main class="main-layout">
-    
+
     <!-- Hero Banner Carousel -->
     <section class="hero-section">
       <div class="hero-card">
         <div class="hero-content">
-          <span class="hero-chip" id="heroChip"><i class="fa-solid fa-shield-heart"></i> 100% Farm Fresh Harvest</span>
-          <h1 class="hero-title" id="heroTitle">Fresh & Natural Goodness,<br><span class="highlight">Direct to Your Kitchen.</span></h1>
-          <p class="hero-desc" id="heroDesc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2 milk in returnable glass bottles.</p>
+          <span class="hero-chip" id="heroChip"><i class="fa-solid fa-shield-heart"></i> Farm Fresh Harvest</span>
+          <h1 class="hero-title" id="heroTitle">Fresh & Natural Goodness,<br><span class="highlight">Direct to Your
+              Kitchen.</span></h1>
+          <p class="hero-desc" id="heroDesc">Organic greens, stone-ground attas, cold-pressed oils & single-origin A2
+            milk in returnable glass bottles.</p>
           <div class="hero-features">
             <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> 15-Min Express Delivery</div>
             <div class="feature-item"><i class="fa-solid fa-snowflake"></i> Chilled Supply Chain</div>
@@ -206,7 +212,8 @@
 
       <!-- Empty Cart View -->
       <div class="empty-cart-view" id="emptyCartView">
-        <div class="empty-cart-illustration"><i class="fa-solid fa-basket-shopping" style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
+        <div class="empty-cart-illustration"><i class="fa-solid fa-basket-shopping"
+            style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
         <h4>Your basket is empty</h4>
         <p>Explore farm-fresh produce and daily dairy essentials to build your basket.</p>
         <button class="btn-primary" id="startShoppingBtn">Start Shopping</button>
@@ -221,7 +228,8 @@
             <div class="checkbox-custom"></div>
             <div class="recycle-info">
               <span class="recycle-title"><i class="fa-solid fa-recycle"></i> Return Glass Milk Bottles</span>
-              <span class="recycle-desc">Hand over empty glass bottles to courier for <strong>₹20 Instant Credit</strong></span>
+              <span class="recycle-desc">Hand over empty glass bottles to courier for <strong>₹20 Instant
+                  Credit</strong></span>
             </div>
           </label>
         </div>
@@ -313,7 +321,7 @@
       </div>
       <h2>Order Placed Successfully!</h2>
       <p class="order-num-text">Order ID: <strong id="modalOrderNum">#GRN-84920</strong></p>
-      
+
       <!-- Order Status Timeline -->
       <div class="order-timeline">
         <div class="timeline-step completed">
@@ -386,7 +394,7 @@
         <!-- View 2: Add / Edit Address Form -->
         <form id="addressForm" style="display: none;">
           <input type="hidden" id="addrFormId" value="">
-          
+
           <div class="form-row">
             <div class="form-group">
               <label>Full Name *</label>
@@ -401,9 +409,12 @@
           <div class="form-group">
             <label>Save As (Address Type)</label>
             <div class="addr-type-selector">
-              <button type="button" class="addr-type-btn active" data-type="Home"><i class="fa-solid fa-house"></i> Home</button>
-              <button type="button" class="addr-type-btn" data-type="Work"><i class="fa-solid fa-briefcase"></i> Work</button>
-              <button type="button" class="addr-type-btn" data-type="Other"><i class="fa-solid fa-location-dot"></i> Other</button>
+              <button type="button" class="addr-type-btn active" data-type="Home"><i class="fa-solid fa-house"></i>
+                Home</button>
+              <button type="button" class="addr-type-btn" data-type="Work"><i class="fa-solid fa-briefcase"></i>
+                Work</button>
+              <button type="button" class="addr-type-btn" data-type="Other"><i class="fa-solid fa-location-dot"></i>
+                Other</button>
             </div>
           </div>
 
@@ -468,7 +479,8 @@
 
         <!-- Empty Orders View -->
         <div class="empty-orders-view" id="emptyOrdersView" style="display: none;">
-          <div class="empty-orders-illustration"><i class="fa-solid fa-box-open" style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
+          <div class="empty-orders-illustration"><i class="fa-solid fa-box-open"
+              style="font-size: 40px; color: var(--primary); opacity: 0.85;"></i></div>
           <h4>No orders placed yet</h4>
           <p>Your order history will appear here once you place an order.</p>
           <button class="btn-primary" id="startShoppingFromOrdersBtn">Start Shopping</button>
@@ -485,11 +497,13 @@
     <div class="footer-container">
       <div class="footer-top-grid">
         <div class="footer-brand">
-          <a href="#" class="brand-logo" style="text-decoration: none; color: var(--text-primary); display: inline-flex; align-items: center; gap: 10px;">
+          <a href="#" class="brand-logo"
+            style="text-decoration: none; color: var(--text-primary); display: inline-flex; align-items: center; gap: 10px;">
             <img src="favicon.svg" alt="Greenly Logo" width="36" height="36" style="border-radius: 10px;">
             <span style="font-size: 20px; font-weight: 800;">Greenly</span>
           </a>
-          <p>Farm-fresh groceries, stone-ground flours, cold-pressed oils, dairy, and daily essentials delivered to your doorstep in 15 minutes.</p>
+          <p>Farm-fresh groceries, stone-ground flours, cold-pressed oils, dairy, and daily essentials delivered to your
+            doorstep in 15 minutes.</p>
           <div class="footer-badges">
             <span class="f-badge"><i class="fa-solid fa-shield-halved"></i> 100% Quality Guaranteed</span>
             <span class="f-badge"><i class="fa-solid fa-truck-fast"></i> Express Delivery</span>
@@ -546,8 +560,51 @@
       </div>
     </div>
   </footer>
+ 
+  <!-- Mobile Floating Cart Strip (Phone view only) -->
+  <aside class="mobile-floating-cart-bar" id="mobileFloatingCartBar" aria-label="Quick cart checkout">
+    <div class="mobile-floating-cart-inner" id="mobileFloatingCartBtn">
+      <div class="mobile-floating-cart-left">
+        <span class="mobile-floating-count" id="mobileFloatingCartCount">0 items</span>
+        <span class="mobile-floating-divider">•</span>
+        <span class="mobile-floating-price" id="mobileFloatingCartPrice">₹0</span>
+      </div>
+      <div class="mobile-floating-cart-right">
+        <span>View Basket</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Bottom Navigation Bar (Phone view only) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-item active" id="mobileNavHomeBtn" type="button">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-item" id="mobileNavCategoriesBtn" type="button">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Categories</span>
+    </button>
+    <button class="mobile-nav-item" id="mobileNavOrdersBtn" type="button">
+      <i class="fa-solid fa-receipt"></i>
+      <span>Orders</span>
+    </button>
+    <button class="mobile-nav-item" id="mobileNavCartBtn" type="button">
+      <div class="mobile-nav-cart-wrapper">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="mobile-nav-badge" id="mobileNavCartBadge">0</span>
+      </div>
+      <span>Cart</span>
+    </button>
+    <button class="mobile-nav-item" id="mobileNavAddressBtn" type="button">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Address</span>
+    </button>
+  </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js"></script>
+  <script src="app.js?v=2.3"></script>
 </body>
+
 </html>

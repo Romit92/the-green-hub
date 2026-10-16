@@ -415,13 +415,13 @@ fun ProductDetailScreen(
                             Spacer(modifier = Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "100% Vegetarian Certified",
+                                    text = "100% Quality Certified",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
                                     color = GreenlyPrimary
                                 )
                                 Text(
-                                    text = "Clean ingredients with zero chemical preservatives, animal extracts, or synthetic additives.",
+                                    text = "Clean ingredients with zero chemical preservatives, harmful adulterants, or synthetic additives.",
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

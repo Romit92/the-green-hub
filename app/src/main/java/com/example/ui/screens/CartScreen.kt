@@ -178,7 +178,7 @@ fun CartScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Explore 100% vegetarian farm-fresh vegetables, dairy, grains and cold-pressed oils.",
+                        text = "Explore farm-fresh vegetables, dairy, grains, and daily essentials.",
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.outline,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center

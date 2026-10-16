@@ -11,17 +11,19 @@ const getProducts = async (req, res, next) => {
       available: true
     };
 
-    if (diet === 'veg') {
-      query.vegetarian = true;
-    } else if (diet === 'non-veg') {
-      query.vegetarian = false;
+    if (diet && diet.toLowerCase() !== 'all') {
+      if (diet === 'veg') {
+        query.vegetarian = true;
+      } else if (diet === 'non-veg') {
+        query.vegetarian = false;
+      }
     }
 
-    if (category) {
+    if (category && category.toLowerCase() !== 'all') {
       query.categoryId = category;
     }
 
-    if (subcategory && !subcategory.startsWith('All')) {
+    if (subcategory && !subcategory.toLowerCase().startsWith('all')) {
       query.subcategory = subcategory;
     }
 

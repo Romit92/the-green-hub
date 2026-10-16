@@ -2,8 +2,8 @@ const { FORBIDDEN_NON_VEG_TERMS } = require('../utils/constants');
 const ApiResponse = require('../utils/apiResponse');
 
 /**
- * Enforces 100% pure vegetarian compliance.
- * Rejects any request payload attempting to create or update products containing non-veg ingredients or names.
+ * Validates vegetarian product compliance for veg category items.
+ * Rejects any request payload attempting to create vegetarian products containing non-veg ingredients or names.
  */
 const vegEnforcerMiddleware = (req, res, next) => {
   const bodyString = JSON.stringify(req.body || {}).toLowerCase();
@@ -12,7 +12,7 @@ const vegEnforcerMiddleware = (req, res, next) => {
     if (bodyString.includes(term)) {
       return ApiResponse.error(
         res,
-        `Greenly is a 100% vegetarian platform. Creation or inclusion of '${term}' or any non-vegetarian items is strictly prohibited.`,
+        `Vegetarian items cannot include '${term}' or non-vegetarian ingredients.`,
         400
       );
     }
@@ -22,7 +22,7 @@ const vegEnforcerMiddleware = (req, res, next) => {
   if (req.body && req.body.vegetarian === false) {
     return ApiResponse.error(
       res,
-      'Greenly is a 100% vegetarian platform. Products must have vegetarian=true.',
+      'This endpoint requires products to have vegetarian=true.',
       400
     );
   }

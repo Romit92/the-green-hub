@@ -1,22 +1,38 @@
 const mongoose = require('mongoose');
 
+let cachedConnection = null;
+
 const connectDB = async () => {
+  if (cachedConnection && mongoose.connection.readyState === 1) {
+    return cachedConnection;
+  }
+
   const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/greenly_grocery';
   try {
     const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 2500
+      serverSelectionTimeoutMS: 3000
     });
-    console.log(`[Greenly MongoDB] Connected to external MongoDB at ${conn.connection.host}`);
+    cachedConnection = conn;
+    console.log(`[Greenly MongoDB] Connected to MongoDB at ${conn.connection.host}`);
     await autoSeed();
+    return conn;
   } catch (error) {
+    // In serverless (Vercel), MongoMemoryServer cannot run due to read-only container limits
+    if (process.env.VERCEL) {
+      console.error(`[Greenly DB] Vercel MongoDB connection error: ${error.message}. Please configure MONGO_URI in Vercel Project Settings.`);
+      throw error;
+    }
+
     console.log(`[Greenly DB] External MongoDB unavailable (${error.message}). Initializing MongoMemoryServer...`);
     try {
       const { MongoMemoryServer } = require('mongodb-memory-server');
       const mongod = await MongoMemoryServer.create();
       const uri = mongod.getUri();
-      await mongoose.connect(uri);
+      const conn = await mongoose.connect(uri);
+      cachedConnection = conn;
       console.log(`[Greenly DB] Connected to In-Memory MongoDB instance at ${uri}`);
       await autoSeed();
+      return conn;
     } catch (memErr) {
       console.error(`[Greenly DB] Connection failed: ${memErr.message}`);
       process.exit(1);
@@ -30,11 +46,14 @@ const autoSeed = async () => {
     const Product = require('../models/Product');
     const { categories, products } = require('../seed/seedData');
 
-    await Category.deleteMany();
-    await Product.deleteMany();
-    await Category.insertMany(categories);
-    await Product.insertMany(products);
-    console.log(`[Greenly DB] Database seeded with ${categories.length} categories and ${products.length} products.`);
+    const existingCount = await Product.countDocuments();
+    if (existingCount === 0) {
+      await Category.deleteMany();
+      await Product.deleteMany();
+      await Category.insertMany(categories);
+      await Product.insertMany(products);
+      console.log(`[Greenly DB] Database seeded with ${categories.length} categories and ${products.length} products.`);
+    }
   } catch (err) {
     console.error(`[Greenly DB] Auto-seed error: ${err.message}`);
   }

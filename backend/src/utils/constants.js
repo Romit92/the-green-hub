@@ -1,4 +1,4 @@
-// Strict vegetarian rule: 100% vegetarian products only.
+// Restricted non-veg terms for vegetarian products categorization.
 const FORBIDDEN_NON_VEG_TERMS = [
   'meat',
   'chicken',
@@ -48,7 +48,7 @@ const PRICING_CONFIG = {
     GREENFIRST: {
       minSubtotal: 199,
       discountAmount: 50,
-      description: '₹50 OFF on first pure-veg green grocery order'
+      description: '₹50 OFF on first grocery order'
     }
   }
 };
