@@ -80,6 +80,7 @@ body {
   padding: 8px 16px;
   text-align: center;
   border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+  overflow: hidden;
 }
 
 .announcement-content {
@@ -88,6 +89,15 @@ body {
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.announcement-content::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .announcement-content .dot {
@@ -2428,26 +2438,36 @@ body.non-veg-theme .qty-control-btn {
 
   .announcement-bar {
     font-size: 11px;
-    padding: 6px 12px;
+    padding: 6px 10px;
+    overflow: hidden;
   }
 
   .announcement-content {
-    gap: 8px;
+    gap: 7px;
     flex-wrap: nowrap;
-    overflow-x: auto;
+    justify-content: center;
+    overflow: hidden;
     white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .announcement-content::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 
   /* Compact 2-Row Mobile App Header */
   .navbar {
-    padding: 7px 0;
+    padding: 8px 0;
   }
 
   .nav-container {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    padding: 0 10px;
+    gap: 8px;
+    padding: 0 12px;
   }
 
   /* Row 1: Brand Logo & Delivery Location Pill in ONE SINGLE LINE */
@@ -2468,64 +2488,74 @@ body.non-veg-theme .qty-control-btn {
   }
 
   .brand-logo img {
-    width: 32px !important;
-    height: 32px !important;
+    width: 34px !important;
+    height: 34px !important;
     border-radius: 9px !important;
   }
 
   .brand-name {
-    font-size: 18px;
+    font-size: 19px;
   }
 
+  /* Compact, Right-Aligned Delivery Location Pill */
   .location-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    flex: 1 1 auto;
-    max-width: calc(100% - 105px);
+    gap: 5px;
+    flex: 0 1 auto;
+    max-width: 180px;
     min-width: 0;
-    padding: 5px 9px;
+    padding: 4px 9px;
     border-radius: 9999px;
     margin-left: auto;
     white-space: nowrap;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
   }
 
   .loc-icon {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--primary);
     flex-shrink: 0;
   }
 
   .loc-text {
-    font-size: 10.5px;
+    font-size: 10px;
     min-width: 0;
     overflow: hidden;
+    line-height: 1.15;
   }
 
   .loc-title {
     font-size: 9.5px;
     white-space: nowrap;
-    line-height: 1.2;
+    line-height: 1.15;
+    display: block;
   }
 
   .loc-address {
-    font-size: 9px;
+    font-size: 8.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.2;
+    line-height: 1.15;
+    max-width: 115px;
+    display: block;
+    color: var(--text-muted);
   }
 
   .caret-icon {
-    font-size: 9px;
+    font-size: 8px;
     flex-shrink: 0;
+    opacity: 0.65;
+    margin-left: 1px;
   }
 
-  /* Row 2: All 3 on ONE single line - My Orders, My Cart, and Wide Search Bar */
+  /* Row 2: All 3 on ONE single line - Search Bar, My Orders, and Cart */
   .nav-row-bottom {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     width: 100%;
     flex-wrap: nowrap;
   }
@@ -2533,43 +2563,45 @@ body.non-veg-theme .qty-control-btn {
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     flex: 0 0 auto;
+    order: 2;
   }
 
-  /* Shrunk My Orders button */
+  /* My Orders button with increased width & height for touch console feel */
   .nav-action-btn#ordersHistoryBtn {
-    height: 34px;
-    padding: 0 8px;
-    font-size: 11px;
+    height: 39px;
+    padding: 0 11px;
+    font-size: 11.5px;
     font-weight: 600;
     white-space: nowrap;
-    border-radius: var(--radius-sm, 10px);
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
     flex: 0 0 auto;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 
   .nav-action-btn#ordersHistoryBtn i {
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--primary);
   }
 
-  /* Shrunk My Cart button with balanced width & No "My Cart" text */
+  /* My Cart button with increased width & height for touch console feel */
   .cart-trigger-btn#cartTriggerBtn {
-    height: 34px;
-    padding: 0 9px;
+    height: 39px;
+    padding: 0 12px;
     white-space: nowrap;
-    border-radius: var(--radius-sm, 10px);
+    border-radius: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
     flex: 0 0 auto;
     background: linear-gradient(135deg, #10b981 0%, #047857 100%);
     border: none;
@@ -2585,7 +2617,7 @@ body.non-veg-theme .qty-control-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   /* Red Badge above Cart Corner */
@@ -2595,11 +2627,11 @@ body.non-veg-theme .qty-control-btn {
     right: -8px;
     background: #ef4444;
     color: #ffffff;
-    font-size: 9px;
+    font-size: 9.5px;
     font-weight: 800;
-    min-width: 15px;
-    height: 15px;
-    padding: 0 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
     border-radius: 9999px;
     display: flex;
     align-items: center;
@@ -2615,38 +2647,40 @@ body.non-veg-theme .qty-control-btn {
 
   .cart-trigger-btn .cart-total-price {
     font-family: 'Outfit', sans-serif;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     color: #ffffff;
     white-space: nowrap;
   }
 
-  /* Wide Search Bar takes ALL remaining width on Row 2 */
+  /* Search Bar with increased width & height for touch console feel */
   .search-box {
     flex: 1 1 0% !important;
-    min-width: 0 !important;
-    width: 0 !important;
+    min-width: 120px !important;
+    width: auto !important;
     max-width: none !important;
-    height: 34px;
+    height: 39px;
     display: flex;
     align-items: center;
     position: relative;
     margin: 0;
+    order: 1;
   }
 
   .search-box input {
-    height: 34px !important;
+    height: 39px !important;
     width: 100% !important;
     min-width: 0 !important;
-    padding: 0 24px 0 28px !important;
+    padding: 0 24px 0 32px !important;
     font-size: 11.5px !important;
-    border-radius: var(--radius-sm, 10px) !important;
+    border-radius: 12px !important;
     background: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     color: var(--text-primary) !important;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   .search-box input::placeholder {
@@ -2655,14 +2689,14 @@ body.non-veg-theme .qty-control-btn {
   }
 
   .search-icon {
-    left: 9px;
-    font-size: 11px;
+    left: 10px;
+    font-size: 12px;
     top: 50%;
     transform: translateY(-50%);
   }
 
   .clear-search-btn {
-    right: 7px;
+    right: 8px;
     top: 50%;
     transform: translateY(-50%);
     font-size: 10px;
@@ -3150,6 +3184,7 @@ body.non-veg-theme .qty-control-btn {
   }
 
   .nav-actions {
+    order: 2;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -3173,6 +3208,7 @@ body.non-veg-theme .qty-control-btn {
   }
 
   .search-box {
+    order: 1;
     flex: 1 1 0% !important;
     min-width: 0 !important;
     width: 0 !important;

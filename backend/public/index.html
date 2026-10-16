@@ -22,7 +22,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=3.1">
+  <link rel="stylesheet" href="styles.css?v=3.2">
 </head>
 
 <body>
@@ -30,9 +30,9 @@
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
     <div class="announcement-content">
-      <span><i class="fa-solid fa-bolt"></i> Delivered Chilled in 15 Minutes</span>
+      <span><i class="fa-solid fa-bolt"></i> Delivered in 15 Minutes</span>
       <span class="dot">•</span>
-      <span><i class="fa-solid fa-ticket"></i> Use Code <strong>GREENFIRST</strong> for ₹50 OFF</span>
+      <span><i class="fa-solid fa-ticket"></i> Code <strong>GREENFIRST</strong> for ₹50 OFF</span>
     </div>
   </div>
 
@@ -59,8 +59,18 @@
         </div>
       </div>
 
-      <!-- Row 2: Nav Actions (My Orders & My Cart) + Wide Search Bar -->
+      <!-- Row 2: Search Console + Nav Actions (My Orders & Cart) -->
       <div class="nav-row-bottom">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, ghee..."
+            autocomplete="off">
+          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
+        </div>
+
         <div class="nav-actions">
           <button class="nav-action-btn" id="ordersHistoryBtn" type="button" title="My Orders">
             <i class="fa-solid fa-receipt"></i>
@@ -77,16 +87,6 @@
               <span class="cart-total-price" id="cartTotalPrice">₹0</span>
             </div>
           </button>
-        </div>
-
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, ghee..."
-            autocomplete="off">
-          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-          <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
         </div>
       </div>
     </div>
