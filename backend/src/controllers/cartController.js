@@ -1,12 +1,36 @@
+const mongoose = require('mongoose');
 const Cart = require('../models/Cart');
 const Product = require('../models/Product');
 const CartService = require('../services/cartService');
 const ApiResponse = require('../utils/apiResponse');
+const { products: seedProducts } = require('../seed/seedData');
+
+const inMemoryCarts = new Map();
 
 // Helper to get or create cart for user or guest
 const getOrCreateCart = async (req) => {
   const userId = req.user ? req.user.id : null;
   const guestId = req.headers['x-guest-id'] || req.query.guestId || 'guest_default';
+  const cartKey = userId ? `user_${userId}` : `guest_${guestId}`;
+
+  if (mongoose.connection.readyState !== 1) {
+    if (!inMemoryCarts.has(cartKey)) {
+      inMemoryCarts.set(cartKey, {
+        _id: 'cart_' + Date.now(),
+        user: userId,
+        guestId,
+        items: [],
+        appliedCoupon: null,
+        recycleBottles: false,
+        tipINR: 0,
+        deliveryNotes: '',
+        save: async function () {
+          return this;
+        }
+      });
+    }
+    return inMemoryCarts.get(cartKey);
+  }
 
   let cart;
   if (userId) {
@@ -58,9 +82,16 @@ const addItem = async (req, res, next) => {
       return ApiResponse.error(res, 'Please provide productId', 400);
     }
 
-    const product = await Product.findOne({
-      $or: [{ productId }, { _id: productId.match(/^[0-9a-fA-F]{24}$/) ? productId : null }]
-    });
+    let product;
+    if (mongoose.connection.readyState === 1) {
+      product = await Product.findOne({
+        $or: [{ productId }, { _id: productId.match(/^[0-9a-fA-F]{24}$/) ? productId : null }]
+      });
+    }
+
+    if (!product) {
+      product = seedProducts.find((p) => p.productId === productId || p.slug === productId || p._id === productId);
+    }
 
     if (!product) {
       return ApiResponse.error(res, 'Product not found or out of stock', 404);
@@ -68,7 +99,7 @@ const addItem = async (req, res, next) => {
 
     const cart = await getOrCreateCart(req);
     const existingIndex = cart.items.findIndex(
-      (item) => item.productId === product.productId || item.product.toString() === product._id.toString()
+      (item) => item.productId === product.productId || (item.product && item.product.toString() === (product._id || '').toString())
     );
 
     if (existingIndex > -1) {

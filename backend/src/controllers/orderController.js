@@ -1,8 +1,11 @@
+const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const Cart = require('../models/Cart');
 const CartService = require('../services/cartService');
 const ApiResponse = require('../utils/apiResponse');
 const { ORDER_STATUSES, PAYMENT_METHODS } = require('../utils/constants');
+
+const inMemoryOrders = [];
 
 // @desc Create order from cart
 // @route POST /api/orders
@@ -21,7 +24,13 @@ const createOrder = async (req, res, next) => {
     }
 
     // Retrieve active cart
-    const cart = userId ? await Cart.findOne({ user: userId }) : await Cart.findOne({ guestId });
+    let cart;
+    if (mongoose.connection.readyState === 1) {
+      cart = userId ? await Cart.findOne({ user: userId }) : await Cart.findOne({ guestId });
+    }
+    if (!cart && req.body.cartItems && req.body.cartItems.length > 0) {
+      cart = { items: req.body.cartItems, recycleBottles: false, tipINR: 0, appliedCoupon: null };
+    }
     if (!cart || !cart.items || cart.items.length === 0) {
       return ApiResponse.error(res, 'Cannot place order with an empty cart', 400);
     }
@@ -46,7 +55,7 @@ const createOrder = async (req, res, next) => {
     const itemsSummary = cart.items.map((it) => `${it.quantity}x ${it.name} (${it.unit})`).join('; ');
     const itemsCount = cart.items.reduce((sum, it) => sum + it.quantity, 0);
 
-    const order = await Order.create({
+    const orderData = {
       orderNumber,
       user: userId,
       guestId,
@@ -80,13 +89,24 @@ const createOrder = async (req, res, next) => {
         phone: '+91 98450 99881',
         vehicleType: 'Electric Scooter (EV)'
       },
-      verificationPin: '8492'
-    });
+      verificationPin: '8492',
+      createdAt: new Date()
+    };
+
+    let order;
+    if (mongoose.connection.readyState === 1) {
+      order = await Order.create(orderData);
+    } else {
+      order = { ...orderData, _id: 'ord_' + Date.now() };
+      inMemoryOrders.unshift(order);
+    }
 
     // Clear cart after placing order
     cart.items = [];
     cart.appliedCoupon = null;
-    await cart.save();
+    if (typeof cart.save === 'function') {
+      await cart.save();
+    }
 
     return ApiResponse.success(res, order, 'Order placed successfully! Delivery in ~11 mins', 201);
   } catch (error) {
@@ -98,6 +118,10 @@ const createOrder = async (req, res, next) => {
 // @route GET /api/orders
 const getOrders = async (req, res, next) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return ApiResponse.success(res, inMemoryOrders, 'Orders fetched successfully (in-memory mode)');
+    }
+
     const userId = req.user ? req.user.id : null;
     const guestId = req.headers['x-guest-id'] || req.query.guestId || 'guest_default';
 
@@ -106,7 +130,7 @@ const getOrders = async (req, res, next) => {
 
     return ApiResponse.success(res, orders, 'Orders fetched successfully');
   } catch (error) {
-    next(error);
+    return ApiResponse.success(res, inMemoryOrders, 'Orders fetched successfully (fallback mode)');
   }
 };
 

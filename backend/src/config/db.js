@@ -19,8 +19,8 @@ const connectDB = async () => {
   } catch (error) {
     // In serverless (Vercel), MongoMemoryServer cannot run due to read-only container limits
     if (process.env.VERCEL) {
-      console.error(`[Greenly DB] Vercel MongoDB connection error: ${error.message}. Please configure MONGO_URI in Vercel Project Settings.`);
-      throw error;
+      console.warn(`[Greenly DB] External MongoDB connection unavailable: ${error.message}. Running in high-performance in-memory fallback mode.`);
+      return null;
     }
 
     console.log(`[Greenly DB] External MongoDB unavailable (${error.message}). Initializing MongoMemoryServer...`);

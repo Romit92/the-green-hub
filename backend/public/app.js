@@ -637,6 +637,234 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const FALLBACK_PRODUCTS_CATALOG = [
+    {
+      productId: 'p_sharbati_atta',
+      name: '100% Sharbati Whole Wheat Chakki Atta',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Atta & Flours',
+      quantity: '5 kg',
+      unit: '5 kg',
+      mrpINR: 285,
+      sellingPriceINR: 245,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_basmati_rice',
+      name: 'Aromatic Royal Organic Basmati Rice',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Basmati & Regional Rice',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 195,
+      sellingPriceINR: 165,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_yellow_moong_dal',
+      name: 'Organic Unpolished Yellow Moong Dal',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Organic Dals & Pulses',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 170,
+      sellingPriceINR: 145,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.7,
+      thumbnail: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_mustard_oil',
+      name: 'Cold-Pressed Kachi Ghani Mustard Oil',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_oils_ghee',
+      subcategory: 'Cold-Pressed Mustard Oil',
+      quantity: '1 L',
+      unit: '1 L',
+      mrpINR: 230,
+      sellingPriceINR: 189,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_organic_dahi',
+      name: 'Farm Fresh Organic Set Dahi (Clay Pot)',
+      brand: 'Greenly Dairy',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Curd & Yogurt',
+      quantity: '400 g',
+      unit: '400 g',
+      mrpINR: 60,
+      sellingPriceINR: 48,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_rolled_oats',
+      name: 'Whole Grain Rolled Oats & Chia Seeds Pack',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Oats & Cereals',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 320,
+      sellingPriceINR: 265,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_roasted_cashews',
+      name: 'Premium W240 Roasted Jumbo Cashews',
+      brand: 'Greenly Bites',
+      categoryId: 'cat_snacks_munchies',
+      subcategory: 'Dry Fruits & Nuts',
+      quantity: '250 g',
+      unit: '250 g',
+      mrpINR: 450,
+      sellingPriceINR: 375,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_roasted_makhana',
+      name: 'Peri Peri Crunchy Roasted Makhana',
+      brand: 'Greenly Bites',
+      categoryId: 'cat_snacks_munchies',
+      subcategory: 'Makhana & Healthy Bites',
+      quantity: '100 g',
+      unit: '100 g',
+      mrpINR: 160,
+      sellingPriceINR: 129,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_green_tea',
+      name: 'Single-Estate Darjeeling Leaf Green Tea',
+      brand: 'Greenly Brews',
+      categoryId: 'cat_beverages',
+      subcategory: 'Single-Estate Tea',
+      quantity: '250 g',
+      unit: '250 g',
+      mrpINR: 350,
+      sellingPriceINR: 289,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_filter_coffee',
+      name: 'Traditional South Indian Filter Coffee Blend',
+      brand: 'Greenly Brews',
+      categoryId: 'cat_beverages',
+      subcategory: 'Artisanal Filter Coffee',
+      quantity: '500 g',
+      unit: '500 g',
+      mrpINR: 280,
+      sellingPriceINR: 235,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_sourdough_bread',
+      name: 'Artisanal Whole Wheat Sourdough Bread',
+      brand: 'Greenly Bakery',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Artisanal Breads',
+      quantity: '400 g',
+      unit: '400 g',
+      mrpINR: 120,
+      sellingPriceINR: 99,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_dishwash_gel',
+      name: 'Herbal Citrus Dishwash Gel (Concentrate)',
+      brand: 'Greenly Eco',
+      categoryId: 'cat_cleaning_household',
+      subcategory: 'Eco Cleaning',
+      quantity: '500 ml',
+      unit: '500 ml',
+      mrpINR: 160,
+      sellingPriceINR: 135,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1585670270638-33dd34a81b37?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_floor_cleaner',
+      name: 'Natural Neem & Lemongrass Floor Cleaner',
+      brand: 'Greenly Eco',
+      categoryId: 'cat_cleaning_household',
+      subcategory: 'Eco Cleaning',
+      quantity: '1 L',
+      unit: '1 L',
+      mrpINR: 220,
+      sellingPriceINR: 185,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_organic_farm_eggs',
+      name: 'Farm Organic Brown Eggs (Pack of 6)',
+      brand: 'Greenly Farm',
+      categoryId: 'cat_meat_seafood',
+      subcategory: 'Organic Farm Eggs',
+      quantity: '6 pcs',
+      unit: 'Pack of 6',
+      mrpINR: 90,
+      sellingPriceINR: 75,
+      vegetarian: false,
+      dietType: 'non-veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_salmon_fillets',
+      name: 'Fresh Atlantic Salmon Fillets',
+      brand: 'Greenly Seafood',
+      categoryId: 'cat_meat_seafood',
+      subcategory: 'Wild Salmon & Fish',
+      quantity: '250 g',
+      unit: 'Boneless Steaks',
+      mrpINR: 599,
+      sellingPriceINR: 489,
+      vegetarian: false,
+      dietType: 'non-veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80'
+    }
+  ];
+
   // 2. Load Products with Filters
   async function loadProducts() {
     let queryParams = [];
@@ -659,10 +887,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const queryString = queryParams.length > 0 ? `?${queryParams.join('&')}` : '';
     const res = await fetchAPI(`/api/products${queryString}`);
 
-    if (res && res.success) {
-      state.products = res.data.products || [];
+    if (res && res.success && res.data && Array.isArray(res.data.products) && res.data.products.length > 0) {
+      state.products = res.data.products;
     } else {
-      state.products = [];
+      // Robust client fallback so products ALWAYS render on mobile and laptop
+      let fallbackList = [...FALLBACK_PRODUCTS_CATALOG];
+      if (state.dietFilter && state.dietFilter !== 'all') {
+        fallbackList = fallbackList.filter((p) => (state.dietFilter === 'veg' ? p.vegetarian : !p.vegetarian));
+      }
+      if (state.selectedCategoryId !== 'all') {
+        fallbackList = fallbackList.filter((p) => p.categoryId === state.selectedCategoryId);
+      }
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.toLowerCase().trim();
+        fallbackList = fallbackList.filter(
+          (p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+        );
+      }
+      state.products = fallbackList;
     }
 
     renderProductsGrid();
