@@ -1597,12 +1597,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // 2. Open cart drawer
       if (cartOverlay) cartOverlay.classList.add('active');
       if (cartDrawer) cartDrawer.classList.add('active');
+      document.body.classList.add('cart-open');
+      document.body.style.overflow = 'hidden';
       setActiveNavTab(mobileNavCartBtn);
     }
 
     function closeCartDrawer(restoreHome = true) {
       if (cartOverlay) cartOverlay.classList.remove('active');
       if (cartDrawer) cartDrawer.classList.remove('active');
+      document.body.classList.remove('cart-open');
+      document.body.style.overflow = '';
       if (restoreHome) {
         setActiveNavTab(mobileNavHomeBtn);
       }
