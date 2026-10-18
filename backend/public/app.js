@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const FALLBACK_PRODUCTS_CATALOG = [
     {
       productId: 'p_shimla_apples',
-      name: 'Himachal Royal Delicious Apples',
+      name: 'Shimla Apples',
       brand: 'Greenly Farm',
       categoryId: 'cat_fruits_veg',
       subcategory: 'Seasonal Fruits',
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
       vegetarian: true,
       dietType: 'veg',
       rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80'
+      thumbnail: 'images/apples.jpg'
     },
     {
       productId: 'p_red_tomatoes',
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
       vegetarian: true,
       dietType: 'veg',
       rating: 4.7,
-      thumbnail: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'
+      thumbnail: 'images/tomatoes.jpg'
     },
     {
       productId: 'p_organic_spinach',
@@ -1181,6 +1181,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Get Thematic Contextual Color Gradient for Product Card (Matches Image 2 Design)
+  function getCardThemeStyle(p) {
+    const name = (p.name || '').toLowerCase();
+    const cat = (p.categoryId || '').toLowerCase();
+
+    // 1. Apples, Tomatoes, Strawberries, Red fruits/veggies
+    if (name.includes('apple') || name.includes('tomato') || name.includes('berry') || name.includes('pomegranate') || name.includes('watermelon')) {
+      return 'background: linear-gradient(180deg, #c73737 0%, #9e1c1c 65%, #7a1212 100%);';
+    }
+    // 2. Leafy Greens, Spinach, Herbs, Cucumber, Veggies
+    if (name.includes('spinach') || name.includes('palak') || name.includes('cucumber') || name.includes('methi') || name.includes('capsicum') || name.includes('green') || name.includes('veg')) {
+      return 'background: linear-gradient(180deg, #1b7342 0%, #11522e 65%, #09371d 100%);';
+    }
+    // 3. Dairy, Milk, Paneer, Dahi, Curd, Butter, Cheese
+    if (name.includes('milk') || name.includes('dahi') || name.includes('curd') || name.includes('paneer') || name.includes('cheese') || name.includes('butter') || cat.includes('dairy')) {
+      return 'background: linear-gradient(180deg, #1b637d 0%, #11485c 65%, #09303e 100%);';
+    }
+    // 4. Atta, Flours, Grains, Rice, Dals, Pulses
+    if (name.includes('atta') || name.includes('rice') || name.includes('dal') || name.includes('wheat') || name.includes('grain') || cat.includes('grain') || cat.includes('grocery')) {
+      return 'background: linear-gradient(180deg, #8d5624 0%, #683c15 65%, #47260a 100%);';
+    }
+    // 5. Cooking Oils, Mustard, Ghee
+    if (name.includes('oil') || name.includes('ghee') || cat.includes('oil')) {
+      return 'background: linear-gradient(180deg, #a16f0d 0%, #754f05 65%, #4d3202 100%);';
+    }
+    // 6. Roasted Dry Fruits, Nuts, Cashews, Makhana
+    if (name.includes('cashew') || name.includes('makhana') || name.includes('snack') || name.includes('nut') || cat.includes('snack')) {
+      return 'background: linear-gradient(180deg, #6c2b6f 0%, #4c1a4e 65%, #300d32 100%);';
+    }
+    // 7. Tea, Coffee, Beverages
+    if (name.includes('tea') || name.includes('coffee') || name.includes('brew') || cat.includes('beverage')) {
+      return 'background: linear-gradient(180deg, #3d542b 0%, #2a3c1c 65%, #18250f 100%);';
+    }
+    // 8. Fresh Meat, Chicken, Seafood, Fish, Salmon, Eggs
+    if (name.includes('chicken') || name.includes('salmon') || name.includes('meat') || name.includes('egg') || name.includes('fish') || cat.includes('meat')) {
+      return 'background: linear-gradient(180deg, #a43838 0%, #7a2222 65%, #521212 100%);';
+    }
+    // Default rich botanical green
+    return 'background: linear-gradient(180deg, #1b4b2c 0%, #12341e 65%, #0a2113 100%);';
+  }
+
   // Render Products Grid
   function renderProductsGrid() {
     if (productCount) {
@@ -1200,23 +1241,20 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((p) => {
         const cartItem = state.cart.items.find((item) => item.productId === p.productId || item.productId === p._id);
         const qtyInCart = cartItem ? cartItem.quantity : 0;
-        const discountPercent = p.mrpINR > p.sellingPriceINR ? Math.round(((p.mrpINR - p.sellingPriceINR) / p.mrpINR) * 100) : 0;
+        const imageSrc = (p.productId === 'p_shimla_apples' || (p.name && p.name.toLowerCase().includes('apple'))) 
+          ? 'images/apples.jpg' 
+          : (p.productId === 'p_red_tomatoes' || (p.name && p.name.toLowerCase().includes('tomato')))
+            ? 'images/tomatoes.jpg' 
+            : (p.thumbnail || (p.images && p.images[0]) || '');
+        const themeStyle = getCardThemeStyle(p);
 
         return `
-        <div class="product-card">
-          <div class="card-top-badges">
-            ${discountPercent > 0 ? `<span class="discount-tag">${discountPercent}% OFF</span>` : ''}
-          </div>
-
+        <div class="product-card" data-id="${p.productId}" style="${themeStyle}">
           <div class="product-img-wrapper">
-            <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+            <img src="${imageSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           </div>
 
           <div class="product-info">
-            <div class="product-meta">
-              <span class="brand-name-tag">${p.brand || 'Greenly'}</span>
-              ${p.rating ? `<span class="rating-badge"><i class="fa-solid fa-star"></i> ${p.rating}</span>` : ''}
-            </div>
             <h3 class="product-name">${p.name}</h3>
             <span class="product-weight">${p.quantity || p.unit || ''}</span>
           </div>
@@ -1231,14 +1269,20 @@ document.addEventListener('DOMContentLoaded', () => {
               ${
                 qtyInCart > 0
                   ? `
-                <div class="qty-control-btn">
-                  <button class="qty-btn btn-minus" data-id="${p.productId}">-</button>
+                <div class="qty-control-btn squircle-qty">
+                  <button class="qty-btn btn-minus" data-id="${p.productId}" aria-label="Decrease quantity">
+                    <i class="fa-solid fa-minus"></i>
+                  </button>
                   <span class="qty-val">${qtyInCart}</span>
-                  <button class="qty-btn btn-plus" data-id="${p.productId}">+</button>
+                  <button class="qty-btn btn-plus" data-id="${p.productId}" aria-label="Increase quantity">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
                 </div>
               `
                   : `
-                <button class="add-cart-btn" data-id="${p.productId}">ADD</button>
+                <button class="add-cart-btn squircle-add-btn" data-id="${p.productId}" aria-label="Add ${p.name} to cart" title="Add to basket">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
               `
               }
             </div>
