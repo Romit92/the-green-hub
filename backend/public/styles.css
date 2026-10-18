@@ -1195,49 +1195,76 @@ body.non-veg-theme .qty-control-btn {
   transform: scale(0.92) !important;
 }
 
-/* Squircle Quantity Control - Matching squircle aesthetic */
-.squircle-qty {
-  height: 44px !important;
-  background: #fbf7f4 !important;
-  border-radius: 14px !important;
-  padding: 2px 4px !important;
-  display: flex !important;
+/* ==========================================================================
+   NORMAL E-COMMERCE QUANTITY STEPPER (+ / -)
+   ========================================================================== */
+.qty-control-btn {
+  display: inline-flex !important;
   align-items: center !important;
-  gap: 4px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-radius: 9999px !important;
+  height: 36px !important;
+  padding: 0 4px !important;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.4) !important;
+  border: none !important;
+  user-select: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-.squircle-qty .qty-btn {
-  width: 30px !important;
-  height: 36px !important;
+.qty-control-btn:hover {
+  box-shadow: 0 5px 16px rgba(16, 185, 129, 0.55) !important;
+}
+
+.qty-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
   background: transparent !important;
   border: none !important;
-  color: #15622a !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
   font-size: 13px !important;
   font-weight: 800 !important;
+  cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  cursor: pointer !important;
-  border-radius: 8px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
   transition: background 0.15s ease, transform 0.15s ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
 }
 
-.squircle-qty .qty-btn:hover {
-  background: rgba(21, 98, 42, 0.12) !important;
+.qty-btn i {
+  font-size: 12px !important;
+  color: #ffffff !important;
+  pointer-events: none !important;
+  line-height: 1 !important;
 }
 
-.squircle-qty .qty-btn:active {
-  transform: scale(0.9) !important;
+.qty-btn:hover {
+  background: rgba(0, 0, 0, 0.2) !important;
 }
 
-.squircle-qty .qty-val {
+.qty-btn:active {
+  transform: scale(0.88) !important;
+}
+
+.qty-val {
   font-family: 'Outfit', sans-serif !important;
-  font-size: 15px !important;
+  font-size: 14.5px !important;
   font-weight: 800 !important;
-  color: #0b2e15 !important;
-  min-width: 20px !important;
+  color: #ffffff !important;
+  min-width: 22px !important;
+  padding: 0 4px !important;
   text-align: center !important;
+  line-height: 1 !important;
 }
 
 /* Empty Products State */
@@ -3472,21 +3499,26 @@ input:checked + .slider:before {
     font-size: 15px !important;
   }
 
-  .squircle-qty {
-    height: 38px !important;
-    border-radius: 12px !important;
-    padding: 2px !important;
+  .qty-control-btn {
+    height: 32px !important;
+    border-radius: 9999px !important;
+    padding: 0 2px !important;
   }
 
-  .squircle-qty .qty-btn {
+  .qty-btn {
     width: 26px !important;
-    height: 32px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    min-height: 26px !important;
+  }
+
+  .qty-btn i {
     font-size: 11px !important;
   }
 
-  .squircle-qty .qty-val {
+  .qty-val {
     font-size: 13px !important;
-    min-width: 16px !important;
+    min-width: 18px !important;
   }
 
   /* Mobile Bottom Sheet Cart Drawer */

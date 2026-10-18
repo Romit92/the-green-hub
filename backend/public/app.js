@@ -1283,7 +1283,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${
                 qtyInCart > 0
                   ? `
-                <div class="qty-control-btn squircle-qty">
+                <div class="qty-control-btn">
                   <button class="qty-btn btn-minus" data-id="${p.productId}" aria-label="Decrease quantity">
                     <i class="fa-solid fa-minus"></i>
                   </button>
@@ -1494,9 +1494,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="cart-item-price">₹${item.unitPriceINR * item.quantity}</div>
           </div>
           <div class="qty-control-btn">
-            <button class="qty-btn drawer-minus" data-id="${item.productId}">-</button>
+            <button class="qty-btn drawer-minus" data-id="${item.productId}" aria-label="Decrease quantity">
+              <i class="fa-solid fa-minus"></i>
+            </button>
             <span class="qty-val">${item.quantity}</span>
-            <button class="qty-btn drawer-plus" data-id="${item.productId}">+</button>
+            <button class="qty-btn drawer-plus" data-id="${item.productId}" aria-label="Increase quantity">
+              <i class="fa-solid fa-plus"></i>
+            </button>
           </div>
         </div>
       `
