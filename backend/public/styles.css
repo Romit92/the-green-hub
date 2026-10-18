@@ -1069,29 +1069,35 @@ body.non-veg-theme .qty-control-btn {
 
 .product-img-wrapper {
   width: 100% !important;
-  height: 150px !important;
-  background: transparent !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  background: rgba(0, 0, 0, 0.15) !important;
   border: none !important;
-  border-radius: 0 !important;
+  border-radius: 20px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   margin-bottom: 12px !important;
-  overflow: visible !important;
+  overflow: hidden !important;
   position: relative !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
 }
 
 .product-img-wrapper img {
-  max-width: 90% !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
   max-height: 100% !important;
-  object-fit: contain !important;
-  border-radius: 18px !important;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.32)) !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 20px !important;
+  display: block !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.22)) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .product-card:hover .product-img-wrapper img {
-  transform: scale(1.08) translateY(-3px) !important;
+  transform: scale(1.06) !important;
 }
 
 .product-info {
@@ -3420,8 +3426,18 @@ input:checked + .slider:before {
   }
 
   .product-img-wrapper {
-    height: 110px !important;
-    margin-bottom: 6px !important;
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    border-radius: 16px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .product-img-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 16px !important;
+    object-fit: cover !important;
   }
 
   .product-name {
@@ -4003,7 +4019,18 @@ input:checked + .slider:before {
   }
 
   .product-img-wrapper {
-    height: 135px !important;
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    border-radius: 18px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .product-img-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 18px !important;
+    object-fit: cover !important;
   }
 
   /* Touch Optimization */
