@@ -1043,7 +1043,28 @@ body.non-veg-theme .qty-control-btn {
 }
 
 .card-top-badges {
-  display: none !important;
+  position: absolute !important;
+  top: 14px !important;
+  left: 14px !important;
+  z-index: 5 !important;
+  display: flex !important;
+  align-items: center !important;
+  pointer-events: none !important;
+}
+
+.discount-tag {
+  background: #f04438 !important;
+  color: #ffffff !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 4px 8px !important;
+  border-radius: 8px !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+  display: inline-block !important;
+  text-transform: uppercase !important;
 }
 
 .product-img-wrapper {
@@ -3385,6 +3406,17 @@ input:checked + .slider:before {
   .product-card {
     padding: 12px 10px 10px !important;
     border-radius: 22px !important;
+  }
+
+  .card-top-badges {
+    top: 10px !important;
+    left: 10px !important;
+  }
+
+  .discount-tag {
+    font-size: 9.5px !important;
+    padding: 3px 6px !important;
+    border-radius: 6px !important;
   }
 
   .product-img-wrapper {

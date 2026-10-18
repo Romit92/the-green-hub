@@ -1241,6 +1241,11 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((p) => {
         const cartItem = state.cart.items.find((item) => item.productId === p.productId || item.productId === p._id);
         const qtyInCart = cartItem ? cartItem.quantity : 0;
+        const mrp = Number(p.mrpINR || 0);
+        const sellingPrice = Number(p.sellingPriceINR || 0);
+        const discountPercent = (mrp > sellingPrice && mrp > 0)
+          ? Math.round(((mrp - sellingPrice) / mrp) * 100)
+          : 0;
         const imageSrc = (p.productId === 'p_shimla_apples' || (p.name && p.name.toLowerCase().includes('apple'))) 
           ? 'images/apples.jpg' 
           : (p.productId === 'p_red_tomatoes' || (p.name && p.name.toLowerCase().includes('tomato')))
@@ -1250,6 +1255,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
         <div class="product-card" data-id="${p.productId}" style="${themeStyle}">
+          ${
+            discountPercent > 0
+              ? `
+            <div class="card-top-badges">
+              <span class="discount-tag">${discountPercent}% OFF</span>
+            </div>
+          `
+              : ''
+          }
           <div class="product-img-wrapper">
             <img src="${imageSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           </div>
