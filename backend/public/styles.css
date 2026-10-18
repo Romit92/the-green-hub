@@ -2939,9 +2939,9 @@ input:checked + .slider:before {
    TIER 1: MOBILE RESPONSIVE UI (Android & iOS Smartphones - max-width: 768px)
    ========================================================================== */
 @media (max-width: 768px) {
-  /* Safe area padding for notch, dynamic island, and home indicator bar */
+  /* Safe area padding for notch, dynamic island, and floating capsule bar */
   body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   /* Header Navbar - Glassmorphism for Mobile */
@@ -3515,12 +3515,15 @@ input:checked + .slider:before {
   }
 
   /* Mobile Floating Cart Action Pill */
+  /* Mobile Floating Cart Action Pill */
   .mobile-floating-cart-bar {
     display: block;
     position: fixed;
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-    left: 12px;
-    right: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+    right: 14px;
+    max-width: 480px;
+    margin: 0 auto;
     z-index: 240;
     transform: translateY(40px);
     opacity: 0;
@@ -3583,26 +3586,30 @@ input:checked + .slider:before {
     letter-spacing: 0.04em;
   }
 
-  /* Mobile Bottom Navigation Bar - Glassmorphism */
+  /* Mobile Bottom Navigation Bar - Floating Glassmorphic Capsule Dock */
   .mobile-bottom-nav {
     display: flex;
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: calc(64px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(9, 18, 12, 0.75) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
-    backdrop-filter: blur(24px) saturate(190%) !important;
-    border-top: 1px solid rgba(52, 211, 153, 0.25) !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+    right: 14px;
+    max-width: 480px;
+    margin: 0 auto;
+    height: 64px;
+    border-radius: 28px;
+    padding: 0 8px;
+    background: rgba(14, 26, 18, 0.70) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(105%) !important;
+    backdrop-filter: blur(28px) saturate(200%) contrast(105%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-top: 1px solid rgba(52, 211, 153, 0.40) !important;
     z-index: 9900;
     align-items: center;
     justify-content: space-around;
     box-shadow: 
-      0 -10px 35px rgba(0, 0, 0, 0.65),
-      0 0 25px rgba(16, 185, 129, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      0 14px 40px rgba(0, 0, 0, 0.75),
+      0 0 25px rgba(16, 185, 129, 0.14),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.22) !important;
     will-change: transform, opacity;
     transform: translate3d(0, 0, 0);
     -webkit-transform: translate3d(0, 0, 0);
@@ -3614,8 +3621,8 @@ input:checked + .slider:before {
   body.cart-open .mobile-bottom-nav,
   body.profile-modal-open .mobile-bottom-nav,
   body.modal-open .mobile-bottom-nav {
-    transform: translate3d(0, 120%, 0) !important;
-    -webkit-transform: translate3d(0, 120%, 0) !important;
+    transform: translate3d(0, 140%, 0) !important;
+    -webkit-transform: translate3d(0, 140%, 0) !important;
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -3624,58 +3631,104 @@ input:checked + .slider:before {
   .mobile-nav-item {
     background: transparent;
     border: none;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.75);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
     font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 500;
     cursor: pointer;
     flex: 1;
-    padding: 6px 0;
+    height: 100%;
+    padding: 6px 0 8px;
     transition: color 0.2s ease, transform 0.15s ease;
     -webkit-tap-highlight-color: transparent;
     transform: translateZ(0);
     position: relative;
   }
 
+  .mobile-nav-item:active {
+    transform: scale(0.95);
+  }
+
   .mobile-nav-item i {
-    font-size: 17px;
+    font-size: 19px;
+    color: rgba(255, 255, 255, 0.85);
     transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
   }
 
+  /* Active Nav Item - Matches user's cropped mockup */
   .mobile-nav-item.active {
     color: #34d399 !important;
     font-weight: 700 !important;
   }
 
   .mobile-nav-item.active i {
-    color: #10b981 !important;
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.6));
+    color: #34d399 !important;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.8));
+  }
+
+  /* Bottom Glowing Neon Indicator Pill */
+  .mobile-nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 3.5px;
+    border-radius: 9999px;
+    background: #10b981;
+    box-shadow: 
+      0 0 8px #10b981,
+      0 0 16px rgba(52, 211, 153, 0.95);
+  }
+
+  /* Top Specular Aura Glow */
+  .mobile-nav-item.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, #34d399, transparent);
+    box-shadow: 0 0 6px #34d399;
+    pointer-events: none;
   }
 
   .mobile-nav-cart-wrapper {
     position: relative;
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
+  /* Vibrant Green Circular Badge matching user's mockup */
   .mobile-nav-badge {
     position: absolute;
     top: -6px;
     right: -10px;
-    background: #ef4444;
-    color: #ffffff;
-    font-size: 9px;
+    background: #10b981;
+    color: #06180e;
+    font-size: 9.5px;
     font-weight: 800;
-    padding: 1px 5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 3px;
     border-radius: 9999px;
-    min-width: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    border: 1.5px solid #09120c;
+    border: 1.5px solid #06180e;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
   }
 
   /* Dialog Modals on Phone */
@@ -3789,8 +3842,47 @@ input:checked + .slider:before {
    TIER 2: TABLET INTERFACE (iPads & Android Tablets - 769px to 1024px)
    ========================================================================== */
 @media (min-width: 769px) and (max-width: 1024px) {
+  /* Floating Glassmorphic Capsule Dock for Tablet */
   .mobile-bottom-nav {
-    display: none !important;
+    display: flex !important;
+    position: fixed;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translate3d(-50%, 0, 0);
+    -webkit-transform: translate3d(-50%, 0, 0);
+    width: calc(100% - 32px);
+    max-width: 480px;
+    margin: 0;
+    height: 64px;
+    border-radius: 28px;
+    padding: 0 12px;
+    background: rgba(14, 26, 18, 0.70) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(200%) contrast(105%) !important;
+    backdrop-filter: blur(28px) saturate(200%) contrast(105%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-top: 1px solid rgba(52, 211, 153, 0.40) !important;
+    z-index: 9900;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 
+      0 14px 40px rgba(0, 0, 0, 0.75),
+      0 0 25px rgba(16, 185, 129, 0.14),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.22) !important;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.28s ease;
+  }
+
+  body.cart-open .mobile-bottom-nav,
+  body.profile-modal-open .mobile-bottom-nav,
+  body.modal-open .mobile-bottom-nav {
+    transform: translate3d(-50%, 140%, 0) !important;
+    -webkit-transform: translate3d(-50%, 140%, 0) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   .mobile-floating-cart-bar {
