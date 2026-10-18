@@ -7,10 +7,15 @@ const connectDB = async () => {
     return cachedConnection;
   }
 
+  // In serverless without explicit remote MONGO_URI, do not attempt to connect to localhost:27017 which hangs for 3000ms!
+  if (process.env.VERCEL && !process.env.MONGO_URI) {
+    return null;
+  }
+
   const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/greenly_grocery';
   try {
     const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 3000
+      serverSelectionTimeoutMS: 1500
     });
     cachedConnection = conn;
     console.log(`[Greenly MongoDB] Connected to MongoDB at ${conn.connection.host}`);

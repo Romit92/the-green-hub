@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     searchQuery: '',
     sortOrder: 'default',
     dietFilter: 'all',
+    allProducts: [],
+    products: [],
+    categories: [],
     cart: {
       items: [],
       recycleBottles: false,
@@ -34,6 +37,418 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   };
+
+  // Instant In-Memory Products Catalog (Renders with 0ms delay across all devices)
+  const FALLBACK_PRODUCTS_CATALOG = [
+    {
+      productId: 'p_shimla_apples',
+      name: 'Himachal Royal Delicious Apples',
+      brand: 'Greenly Farm',
+      categoryId: 'cat_fruits_veg',
+      subcategory: 'Seasonal Fruits',
+      quantity: '500 g',
+      unit: '~4 pcs',
+      mrpINR: 140,
+      sellingPriceINR: 119,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_red_tomatoes',
+      name: 'Fresh Country Red Tomatoes',
+      brand: 'Greenly Farm',
+      categoryId: 'cat_fruits_veg',
+      subcategory: 'Fresh Vegetables',
+      quantity: '1 kg',
+      unit: 'Plump & Firm',
+      mrpINR: 40,
+      sellingPriceINR: 32,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.7,
+      thumbnail: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_organic_spinach',
+      name: 'Hydroponic Tender Baby Spinach (Palak)',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_fruits_veg',
+      subcategory: 'Leafy Greens & Herbs',
+      quantity: '250 g',
+      unit: 'Cleaned Bunches',
+      mrpINR: 45,
+      sellingPriceINR: 36,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_fresh_cow_milk',
+      name: 'Farm Fresh Whole Cow Milk (Glass Bottle)',
+      brand: 'Greenly Dairy',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Milk & Cream',
+      quantity: '1 L',
+      unit: 'Returnable Glass Bottle',
+      mrpINR: 85,
+      sellingPriceINR: 74,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_malai_paneer',
+      name: 'Artisanal Fresh Malai Paneer',
+      brand: 'Greenly Dairy',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Artisanal Paneer & Tofu',
+      quantity: '200 g',
+      unit: 'Soft & Spongy Block',
+      mrpINR: 125,
+      sellingPriceINR: 110,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_organic_dahi',
+      name: 'Farm Fresh Organic Set Dahi (Clay Pot)',
+      brand: 'Greenly Dairy',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Curd & Yogurt',
+      quantity: '400 g',
+      unit: '400 g',
+      mrpINR: 60,
+      sellingPriceINR: 48,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_sharbati_atta',
+      name: '100% Sharbati Whole Wheat Chakki Atta',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Atta & Flours',
+      quantity: '5 kg',
+      unit: '5 kg',
+      mrpINR: 285,
+      sellingPriceINR: 245,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_basmati_rice',
+      name: 'Aromatic Royal Organic Basmati Rice',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Basmati & Regional Rice',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 195,
+      sellingPriceINR: 165,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_yellow_moong_dal',
+      name: 'Organic Unpolished Yellow Moong Dal',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_grocery_grains',
+      subcategory: 'Organic Dals & Pulses',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 170,
+      sellingPriceINR: 145,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.7,
+      thumbnail: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_a2_bilona_ghee',
+      name: 'A2 Desi Gir Cow Cultured Bilona Ghee',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_oils_ghee',
+      subcategory: 'A2 Cow Ghee (Bilona)',
+      quantity: '500 ml',
+      unit: '500 ml Glass Jar',
+      mrpINR: 890,
+      sellingPriceINR: 749,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1589927986089-35812388d1f4?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_mustard_oil',
+      name: 'Cold-Pressed Kachi Ghani Mustard Oil',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_oils_ghee',
+      subcategory: 'Cold-Pressed Mustard Oil',
+      quantity: '1 L',
+      unit: '1 L',
+      mrpINR: 230,
+      sellingPriceINR: 189,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_roasted_cashews',
+      name: 'Premium W240 Roasted Jumbo Cashews',
+      brand: 'Greenly Bites',
+      categoryId: 'cat_snacks_munchies',
+      subcategory: 'Dry Fruits & Nuts',
+      quantity: '250 g',
+      unit: '250 g',
+      mrpINR: 450,
+      sellingPriceINR: 375,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_roasted_makhana',
+      name: 'Peri Peri Crunchy Roasted Makhana',
+      brand: 'Greenly Bites',
+      categoryId: 'cat_snacks_munchies',
+      subcategory: 'Makhana & Healthy Bites',
+      quantity: '100 g',
+      unit: '100 g',
+      mrpINR: 160,
+      sellingPriceINR: 129,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_green_tea',
+      name: 'Single-Estate Darjeeling Leaf Green Tea',
+      brand: 'Greenly Brews',
+      categoryId: 'cat_beverages',
+      subcategory: 'Green & Herbal Teas',
+      quantity: '250 g',
+      unit: '250 g',
+      mrpINR: 350,
+      sellingPriceINR: 289,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_filter_coffee',
+      name: 'Traditional South Indian Filter Coffee Blend',
+      brand: 'Greenly Brews',
+      categoryId: 'cat_beverages',
+      subcategory: 'Filter Coffee & Roasts',
+      quantity: '500 g',
+      unit: '500 g',
+      mrpINR: 280,
+      sellingPriceINR: 235,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_rolled_oats',
+      name: 'Whole Grain Rolled Oats & Chia Seeds Pack',
+      brand: 'Greenly Organics',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Oats & Cereals',
+      quantity: '1 kg',
+      unit: '1 kg',
+      mrpINR: 320,
+      sellingPriceINR: 265,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_sourdough_bread',
+      name: 'Artisanal Whole Wheat Sourdough Bread',
+      brand: 'Greenly Bakery',
+      categoryId: 'cat_dairy_breakfast',
+      subcategory: 'Artisanal Sourdough',
+      quantity: '400 g',
+      unit: '400 g',
+      mrpINR: 120,
+      sellingPriceINR: 99,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_dishwash_gel',
+      name: 'Herbal Citrus Dishwash Gel (Concentrate)',
+      brand: 'Greenly Eco',
+      categoryId: 'cat_cleaning_household',
+      subcategory: 'Dishwash & Kitchen',
+      quantity: '500 ml',
+      unit: '500 ml',
+      mrpINR: 160,
+      sellingPriceINR: 135,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1585670270638-33dd34a81b37?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_floor_cleaner',
+      name: 'Natural Neem & Lemongrass Floor Cleaner',
+      brand: 'Greenly Eco',
+      categoryId: 'cat_cleaning_household',
+      subcategory: 'Floor & Surface Cleaners',
+      quantity: '1 L',
+      unit: '1 L',
+      mrpINR: 220,
+      sellingPriceINR: 185,
+      vegetarian: true,
+      dietType: 'veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_fresh_chicken_breast',
+      name: 'Fresh Antibiotic-Free Chicken Breast',
+      brand: 'Greenly Meats',
+      categoryId: 'cat_meat_seafood',
+      subcategory: 'Fresh Chicken',
+      quantity: '500 g',
+      unit: 'Boneless Cut',
+      mrpINR: 260,
+      sellingPriceINR: 219,
+      vegetarian: false,
+      dietType: 'non-veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_organic_farm_eggs',
+      name: 'Farm Organic Brown Eggs (Pack of 6)',
+      brand: 'Greenly Farm',
+      categoryId: 'cat_meat_seafood',
+      subcategory: 'Organic Farm Eggs',
+      quantity: '6 pcs',
+      unit: 'Pack of 6',
+      mrpINR: 90,
+      sellingPriceINR: 75,
+      vegetarian: false,
+      dietType: 'non-veg',
+      rating: 4.8,
+      thumbnail: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80'
+    },
+    {
+      productId: 'p_salmon_fillets',
+      name: 'Fresh Atlantic Salmon Fillets',
+      brand: 'Greenly Seafood',
+      categoryId: 'cat_meat_seafood',
+      subcategory: 'Wild Salmon & Fish',
+      quantity: '250 g',
+      unit: 'Boneless Steaks',
+      mrpINR: 599,
+      sellingPriceINR: 489,
+      vegetarian: false,
+      dietType: 'non-veg',
+      rating: 4.9,
+      thumbnail: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80'
+    }
+  ];
+
+  // Helper: Cart Persistence in Local Storage
+  function saveCartLocally() {
+    try {
+      localStorage.setItem('greenly_cart_cache', JSON.stringify(state.cart));
+    } catch (e) {}
+  }
+
+  function loadCartFromLocalCache() {
+    try {
+      const saved = localStorage.getItem('greenly_cart_cache');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.items)) {
+          state.cart.items = parsed.items;
+          state.cart.appliedCoupon = parsed.appliedCoupon || null;
+          state.cart.recycleBottles = parsed.recycleBottles || false;
+          state.cart.tipINR = parsed.tipINR !== undefined ? parsed.tipINR : 20;
+          if (parsed.totals) state.cart.totals = parsed.totals;
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Helper: Instant Local Cart Totals Calculation (0ms Latency)
+  function recalculateLocalCartTotals() {
+    const items = state.cart.items || [];
+    let subtotalINR = 0;
+    let mrpTotalINR = 0;
+
+    for (const item of items) {
+      const price = Number(item.unitPriceINR || item.sellingPriceINR || item.priceINR || 0);
+      const mrp = Number(item.mrpINR || price || 0);
+      const qty = Number(item.quantity || 1);
+      subtotalINR += price * qty;
+      mrpTotalINR += mrp * qty;
+    }
+
+    const discountINR = Math.max(0, mrpTotalINR - subtotalINR);
+    const FREE_THRESHOLD = 299;
+    const deliveryFeeINR = subtotalINR > 0 && subtotalINR < FREE_THRESHOLD ? 25 : 0;
+    const packagingFeeINR = subtotalINR > 0 ? 4 : 0;
+    const tipINR = Math.max(0, state.cart.tipINR !== undefined ? state.cart.tipINR : 20);
+    const bottleCreditINR = (state.cart.recycleBottles && subtotalINR > 0) ? 20 : 0;
+
+    let couponDiscountINR = 0;
+    if (state.cart.appliedCoupon && state.cart.appliedCoupon.toUpperCase() === 'GREENFIRST' && subtotalINR >= 299) {
+      couponDiscountINR = 50;
+    }
+
+    const grandTotalINR = subtotalINR > 0
+      ? Math.max(0, subtotalINR + deliveryFeeINR + packagingFeeINR + tipINR - bottleCreditINR - couponDiscountINR)
+      : 0;
+
+    const amountNeededForFreeDelivery = subtotalINR > 0 ? Math.max(0, FREE_THRESHOLD - subtotalINR) : FREE_THRESHOLD;
+    const isFreeDelivery = subtotalINR >= FREE_THRESHOLD;
+
+    state.cart.totals = {
+      subtotalINR,
+      mrpTotalINR,
+      discountINR,
+      productSavingsINR: discountINR,
+      deliveryFeeINR,
+      coldChainFeeINR: packagingFeeINR,
+      packagingFeeINR,
+      tipINR,
+      bottleReturnCreditINR: bottleCreditINR,
+      bottleCreditINR,
+      couponDiscountINR,
+      totalINR: grandTotalINR,
+      grandTotalINR,
+      freeDeliveryGoalINR: FREE_THRESHOLD,
+      amountNeededForFreeDelivery,
+      isFreeDelivery
+    };
+
+    saveCartLocally();
+  }
 
   // DOM Element References
   const locationSelector = document.getElementById('locationSelector');
@@ -191,11 +606,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Initialize App Data
+  // Initialize App Data (Instant 0ms UI Readiness, Non-Blocking Background Network Hydration)
   async function initApp() {
+    loadCartFromLocalCache();
+    state.allProducts = [...FALLBACK_PRODUCTS_CATALOG];
+    state.products = [...FALLBACK_PRODUCTS_CATALOG];
     updateThemeUI();
-    await Promise.all([loadCategories(), loadProducts(), loadCart(), loadAddresses()]);
+    renderCategoriesPills();
+    applyFiltersAndRender();
+    updateCartUI();
     setupEventListeners();
+
+    // Background server synchronization (never blocks UI responsiveness)
+    Promise.all([
+      loadCategories(),
+      loadProducts(true),
+      loadCart(),
+      loadAddresses()
+    ]).catch((err) => {
+      console.warn('Initial server background sync note:', err);
+    });
   }
 
   // Update Theme & Hero Content for Diet Selection
@@ -617,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state.selectedSubcategory = 'all';
         renderCategoriesPills();
         renderSubcategoryPills();
-        loadProducts();
+        applyFiltersAndRender();
       });
     });
   }
@@ -657,282 +1087,78 @@ document.addEventListener('DOMContentLoaded', () => {
       chip.addEventListener('click', () => {
         state.selectedSubcategory = chip.dataset.subcat;
         renderSubcategoryPills();
-        loadProducts();
+        applyFiltersAndRender();
       });
     });
   }
 
-  const FALLBACK_PRODUCTS_CATALOG = [
-    {
-      productId: 'p_sharbati_atta',
-      name: '100% Sharbati Whole Wheat Chakki Atta',
-      brand: 'Greenly Organics',
-      categoryId: 'cat_grocery_grains',
-      subcategory: 'Atta & Flours',
-      quantity: '5 kg',
-      unit: '5 kg',
-      mrpINR: 285,
-      sellingPriceINR: 245,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_basmati_rice',
-      name: 'Aromatic Royal Organic Basmati Rice',
-      brand: 'Greenly Organics',
-      categoryId: 'cat_grocery_grains',
-      subcategory: 'Basmati & Regional Rice',
-      quantity: '1 kg',
-      unit: '1 kg',
-      mrpINR: 195,
-      sellingPriceINR: 165,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_yellow_moong_dal',
-      name: 'Organic Unpolished Yellow Moong Dal',
-      brand: 'Greenly Organics',
-      categoryId: 'cat_grocery_grains',
-      subcategory: 'Organic Dals & Pulses',
-      quantity: '1 kg',
-      unit: '1 kg',
-      mrpINR: 170,
-      sellingPriceINR: 145,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.7,
-      thumbnail: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_mustard_oil',
-      name: 'Cold-Pressed Kachi Ghani Mustard Oil',
-      brand: 'Greenly Organics',
-      categoryId: 'cat_oils_ghee',
-      subcategory: 'Cold-Pressed Mustard Oil',
-      quantity: '1 L',
-      unit: '1 L',
-      mrpINR: 230,
-      sellingPriceINR: 189,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_organic_dahi',
-      name: 'Farm Fresh Organic Set Dahi (Clay Pot)',
-      brand: 'Greenly Dairy',
-      categoryId: 'cat_dairy_breakfast',
-      subcategory: 'Curd & Yogurt',
-      quantity: '400 g',
-      unit: '400 g',
-      mrpINR: 60,
-      sellingPriceINR: 48,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_rolled_oats',
-      name: 'Whole Grain Rolled Oats & Chia Seeds Pack',
-      brand: 'Greenly Organics',
-      categoryId: 'cat_dairy_breakfast',
-      subcategory: 'Oats & Cereals',
-      quantity: '1 kg',
-      unit: '1 kg',
-      mrpINR: 320,
-      sellingPriceINR: 265,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_roasted_cashews',
-      name: 'Premium W240 Roasted Jumbo Cashews',
-      brand: 'Greenly Bites',
-      categoryId: 'cat_snacks_munchies',
-      subcategory: 'Dry Fruits & Nuts',
-      quantity: '250 g',
-      unit: '250 g',
-      mrpINR: 450,
-      sellingPriceINR: 375,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_roasted_makhana',
-      name: 'Peri Peri Crunchy Roasted Makhana',
-      brand: 'Greenly Bites',
-      categoryId: 'cat_snacks_munchies',
-      subcategory: 'Makhana & Healthy Bites',
-      quantity: '100 g',
-      unit: '100 g',
-      mrpINR: 160,
-      sellingPriceINR: 129,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_green_tea',
-      name: 'Single-Estate Darjeeling Leaf Green Tea',
-      brand: 'Greenly Brews',
-      categoryId: 'cat_beverages',
-      subcategory: 'Single-Estate Tea',
-      quantity: '250 g',
-      unit: '250 g',
-      mrpINR: 350,
-      sellingPriceINR: 289,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_filter_coffee',
-      name: 'Traditional South Indian Filter Coffee Blend',
-      brand: 'Greenly Brews',
-      categoryId: 'cat_beverages',
-      subcategory: 'Artisanal Filter Coffee',
-      quantity: '500 g',
-      unit: '500 g',
-      mrpINR: 280,
-      sellingPriceINR: 235,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_sourdough_bread',
-      name: 'Artisanal Whole Wheat Sourdough Bread',
-      brand: 'Greenly Bakery',
-      categoryId: 'cat_dairy_breakfast',
-      subcategory: 'Artisanal Breads',
-      quantity: '400 g',
-      unit: '400 g',
-      mrpINR: 120,
-      sellingPriceINR: 99,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_dishwash_gel',
-      name: 'Herbal Citrus Dishwash Gel (Concentrate)',
-      brand: 'Greenly Eco',
-      categoryId: 'cat_cleaning_household',
-      subcategory: 'Eco Cleaning',
-      quantity: '500 ml',
-      unit: '500 ml',
-      mrpINR: 160,
-      sellingPriceINR: 135,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1585670270638-33dd34a81b37?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_floor_cleaner',
-      name: 'Natural Neem & Lemongrass Floor Cleaner',
-      brand: 'Greenly Eco',
-      categoryId: 'cat_cleaning_household',
-      subcategory: 'Eco Cleaning',
-      quantity: '1 L',
-      unit: '1 L',
-      mrpINR: 220,
-      sellingPriceINR: 185,
-      vegetarian: true,
-      dietType: 'veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_organic_farm_eggs',
-      name: 'Farm Organic Brown Eggs (Pack of 6)',
-      brand: 'Greenly Farm',
-      categoryId: 'cat_meat_seafood',
-      subcategory: 'Organic Farm Eggs',
-      quantity: '6 pcs',
-      unit: 'Pack of 6',
-      mrpINR: 90,
-      sellingPriceINR: 75,
-      vegetarian: false,
-      dietType: 'non-veg',
-      rating: 4.8,
-      thumbnail: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-      productId: 'p_salmon_fillets',
-      name: 'Fresh Atlantic Salmon Fillets',
-      brand: 'Greenly Seafood',
-      categoryId: 'cat_meat_seafood',
-      subcategory: 'Wild Salmon & Fish',
-      quantity: '250 g',
-      unit: 'Boneless Steaks',
-      mrpINR: 599,
-      sellingPriceINR: 489,
-      vegetarian: false,
-      dietType: 'non-veg',
-      rating: 4.9,
-      thumbnail: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=80'
-    }
-  ];
+  // Instant In-Memory Filter & Render (0ms Perceived Latency for Categories, Diets, and Search)
+  function applyFiltersAndRender() {
+    const source = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : FALLBACK_PRODUCTS_CATALOG;
+    let list = [...source];
 
-  // 2. Load Products with Filters
-  async function loadProducts() {
-    let queryParams = [];
-    if (state.dietFilter && state.dietFilter !== 'all') {
-      queryParams.push(`diet=${encodeURIComponent(state.dietFilter)}`);
-    }
-    if (state.selectedCategoryId !== 'all') {
-      queryParams.push(`category=${encodeURIComponent(state.selectedCategoryId)}`);
-    }
-    if (state.selectedSubcategory !== 'all') {
-      queryParams.push(`subcategory=${encodeURIComponent(state.selectedSubcategory)}`);
-    }
-    if (state.searchQuery.trim() !== '') {
-      queryParams.push(`search=${encodeURIComponent(state.searchQuery.trim())}`);
-    }
-    if (state.sortOrder !== 'default') {
-      queryParams.push(`sort=${encodeURIComponent(state.sortOrder)}`);
+    // 1. Diet Filter
+    if (state.dietFilter === 'veg') {
+      list = list.filter((p) => p.vegetarian === true || p.dietType === 'veg');
+    } else if (state.dietFilter === 'non-veg') {
+      list = list.filter((p) => p.vegetarian === false || p.dietType === 'non-veg');
     }
 
-    const queryString = queryParams.length > 0 ? `?${queryParams.join('&')}` : '';
-    const res = await fetchAPI(`/api/products${queryString}`);
-
-    if (res && res.success && res.data && Array.isArray(res.data.products) && res.data.products.length > 0) {
-      state.products = res.data.products;
-    } else {
-      // Robust client fallback so products ALWAYS render on mobile and laptop
-      let fallbackList = [...FALLBACK_PRODUCTS_CATALOG];
-      if (state.dietFilter && state.dietFilter !== 'all') {
-        fallbackList = fallbackList.filter((p) => (state.dietFilter === 'veg' ? p.vegetarian : !p.vegetarian));
-      }
-      if (state.selectedCategoryId !== 'all') {
-        fallbackList = fallbackList.filter((p) => p.categoryId === state.selectedCategoryId);
-      }
-      if (state.searchQuery.trim() !== '') {
-        const q = state.searchQuery.toLowerCase().trim();
-        fallbackList = fallbackList.filter(
-          (p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
-        );
-      }
-      state.products = fallbackList;
+    // 2. Category Filter
+    if (state.selectedCategoryId && state.selectedCategoryId !== 'all') {
+      list = list.filter((p) => p.categoryId === state.selectedCategoryId);
     }
 
+    // 3. Subcategory Filter
+    if (state.selectedSubcategory && state.selectedSubcategory !== 'all') {
+      list = list.filter((p) => p.subcategory === state.selectedSubcategory);
+    }
+
+    // 4. Search Filter
+    if (state.searchQuery && state.searchQuery.trim() !== '') {
+      const q = state.searchQuery.toLowerCase().trim();
+      list = list.filter((p) => {
+        const nameMatch = (p.name || '').toLowerCase().includes(q);
+        const brandMatch = (p.brand || '').toLowerCase().includes(q);
+        const catMatch = (p.categoryId || '').toLowerCase().includes(q);
+        const subcatMatch = (p.subcategory || '').toLowerCase().includes(q);
+        return nameMatch || brandMatch || catMatch || subcatMatch;
+      });
+    }
+
+    // 5. Sorting
+    if (state.sortOrder === 'price_asc') {
+      list.sort((a, b) => a.sellingPriceINR - b.sellingPriceINR);
+    } else if (state.sortOrder === 'price_desc') {
+      list.sort((a, b) => b.sellingPriceINR - a.sellingPriceINR);
+    } else if (state.sortOrder === 'rating') {
+      list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    } else if (state.sortOrder === 'popular') {
+      list.sort((a, b) => (b.bestseller || b.featured ? 1 : 0) - (a.bestseller || a.featured ? 1 : 0));
+    }
+
+    state.products = list;
     renderProductsGrid();
+  }
+
+  // 2. Load Products (Instant local render, background server hydration)
+  async function loadProducts(forceServerFetch = false) {
+    applyFiltersAndRender();
+
+    if (forceServerFetch || !state.allProducts || state.allProducts.length === 0) {
+      try {
+        const res = await fetchAPI('/api/products?limit=200');
+        if (res && res.success && res.data && Array.isArray(res.data.products) && res.data.products.length > 0) {
+          const map = new Map();
+          FALLBACK_PRODUCTS_CATALOG.forEach(p => map.set(p.productId, p));
+          res.data.products.forEach(p => map.set(p.productId, p));
+          state.allProducts = Array.from(map.values());
+          applyFiltersAndRender();
+        }
+      } catch (err) {
+        console.warn('Background products fetch note:', err);
+      }
+    }
   }
 
   // Render Products Grid
@@ -1024,10 +1250,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Cart Synchronization & Management
+  // 3. Cart Synchronization & Management (Optimistic UI - Instant 0ms Interaction)
   async function loadCart() {
+    loadCartFromLocalCache();
+    updateCartUI();
+
     const res = await fetchAPI('/api/cart');
-    if (res && res.success) {
+    if (res && res.success && res.data) {
       state.cart.items = res.data.items || [];
       state.cart.appliedCoupon = res.data.appliedCoupon || null;
       state.cart.recycleBottles = res.data.recycleBottles || false;
@@ -1035,40 +1264,104 @@ document.addEventListener('DOMContentLoaded', () => {
       if (res.data.totals) {
         state.cart.totals = res.data.totals;
       }
-    }
-    updateCartUI();
-  }
-
-  async function handleAddToCart(productId, quantity) {
-    const res = await fetchAPI('/api/cart/items', {
-      method: 'POST',
-      body: JSON.stringify({ productId, quantity })
-    });
-
-    if (res && res.success) {
-      showToast('Added to cart!');
-      await loadCart();
+      saveCartLocally();
+      updateCartUI();
       renderProductsGrid();
     }
   }
 
-  async function handleUpdateCartQuantity(productId, newQty) {
-    if (newQty <= 0) {
-      const res = await fetchAPI(`/api/cart/items/${productId}`, { method: 'DELETE' });
-      if (res && res.success) {
-        showToast('Item removed from cart', 'fa-trash');
-        await loadCart();
+  function handleAddToCart(productId, quantity = 1) {
+    // 1. Optimistic UI Update (0ms Instant Perceived Response)
+    const source = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : FALLBACK_PRODUCTS_CATALOG;
+    const product = source.find((p) => p.productId === productId || p._id === productId);
+
+    if (product) {
+      const existing = state.cart.items.find(
+        (i) => i.productId === productId || i.productId === product.productId
+      );
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        state.cart.items.push({
+          productId: product.productId,
+          product: product._id || product.productId,
+          name: product.name,
+          thumbnail: product.thumbnail || (product.images && product.images[0]) || '',
+          unit: product.unit || product.quantity || '',
+          unitPriceINR: product.sellingPriceINR,
+          mrpINR: product.mrpINR,
+          quantity: quantity
+        });
+      }
+    }
+
+    recalculateLocalCartTotals();
+    updateCartUI();
+    renderProductsGrid();
+    showToast('Added to cart!');
+
+    // 2. Background Sync with Server
+    fetchAPI('/api/cart/items', {
+      method: 'POST',
+      body: JSON.stringify({ productId, quantity })
+    }).then((res) => {
+      if (res && res.success && res.data) {
+        if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
+        if (res.data.totals) state.cart.totals = res.data.totals;
+        saveCartLocally();
+        updateCartUI();
         renderProductsGrid();
+      }
+    }).catch((err) => {
+      console.warn('Cart POST sync note:', err);
+    });
+  }
+
+  function handleUpdateCartQuantity(productId, newQty) {
+    // 1. Optimistic UI Update (0ms Instant Perceived Response)
+    const itemIndex = state.cart.items.findIndex(
+      (i) => i.productId === productId || i.product === productId
+    );
+
+    if (newQty <= 0) {
+      if (itemIndex > -1) {
+        state.cart.items.splice(itemIndex, 1);
+        showToast('Item removed from cart', 'fa-trash');
       }
     } else {
-      const res = await fetchAPI(`/api/cart/items/${productId}`, {
+      if (itemIndex > -1) {
+        state.cart.items[itemIndex].quantity = newQty;
+      }
+    }
+
+    recalculateLocalCartTotals();
+    updateCartUI();
+    renderProductsGrid();
+
+    // 2. Background Sync with Server
+    if (newQty <= 0) {
+      fetchAPI(`/api/cart/items/${productId}`, { method: 'DELETE' }).then((res) => {
+        if (res && res.success && res.data) {
+          if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
+          if (res.data.totals) state.cart.totals = res.data.totals;
+          saveCartLocally();
+          updateCartUI();
+          renderProductsGrid();
+        }
+      }).catch((err) => console.warn('Cart DELETE sync note:', err));
+    } else {
+      fetchAPI(`/api/cart/items/${productId}`, {
         method: 'PUT',
         body: JSON.stringify({ quantity: newQty })
-      });
-      if (res && res.success) {
-        await loadCart();
-        renderProductsGrid();
-      }
+      }).then((res) => {
+        if (res && res.success && res.data) {
+          if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
+          if (res.data.totals) state.cart.totals = res.data.totals;
+          saveCartLocally();
+          updateCartUI();
+          renderProductsGrid();
+        }
+      }).catch((err) => console.warn('Cart PUT sync note:', err));
     }
   }
 
@@ -1254,50 +1547,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Auto-hide Navbar & Search on Scroll Down, Reveal on Scroll Up
+    // Keep Navbar Fixed & Visible At All Times (Do NOT vanish on scroll down)
     const navbar = document.querySelector('.navbar');
     if (navbar) {
-      let lastScrollY = window.scrollY;
-      let ticking = false;
-
+      navbar.classList.remove('nav-hidden');
       window.addEventListener('scroll', () => {
-        if (!ticking) {
-          window.requestAnimationFrame(() => {
-            const currentScrollY = window.scrollY;
-
-            // Always show navbar near top of page
-            if (currentScrollY <= 40) {
-              navbar.classList.remove('nav-hidden');
-              lastScrollY = currentScrollY;
-              ticking = false;
-              return;
-            }
-
-            // Don't hide if search input is focused
-            if (document.activeElement === searchInput) {
-              lastScrollY = currentScrollY;
-              ticking = false;
-              return;
-            }
-
-            const delta = currentScrollY - lastScrollY;
-            if (Math.abs(delta) > 6) {
-              if (delta > 0 && currentScrollY > 80) {
-                // Scrolling down -> vanish / hide
-                navbar.classList.add('nav-hidden');
-                if (searchSuggestionsDropdown) {
-                  searchSuggestionsDropdown.style.display = 'none';
-                }
-              } else if (delta < 0) {
-                // Scrolling up -> reveal / show
-                navbar.classList.remove('nav-hidden');
-              }
-              lastScrollY = currentScrollY;
-            }
-
-            ticking = false;
-          });
-          ticking = true;
+        if (searchSuggestionsDropdown && searchSuggestionsDropdown.style.display !== 'none') {
+          searchSuggestionsDropdown.style.display = 'none';
         }
       }, { passive: true });
     }
@@ -1414,6 +1670,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (editProfileName) editProfileName.value = user.name;
         if (editProfilePhone) editProfilePhone.value = user.phone;
         if (editProfileEmail) editProfileEmail.value = user.email;
+        const saveBtn = document.getElementById('saveEditProfileBtn');
+        if (saveBtn) saveBtn.textContent = 'Save';
         if (profileMainView) profileMainView.style.display = 'none';
         if (profileEditView) profileEditView.style.display = 'block';
       });
@@ -1542,23 +1800,31 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     }
 
-    async function fetchAndRenderSuggestions(query) {
+    function fetchAndRenderSuggestions(query) {
       if (!query || query.trim().length === 0) {
         if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
         return;
       }
 
-      const trimmed = query.trim();
-      const res = await fetchAPI(`/api/products?search=${encodeURIComponent(trimmed)}`);
-      if (!res || !res.success || !searchSuggestionsDropdown) return;
+      const trimmed = query.trim().toLowerCase();
+      const source = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : FALLBACK_PRODUCTS_CATALOG;
 
-      const matchingProducts = res.data.products || [];
+      // Filter in-memory in 0ms (no network delay)
+      const matchingProducts = source.filter((p) => {
+        const nameMatch = (p.name || '').toLowerCase().includes(trimmed);
+        const brandMatch = (p.brand || '').toLowerCase().includes(trimmed);
+        const subcatMatch = (p.subcategory || '').toLowerCase().includes(trimmed);
+        const catMatch = (p.categoryId || '').toLowerCase().includes(trimmed);
+        return nameMatch || brandMatch || subcatMatch || catMatch;
+      });
+
+      if (!searchSuggestionsDropdown) return;
 
       if (matchingProducts.length === 0) {
         searchSuggestionsDropdown.innerHTML = `
           <div class="no-suggestions-box">
             <i class="fa-solid fa-magnifying-glass" style="margin-right: 6px; opacity: 0.6;"></i>
-            No products found matching "<strong>${escapeHTML(trimmed)}</strong>"
+            No products found matching "<strong>${escapeHTML(query.trim())}</strong>"
           </div>
         `;
         searchSuggestionsDropdown.style.display = 'block';
@@ -1567,22 +1833,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Prioritize products that have the query in their name first
       matchingProducts.sort((a, b) => {
-        const aNameMatch = a.name.toLowerCase().includes(trimmed.toLowerCase());
-        const bNameMatch = b.name.toLowerCase().includes(trimmed.toLowerCase());
+        const aNameMatch = (a.name || '').toLowerCase().includes(trimmed);
+        const bNameMatch = (b.name || '').toLowerCase().includes(trimmed);
         if (aNameMatch && !bNameMatch) return -1;
         if (!aNameMatch && bNameMatch) return 1;
         return 0;
       });
 
       const suggestions = matchingProducts.slice(0, 6);
-
       let html = '';
 
       suggestions.forEach((p) => {
         const escapedName = escapeHTML(p.name);
-
         html += `
-          <div class="suggestion-item" data-id="${p.productId}" data-name="${escapeHTML(p.name)}">
+          <div class="suggestion-item" data-id="${p.productId}" data-name="${escapedName}">
             <img src="${p.thumbnail || (p.images && p.images[0]) || ''}" class="suggestion-thumb" alt="${escapedName}" onerror="this.src='favicon.svg'">
             <div class="suggestion-info">
               <span class="suggestion-name">${escapedName}</span>
@@ -1596,13 +1860,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       function triggerSearchAndScroll() {
         if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
-        loadProducts();
+        applyFiltersAndRender();
         setTimeout(() => {
           const gridContainer = document.querySelector('.products-section') || productsGrid;
           if (gridContainer) {
             gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }, 120);
+        }, 80);
       }
 
       // Click handler for suggestion items
@@ -1623,13 +1887,13 @@ document.addEventListener('DOMContentLoaded', () => {
       searchIconEl.addEventListener('click', () => {
         state.searchQuery = searchInput.value;
         if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
-        loadProducts();
+        applyFiltersAndRender();
         setTimeout(() => {
           const gridContainer = document.querySelector('.products-section') || productsGrid;
           if (gridContainer) {
             gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }, 120);
+        }, 80);
       });
     }
 
@@ -1637,15 +1901,17 @@ document.addEventListener('DOMContentLoaded', () => {
       state.searchQuery = e.target.value;
       clearSearchBtn.style.display = state.searchQuery.length > 0 ? 'block' : 'none';
 
+      // Instant Suggestions (10ms debounce)
       clearTimeout(suggestionTimeout);
       suggestionTimeout = setTimeout(() => {
         fetchAndRenderSuggestions(state.searchQuery);
-      }, 150);
+      }, 10);
 
+      // Instant Grid Filtering (25ms debounce)
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
-        loadProducts();
-      }, 300);
+        applyFiltersAndRender();
+      }, 25);
     });
 
     searchInput.addEventListener('focus', () => {
@@ -1659,13 +1925,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
       } else if (e.key === 'Enter') {
         if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
-        loadProducts();
+        applyFiltersAndRender();
         setTimeout(() => {
           const gridContainer = document.querySelector('.products-section') || productsGrid;
           if (gridContainer) {
             gridContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        }, 120);
+        }, 80);
       }
     });
 
@@ -1680,25 +1946,25 @@ document.addEventListener('DOMContentLoaded', () => {
       state.searchQuery = '';
       clearSearchBtn.style.display = 'none';
       if (searchSuggestionsDropdown) searchSuggestionsDropdown.style.display = 'none';
-      loadProducts();
+      applyFiltersAndRender();
     });
 
-    // Diet Filter Buttons (All / Veg / Non-Veg)
+    // Diet Filter Buttons (All / Veg / Non-Veg - 0ms Instant Response)
     document.querySelectorAll('.diet-filter-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.dietFilter = btn.dataset.diet;
         updateThemeUI();
-        loadProducts();
+        applyFiltersAndRender();
       });
     });
 
-    // Sort Select
+    // Sort Select (0ms Instant Response)
     sortSelect.addEventListener('change', (e) => {
       state.sortOrder = e.target.value;
-      loadProducts();
+      applyFiltersAndRender();
     });
 
-    // Reset Filter Buttons
+    // Reset Filter Buttons (0ms Instant Response)
     function resetAllFilters() {
       state.dietFilter = 'all';
       state.selectedCategoryId = 'all';
@@ -1710,7 +1976,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateThemeUI();
       renderCategoriesPills();
       renderSubcategoryPills();
-      loadProducts();
+      applyFiltersAndRender();
     }
 
     if (resetCategoryFilterBtn) {
@@ -1721,12 +1987,21 @@ document.addEventListener('DOMContentLoaded', () => {
       clearFiltersBtn.addEventListener('click', resetAllFilters);
     }
 
-    // Recycle Bottles Toggle
+    // Recycle Bottles Toggle (Optimistic 0ms UI Update)
     recycleBottlesCheckbox.addEventListener('change', async () => {
+      state.cart.recycleBottles = recycleBottlesCheckbox.checked;
+      recalculateLocalCartTotals();
+      updateCartUI();
+      saveCartLocally();
+
       const res = await fetchAPI('/api/cart/recycle-bottles', { method: 'POST' });
       if (res && res.success) {
         showToast(res.message);
-        await loadCart();
+        if (res.data && res.data.totals) {
+          state.cart.totals = res.data.totals;
+          saveCartLocally();
+          updateCartUI();
+        }
       }
     });
 
@@ -1758,18 +2033,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Driver Tip Option Buttons
+    // Driver Tip Option Buttons (Optimistic 0ms UI Update)
     document.querySelectorAll('.tip-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         document.querySelectorAll('.tip-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const tipVal = btn.dataset.tip;
+        const tipVal = Number(btn.dataset.tip) || 0;
+        state.cart.tipINR = tipVal;
+        recalculateLocalCartTotals();
+        updateCartUI();
+        saveCartLocally();
+
         const res = await fetchAPI('/api/cart/tip', {
           method: 'POST',
           body: JSON.stringify({ tipINR: tipVal })
         });
-        if (res && res.success) {
-          await loadCart();
+        if (res && res.success && res.data && res.data.totals) {
+          state.cart.totals = res.data.totals;
+          saveCartLocally();
+          updateCartUI();
         }
       });
     });
