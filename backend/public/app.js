@@ -764,15 +764,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openAddressModal() {
+    if (typeof closeProfileModal === 'function') closeProfileModal(false);
+    if (typeof closeCartDrawer === 'function') closeCartDrawer(false);
     renderAddresses();
     showAddressListView();
     addressModalOverlay.classList.add('active');
+    document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
   }
 
   function closeAddressModal() {
     addressModalOverlay.classList.remove('active');
-    document.body.style.overflow = '';
+    if (!profileModalOverlay || !profileModalOverlay.classList.contains('active')) {
+      document.body.classList.remove('modal-open', 'profile-modal-open');
+      document.body.style.overflow = '';
+      if (typeof setActiveNavTab === 'function' && mobileNavHomeBtn) {
+        setActiveNavTab(mobileNavHomeBtn);
+      }
+    }
   }
 
   function showAddressListView() {
@@ -989,14 +998,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function openOrdersModal() {
+    if (typeof closeProfileModal === 'function') closeProfileModal(false);
+    if (typeof closeCartDrawer === 'function') closeCartDrawer(false);
+    if (typeof closeAddressModal === 'function') closeAddressModal();
     loadOrders();
     ordersModalOverlay.classList.add('active');
+    document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
+    if (typeof setActiveNavTab === 'function' && mobileNavOrdersBtn) {
+      setActiveNavTab(mobileNavOrdersBtn);
+    }
   }
 
-  function closeOrdersModal() {
+  function closeOrdersModal(restoreHome = true) {
     ordersModalOverlay.classList.remove('active');
+    document.body.classList.remove('modal-open', 'profile-modal-open');
     document.body.style.overflow = '';
+    if (restoreHome && typeof setActiveNavTab === 'function' && mobileNavHomeBtn) {
+      setActiveNavTab(mobileNavHomeBtn);
+    }
   }
 
   // 1. Load Categories
@@ -1558,31 +1578,44 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
 
+    // =========================================================================
+    // Central Mobile Navigation & Drawer / Modal Manager
+    // =========================================================================
+    function setActiveNavTab(targetBtn) {
+      document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+      }
+    }
+
+    function openCartDrawer() {
+      // 1. Auto-close profile, orders, and address modals so they never overlap
+      closeProfileModal(false);
+      closeOrdersModal(false);
+      closeAddressModal();
+
+      // 2. Open cart drawer
+      if (cartOverlay) cartOverlay.classList.add('active');
+      if (cartDrawer) cartDrawer.classList.add('active');
+      setActiveNavTab(mobileNavCartBtn);
+    }
+
+    function closeCartDrawer(restoreHome = true) {
+      if (cartOverlay) cartOverlay.classList.remove('active');
+      if (cartDrawer) cartDrawer.classList.remove('active');
+      if (restoreHome) {
+        setActiveNavTab(mobileNavHomeBtn);
+      }
+    }
+
     // Drawer Toggles
     cartTriggerBtn.addEventListener('click', openCartDrawer);
-    closeCartBtn.addEventListener('click', closeCartDrawer);
-    cartOverlay.addEventListener('click', closeCartDrawer);
-    startShoppingBtn.addEventListener('click', closeCartDrawer);
+    closeCartBtn.addEventListener('click', () => closeCartDrawer(true));
+    cartOverlay.addEventListener('click', () => closeCartDrawer(true));
+    startShoppingBtn.addEventListener('click', () => closeCartDrawer(true));
 
-    // Mobile Floating Cart & Bottom Nav Listeners
     if (mobileFloatingCartBtn) {
       mobileFloatingCartBtn.addEventListener('click', openCartDrawer);
-    }
-
-    if (mobileNavCartBtn) {
-      mobileNavCartBtn.addEventListener('click', () => {
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavCartBtn.classList.add('active');
-        openCartDrawer();
-      });
-    }
-
-    if (mobileNavOrdersBtn) {
-      mobileNavOrdersBtn.addEventListener('click', () => {
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavOrdersBtn.classList.add('active');
-        openOrdersModal();
-      });
     }
 
     // Profile Interface Logic
@@ -1624,43 +1657,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openProfileModal() {
+      // 1. Auto-close cart, orders, and address drawers/modals first
+      closeCartDrawer(false);
+      closeOrdersModal(false);
+      closeAddressModal();
+
+      // 2. Sync profile details
       syncProfileDisplay();
       if (profileMainView) profileMainView.style.display = 'block';
       if (profileEditView) profileEditView.style.display = 'none';
+
+      // 3. Mark active tab & completely vanish the bottom navigation bar
+      setActiveNavTab(mobileNavProfileBtn);
+      document.body.classList.add('profile-modal-open');
+      document.body.style.overflow = 'hidden';
+
+      // 4. Show profile overlay
       if (profileModalOverlay) {
         profileModalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
       }
     }
 
-    function closeProfileModal() {
+    function closeProfileModal(restoreHome = true) {
       if (profileModalOverlay) {
         profileModalOverlay.classList.remove('active');
-        document.body.style.overflow = '';
       }
-      document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-      if (mobileNavHomeBtn) mobileNavHomeBtn.classList.add('active');
+      document.body.classList.remove('profile-modal-open');
+      document.body.style.overflow = '';
+      if (restoreHome) {
+        setActiveNavTab(mobileNavHomeBtn);
+      }
     }
 
     if (profileHeaderBtn) {
       profileHeaderBtn.addEventListener('click', openProfileModal);
     }
 
-    if (mobileNavProfileBtn) {
-      mobileNavProfileBtn.addEventListener('click', () => {
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavProfileBtn.classList.add('active');
-        openProfileModal();
-      });
-    }
-
     if (closeProfileModalBtn) {
-      closeProfileModalBtn.addEventListener('click', closeProfileModal);
+      closeProfileModalBtn.addEventListener('click', () => closeProfileModal(true));
     }
 
     if (profileModalOverlay) {
       profileModalOverlay.addEventListener('click', (e) => {
-        if (e.target === profileModalOverlay) closeProfileModal();
+        if (e.target === profileModalOverlay) closeProfileModal(true);
       });
     }
 
@@ -1709,14 +1748,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (profileMenuOrdersBtn) {
       profileMenuOrdersBtn.addEventListener('click', () => {
-        closeProfileModal();
+        closeProfileModal(false);
         openOrdersModal();
       });
     }
 
     if (profileMenuAddressBtn) {
       profileMenuAddressBtn.addEventListener('click', () => {
-        closeProfileModal();
+        closeProfileModal(false);
         openAddressModal();
       });
     }
@@ -1754,40 +1793,72 @@ document.addEventListener('DOMContentLoaded', () => {
     if (profileLogoutBtn) {
       profileLogoutBtn.addEventListener('click', () => {
         showToast('Logged out of Ananya Sharma account.', 'fa-right-from-bracket');
-        closeProfileModal();
+        closeProfileModal(true);
       });
     }
 
+    // =========================================================================
+    // The 5 Bottom Navigation Items (Mutual Exclusivity & Auto-Vanish)
+    // =========================================================================
+
+    // 1. Home Button
     if (mobileNavHomeBtn) {
       mobileNavHomeBtn.addEventListener('click', () => {
+        closeProfileModal(false);
+        closeCartDrawer(false);
+        closeOrdersModal(false);
+        closeAddressModal();
+        setActiveNavTab(mobileNavHomeBtn);
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavHomeBtn.classList.add('active');
         if (state.selectedCategoryId !== 'all' || state.searchQuery) {
           resetAllFilters();
         }
       });
     }
 
+    // 2. Categories Button
     if (mobileNavCategoriesBtn) {
       mobileNavCategoriesBtn.addEventListener('click', () => {
+        closeProfileModal(false);
+        closeCartDrawer(false);
+        closeOrdersModal(false);
+        closeAddressModal();
+        setActiveNavTab(mobileNavCategoriesBtn);
         const catSection = document.querySelector('.categories-section');
         if (catSection) {
           catSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => b.classList.remove('active'));
-        mobileNavCategoriesBtn.classList.add('active');
       });
     }
 
-    function openCartDrawer() {
-      cartOverlay.classList.add('active');
-      cartDrawer.classList.add('active');
+    // 3. Orders Button
+    if (mobileNavOrdersBtn) {
+      mobileNavOrdersBtn.addEventListener('click', () => {
+        closeProfileModal(false);
+        closeCartDrawer(false);
+        closeAddressModal();
+        openOrdersModal();
+      });
     }
 
-    function closeCartDrawer() {
-      cartOverlay.classList.remove('active');
-      cartDrawer.classList.remove('active');
+    // 4. Cart Button
+    if (mobileNavCartBtn) {
+      mobileNavCartBtn.addEventListener('click', () => {
+        closeProfileModal(false);
+        closeOrdersModal(false);
+        closeAddressModal();
+        openCartDrawer();
+      });
+    }
+
+    // 5. Profile Button
+    if (mobileNavProfileBtn) {
+      mobileNavProfileBtn.addEventListener('click', () => {
+        closeCartDrawer(false);
+        closeOrdersModal(false);
+        closeAddressModal();
+        openProfileModal();
+      });
     }
 
     // Search Input Real-Time & Live Suggestions

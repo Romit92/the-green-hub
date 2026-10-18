@@ -1257,7 +1257,7 @@ body.non-veg-theme .qty-control-btn {
   background: rgba(0, 0, 0, 0.7);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  z-index: 340;
+  z-index: 9940;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -1279,7 +1279,7 @@ body.non-veg-theme .qty-control-btn {
   max-width: 440px;
   background: var(--bg-surface);
   border-left: 1px solid var(--border-emerald);
-  z-index: 350;
+  z-index: 9950;
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
@@ -1715,14 +1715,14 @@ body.non-veg-theme .qty-control-btn {
   background: var(--primary-hover);
 }
 
-/* Order Success Modal */
+/* Order Success & Dialog Modals */
 .modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.85);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  z-index: 400;
+  z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1731,6 +1731,16 @@ body.non-veg-theme .qty-control-btn {
   visibility: hidden;
   pointer-events: none;
   transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+}
+
+#profileModalOverlay,
+#ordersModalOverlay,
+#addressModalOverlay {
+  z-index: 10050 !important;
+}
+
+#orderSuccessModal {
+  z-index: 10100 !important;
 }
 
 .modal-overlay.active {
@@ -1856,7 +1866,7 @@ body.non-veg-theme .qty-control-btn {
   position: fixed;
   bottom: 24px;
   left: 24px;
-  z-index: 400;
+  z-index: 20000;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2497,7 +2507,14 @@ body.non-veg-theme .qty-control-btn {
 .profile-modal-body {
   overflow-y: auto;
   padding: 16px 2px 8px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.profile-modal-body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 /* User Identity Card */
@@ -3567,15 +3584,25 @@ input:checked + .slider:before {
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: #09120c;
     border-top: 1px solid rgba(16, 185, 129, 0.25);
-    z-index: 9999;
+    z-index: 9900;
     align-items: center;
     justify-content: space-around;
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.7);
-    will-change: transform;
+    will-change: transform, opacity;
     transform: translate3d(0, 0, 0);
     -webkit-transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.28s ease;
+  }
+
+  body.profile-modal-open .mobile-bottom-nav,
+  body.modal-open .mobile-bottom-nav {
+    transform: translate3d(0, 120%, 0) !important;
+    -webkit-transform: translate3d(0, 120%, 0) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   .mobile-nav-item {
@@ -3632,23 +3659,67 @@ input:checked + .slider:before {
   }
 
   /* Dialog Modals on Phone */
+  .modal-overlay {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  #orderSuccessModal {
+    align-items: center !important;
+    padding: 20px !important;
+  }
+
   .modal-card {
     padding: 22px 16px;
     border-radius: 20px;
     max-height: 88vh;
     overflow-y: auto;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
   }
 
-  .profile-modal-card {
+  .modal-card::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .profile-modal-card,
+  .orders-modal-card,
+  .address-modal-card {
     max-width: 100% !important;
     width: 100% !important;
-    border-radius: 22px 22px 0 0 !important;
-    max-height: 88vh !important;
-    padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
-    margin-top: auto;
+    border-radius: 26px 26px 0 0 !important;
+    height: 94vh !important;
+    height: 94dvh !important;
+    max-height: 94dvh !important;
+    padding: 20px 18px calc(30px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
     border-bottom: none !important;
     border-left: none !important;
     border-right: none !important;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.95), 0 0 40px rgba(16, 185, 129, 0.2) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .profile-modal-body,
+  .orders-modal-body,
+  .address-modal-body {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 16px 2px calc(50px + env(safe-area-inset-bottom, 0px)) !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .profile-modal-body::-webkit-scrollbar,
+  .orders-modal-body::-webkit-scrollbar,
+  .address-modal-body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
   }
 
   .profile-stats-grid {
