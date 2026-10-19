@@ -213,6 +213,30 @@ const products = [
     tags: ['tomato', 'tomatoes', 'tamatar', 'vegetable', 'vegetables', 'fresh', 'red tomato', 'salads', 'curry']
   },
   {
+    productId: 'p_organic_spinach',
+    name: 'Hydroponic Tender Baby Spinach (Palak)',
+    slug: 'hydroponic-baby-spinach',
+    brand: 'Greenly Organics',
+    categoryId: 'cat_fruits_veg',
+    subcategory: 'Leafy Greens & Herbs',
+    description: 'Crisp, pesticide-free hydroponically grown tender baby spinach leaves. Pre-washed and ready to cook or blend into smoothies.',
+    images: ['https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80'],
+    thumbnail: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80',
+    unit: 'Cleaned Bunches',
+    quantity: '250 g',
+    mrpINR: 45,
+    sellingPriceINR: 36,
+    stock: 999,
+    available: true,
+    vegetarian: true,
+    featured: true,
+    bestseller: false,
+    badge: 'Hydroponic',
+    rating: 4.9,
+    reviewCount: 215,
+    tags: ['spinach', 'palak', 'greens', 'leafy greens', 'vegetables', 'organic', 'hydroponic', 'fresh greens']
+  },
+  {
     productId: 'p_fresh_cow_milk',
     name: 'Farm Fresh Whole Cow Milk (Glass Bottle)',
     slug: 'farm-fresh-whole-cow-milk',
@@ -261,8 +285,8 @@ const products = [
     tags: ['paneer', 'malai paneer', 'cottage cheese', 'dairy', 'fresh paneer', 'protein', 'soft paneer', 'cheese']
   },
   {
-    productId: 'p_a2_cow_ghee',
-    name: 'A2 Desi Cow Bilona Ghee',
+    productId: 'p_a2_bilona_ghee',
+    name: 'A2 Desi Gir Cow Cultured Bilona Ghee',
     slug: 'a2-desi-cow-bilona-ghee',
     brand: 'Greenly Organics',
     categoryId: 'cat_oils_ghee',
@@ -285,7 +309,7 @@ const products = [
     tags: ['ghee', 'a2 ghee', 'cow ghee', 'bilona ghee', 'desi ghee', 'a2 cow ghee', 'pure ghee', 'clarified butter', 'vedic ghee']
   },
   {
-    productId: 'p_chakki_atta',
+    productId: 'p_sharbati_atta',
     name: '100% Sharbati Whole Wheat Chakki Atta',
     slug: '100-sharbati-whole-wheat-atta',
     brand: 'Greenly Organics',
@@ -333,7 +357,7 @@ const products = [
     tags: ['rice', 'basmati rice', 'chawal', 'grain', 'grains', 'grocery', 'biryani rice', 'organic rice', 'basmati']
   },
   {
-    productId: 'p_moong_dal',
+    productId: 'p_yellow_moong_dal',
     name: 'Organic Unpolished Yellow Moong Dal',
     slug: 'organic-unpolished-yellow-moong-dal',
     brand: 'Greenly Organics',
@@ -429,7 +453,7 @@ const products = [
     tags: ['oats', 'rolled oats', 'breakfast', 'chia seeds', 'healthy oats', 'fiber', 'oatmeal', 'cereal']
   },
   {
-    productId: 'p_jumbo_cashews',
+    productId: 'p_roasted_cashews',
     name: 'Premium W240 Roasted Jumbo Cashews',
     slug: 'premium-w240-roasted-jumbo-cashews',
     brand: 'Greenly Bites',
@@ -477,7 +501,7 @@ const products = [
     tags: ['makhana', 'foxnut', 'lotus seeds', 'roasted makhana', 'snacks', 'munchies', 'healthy snack', 'peri peri']
   },
   {
-    productId: 'p_darjeeling_tea',
+    productId: 'p_green_tea',
     name: 'Single-Estate Darjeeling Leaf Green Tea',
     slug: 'single-estate-darjeeling-leaf-green-tea',
     brand: 'Greenly Brews',
@@ -549,7 +573,7 @@ const products = [
     tags: ['bread', 'sourdough', 'wheat bread', 'bakery', 'fresh bread', 'toast', 'loaf', 'whole wheat bread']
   },
   {
-    productId: 'p_herbal_dishwash_gel',
+    productId: 'p_dishwash_gel',
     name: 'Herbal Citrus Dishwash Gel (Concentrate)',
     slug: 'herbal-citrus-dishwash-gel',
     brand: 'Greenly Eco',
@@ -573,7 +597,7 @@ const products = [
     tags: ['dishwash', 'cleaner', 'household', 'kitchen', 'cleaning', 'eco friendly']
   },
   {
-    productId: 'p_neem_floor_cleaner',
+    productId: 'p_floor_cleaner',
     name: 'Natural Neem & Lemongrass Floor Cleaner',
     slug: 'natural-neem-lemongrass-floor-cleaner',
     brand: 'Greenly Eco',

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Card Image Implementation Mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #09130d;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .header-banner {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .header-banner h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .header-banner p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 650px;
+      line-height: 1.5;
+      margin: 0 auto;
+    }
+    .cards-comparison-grid {
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      max-width: 1100px;
+    }
+    .option-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .option-pill {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid #10b981;
+      border-radius: 9999px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.02em;
+    }
+    .option-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      max-width: 270px;
+      line-height: 1.45;
+    }
+
+    /* Common Card Styling */
+    .product-card {
+      width: 260px;
+      border-radius: 28px;
+      position: relative;
+      background: linear-gradient(180deg, #c73737 0%, #9e1c1c 65%, #7a1212 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      background: #f04438;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .product-info {
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+    .product-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .product-weight {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      display: block;
+    }
+    .product-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .price-box {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .selling-price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    .mrp-price {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: line-through;
+    }
+    .squircle-add-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fbf7f4;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .squircle-add-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #15622a;
+    }
+
+    /* Option 1: Full-Fill Square (Inset Rounded Square filled 100%) */
+    .card-option-1 {
+      padding: 16px 16px 18px;
+    }
+    .card-option-1 .img-square-fill {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+    .card-option-1 .img-square-fill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Option 2: Full-Bleed Top Square (Flush with Card Corners) */
+    .card-option-2 {
+      padding: 0;
+    }
+    .card-option-2 .img-flush-top {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 28px 28px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-option-2 .img-flush-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .card-option-2 .card-body {
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Option 3: Seamless Studio Apples (Image 2 Preference) */
+    .card-option-3 {
+      padding: 16px 16px 18px;
+    }
+    .card-option-3 .img-seamless {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.1);
+    }
+    .card-option-3 .img-seamless img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <h1>Product Card Image Implementation Options</h1>
+    <p>Please review the visual options below and let me know your preferred layout before we implement it across the app.</p>
+  </div>
+
+  <div class="cards-comparison-grid">
+
+    <!-- Option 1 -->
+    <div class="option-column">
+      <div class="option-pill">Option 1: Complete Square Fill</div>
+      <div class="product-card card-option-1">
+        <div class="badge-discount">15% OFF</div>
+        <div class="img-square-fill">
+          <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80" alt="Shimla Apples">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Shimla Apples</h3>
+          <span class="product-weight">500 g</span>
+        </div>
+        <div class="product-card-footer">
+          <div class="price-box">
+            <span class="selling-price">₹119</span>
+            <span class="mrp-price">₹140</span>
+          </div>
+          <button class="squircle-add-btn" aria-label="Add to cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15622a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="option-desc">
+        <strong>100% Solid Square Photo</strong>: Inset rounded square completely filled edge-to-edge with fresh orchard apples. No dark gaps.
+      </div>
+    </div>
+
+    <!-- Option 2 -->
+    <div class="option-column">
+      <div class="option-pill">Option 2: Full-Bleed Top Header</div>
+      <div class="product-card card-option-2">
+        <div class="badge-discount">15% OFF</div>
+        <div class="img-flush-top">
+          <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80" alt="Shimla Apples">
+        </div>
+        <div class="card-body">
+          <div class="product-info">
+            <h3 class="product-name">Shimla Apples</h3>
+            <span class="product-weight">500 g</span>
+          </div>
+          <div class="product-card-footer">
+            <div class="price-box">
+              <span class="selling-price">₹119</span>
+              <span class="mrp-price">₹140</span>
+            </div>
+            <button class="squircle-add-btn" aria-label="Add to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15622a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="option-desc">
+        <strong>Flush Top Square</strong>: Spans the full width of the card with matching curved top corners. Maximum photo visibility.
+      </div>
+    </div>
+
+    <!-- Option 3 -->
+    <div class="option-column">
+      <div class="option-pill">Option 3: Studio Apples on Red</div>
+      <div class="product-card card-option-3">
+        <div class="badge-discount">15% OFF</div>
+        <div class="img-seamless">
+          <img src="images/apples.jpg" alt="Shimla Apples">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Shimla Apples</h3>
+          <span class="product-weight">500 g</span>
+        </div>
+        <div class="product-card-footer">
+          <div class="price-box">
+            <span class="selling-price">₹119</span>
+            <span class="mrp-price">₹140</span>
+          </div>
+          <button class="squircle-add-btn" aria-label="Add to cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#15622a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+      <div class="option-desc">
+        <strong>Studio Apples</strong>: Clean whole and sliced apple studio asset fitted inside the rounded square.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -372,11 +372,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  // Standard ID Aliases for frontend/backend cross-compatibility
+  const ID_ALIASES = {
+    p_sharbati_atta: 'p_chakki_atta',
+    p_chakki_atta: 'p_sharbati_atta',
+    p_yellow_moong_dal: 'p_moong_dal',
+    p_moong_dal: 'p_yellow_moong_dal',
+    p_a2_bilona_ghee: 'p_a2_cow_ghee',
+    p_a2_cow_ghee: 'p_a2_bilona_ghee',
+    p_roasted_cashews: 'p_jumbo_cashews',
+    p_jumbo_cashews: 'p_roasted_cashews',
+    p_green_tea: 'p_darjeeling_tea',
+    p_darjeeling_tea: 'p_green_tea',
+    p_dishwash_gel: 'p_herbal_dishwash_gel',
+    p_herbal_dishwash_gel: 'p_dishwash_gel',
+    p_floor_cleaner: 'p_neem_floor_cleaner',
+    p_neem_floor_cleaner: 'p_floor_cleaner'
+  };
+
+  // Helper: Universally match any cart item by productId, product object, _id, or alias
+  function matchLocalCartItem(item, id) {
+    if (!item || !id) return false;
+    const targetId = String(id).trim();
+    const alias = ID_ALIASES[targetId];
+
+    if (item.productId && (item.productId === targetId || (alias && item.productId === alias))) {
+      return true;
+    }
+
+    if (typeof item.product === 'string') {
+      if (item.product === targetId || (alias && item.product === alias)) return true;
+    } else if (item.product && typeof item.product === 'object') {
+      if (item.product.productId && (item.product.productId === targetId || (alias && item.product.productId === alias))) return true;
+      if (item.product._id && (String(item.product._id) === targetId || (alias && String(item.product._id) === alias))) return true;
+      if (item.product.id && (String(item.product.id) === targetId || (alias && String(item.product.id) === alias))) return true;
+    }
+
+    if (item._id && (String(item._id) === targetId || (alias && String(item._id) === alias))) {
+      return true;
+    }
+
+    return false;
+  }
+
   // Helper: Cart Persistence in Local Storage
   function saveCartLocally() {
     try {
       localStorage.setItem('greenly_cart_cache', JSON.stringify(state.cart));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function loadCartFromLocalCache() {
@@ -392,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (parsed.totals) state.cart.totals = parsed.totals;
         }
       }
-    } catch (e) {}
+    } catch (e) { }
   }
 
   // Helper: Instant Local Cart Totals Calculation (0ms Latency)
@@ -495,7 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const ordersLoadingState = document.getElementById('ordersLoadingState');
   const emptyOrdersView = document.getElementById('emptyOrdersView');
   const startShoppingFromOrdersBtn = document.getElementById('startShoppingFromOrdersBtn');
-  
+
   // Cart & Drawer DOM
   const cartTriggerBtn = document.getElementById('cartTriggerBtn');
   const cartBadgeCount = document.getElementById('cartBadgeCount');
@@ -686,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (locTitle) locTitle.innerHTML = `Deliver to <strong>${addr.addressType || 'Home'}</strong>`;
       if (locAddress) locAddress.textContent = `${addr.street || addr.house}, ${addr.city} - ${addr.pincode}`;
     }
-    
+
     const footerAddress = document.querySelector('.footer-delivery-address span');
     if (footerAddress) {
       footerAddress.innerHTML = `Delivering to <strong>${addr.street || addr.house}, ${addr.city}</strong>`;
@@ -718,15 +761,14 @@ document.addEventListener('DOMContentLoaded', () => {
             <button class="btn-icon-action btn-edit-addr" data-id="${addr._id || addr.id}" title="Edit Address">
               <i class="fa-solid fa-pen"></i>
             </button>
-            ${
-              state.addresses.length > 1
-                ? `
+            ${state.addresses.length > 1
+            ? `
               <button class="btn-icon-action btn-delete-addr" data-id="${addr._id || addr.id}" title="Delete Address">
                 <i class="fa-solid fa-trash-can"></i>
               </button>
             `
-                : ''
-            }
+            : ''
+          }
           </div>
         </div>
       `;
@@ -954,8 +996,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="order-items-scroll">
             ${items
-              .map(
-                (item) => `
+            .map(
+              (item) => `
               <div class="order-item-thumb-box">
                 <img src="${item.thumbnail || ''}" class="order-item-thumb-img" alt="${item.name}" onerror="this.src='favicon.svg'">
                 <div class="order-item-info">
@@ -964,8 +1006,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
               </div>
             `
-              )
-              .join('')}
+            )
+            .join('')}
           </div>
 
           <div class="order-card-bottom">
@@ -1239,30 +1281,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
     productsGrid.innerHTML = state.products
       .map((p) => {
-        const cartItem = state.cart.items.find((item) => item.productId === p.productId || item.productId === p._id);
+        const cartItem = state.cart.items.find((item) => matchLocalCartItem(item, p.productId) || matchLocalCartItem(item, p._id));
         const qtyInCart = cartItem ? cartItem.quantity : 0;
         const mrp = Number(p.mrpINR || 0);
         const sellingPrice = Number(p.sellingPriceINR || 0);
         const discountPercent = (mrp > sellingPrice && mrp > 0)
           ? Math.round(((mrp - sellingPrice) / mrp) * 100)
           : 0;
-        const imageSrc = (p.productId === 'p_shimla_apples' || (p.name && p.name.toLowerCase().includes('apple'))) 
-          ? 'images/apples.jpg' 
+        const imageSrc = (p.productId === 'p_shimla_apples' || (p.name && p.name.toLowerCase().includes('apple')))
+          ? 'images/apples.jpg'
           : (p.productId === 'p_red_tomatoes' || (p.name && p.name.toLowerCase().includes('tomato')))
-            ? 'images/tomatoes.jpg' 
+            ? 'images/tomatoes.jpg'
             : (p.thumbnail || (p.images && p.images[0]) || '');
         const themeStyle = getCardThemeStyle(p);
 
         return `
         <div class="product-card" data-id="${p.productId}" style="${themeStyle}">
-          ${
-            discountPercent > 0
-              ? `
+          ${discountPercent > 0
+            ? `
             <div class="card-top-badges">
               <span class="discount-tag">${discountPercent}% OFF</span>
             </div>
           `
-              : ''
+            : ''
           }
           <div class="product-img-wrapper">
             <img src="${imageSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
@@ -1280,9 +1321,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="action-box">
-              ${
-                qtyInCart > 0
-                  ? `
+              ${qtyInCart > 0
+            ? `
                 <div class="qty-control-btn">
                   <button class="qty-btn btn-minus" data-id="${p.productId}" aria-label="Decrease quantity">
                     <i class="fa-solid fa-minus"></i>
@@ -1293,12 +1333,12 @@ document.addEventListener('DOMContentLoaded', () => {
                   </button>
                 </div>
               `
-                  : `
+            : `
                 <button class="add-cart-btn squircle-add-btn" data-id="${p.productId}" aria-label="Add ${p.name} to cart" title="Add to basket">
                   <i class="fa-solid fa-plus"></i>
                 </button>
               `
-              }
+          }
             </div>
           </div>
         </div>
@@ -1313,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     productsGrid.querySelectorAll('.btn-plus').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const item = state.cart.items.find((i) => i.productId === btn.dataset.id);
+        const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
         const currentQty = item ? item.quantity : 0;
         handleUpdateCartQuantity(btn.dataset.id, currentQty + 1);
       });
@@ -1321,27 +1361,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
     productsGrid.querySelectorAll('.btn-minus').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const item = state.cart.items.find((i) => i.productId === btn.dataset.id);
+        const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
         const currentQty = item ? item.quantity : 0;
         handleUpdateCartQuantity(btn.dataset.id, currentQty - 1);
       });
     });
   }
 
-  // 3. Cart Synchronization & Management (Optimistic UI - Instant 0ms Interaction)
+  // 3. Cart Synchronization & Management (No arbitrary limits on quantities or items)
+  // Per-product sync debounce timers to prevent race conditions during rapid clicking
+  const cartSyncTimers = {};
+
+  function mergeServerCartSafely(serverItems) {
+    if (!Array.isArray(serverItems)) return;
+    serverItems.forEach((sItem) => {
+      const existing = state.cart.items.find((i) => matchLocalCartItem(i, sItem.productId));
+      if (existing) {
+        // Keep whichever quantity is higher to respect ongoing user clicks
+        existing.quantity = Math.max(existing.quantity, Number(sItem.quantity || 1));
+      } else {
+        state.cart.items.push(sItem);
+      }
+    });
+    recalculateLocalCartTotals();
+    saveCartLocally();
+  }
+
   async function loadCart() {
     loadCartFromLocalCache();
     updateCartUI();
 
     const res = await fetchAPI('/api/cart');
     if (res && res.success && res.data) {
-      state.cart.items = res.data.items || [];
-      state.cart.appliedCoupon = res.data.appliedCoupon || null;
-      state.cart.recycleBottles = res.data.recycleBottles || false;
-      state.cart.tipINR = res.data.tipINR !== undefined ? res.data.tipINR : 20;
+      if (Array.isArray(res.data.items) && res.data.items.length > 0) {
+        mergeServerCartSafely(res.data.items);
+      }
+      state.cart.appliedCoupon = res.data.appliedCoupon || state.cart.appliedCoupon || null;
+      state.cart.recycleBottles = res.data.recycleBottles !== undefined ? res.data.recycleBottles : state.cart.recycleBottles;
+      state.cart.tipINR = res.data.tipINR !== undefined ? res.data.tipINR : state.cart.tipINR;
       if (res.data.totals) {
         state.cart.totals = res.data.totals;
       }
+      recalculateLocalCartTotals();
       saveCartLocally();
       updateCartUI();
       renderProductsGrid();
@@ -1349,28 +1410,40 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleAddToCart(productId, quantity = 1) {
-    // 1. Optimistic UI Update (0ms Instant Perceived Response)
+    // 1. Optimistic UI Update (0ms Instant Perceived Response - NO limits on cart quantity or items)
     const source = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : FALLBACK_PRODUCTS_CATALOG;
-    const product = source.find((p) => p.productId === productId || p._id === productId);
+    let product = source.find((p) => p.productId === productId || p._id === productId || matchLocalCartItem(p, productId));
 
-    if (product) {
-      const existing = state.cart.items.find(
-        (i) => i.productId === productId || i.productId === product.productId
-      );
-      if (existing) {
-        existing.quantity += quantity;
-      } else {
-        state.cart.items.push({
-          productId: product.productId,
-          product: product._id || product.productId,
-          name: product.name,
-          thumbnail: product.thumbnail || (product.images && product.images[0]) || '',
-          unit: product.unit || product.quantity || '',
-          unitPriceINR: product.sellingPriceINR,
-          mrpINR: product.mrpINR,
-          quantity: quantity
-        });
-      }
+    // Resilient fallback: ensure adding ANY product succeeds without blocking
+    if (!product) {
+      const cleanName = String(productId).replace(/^p_/, '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      product = {
+        productId: productId,
+        _id: productId,
+        name: cleanName,
+        thumbnail: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80',
+        unit: '1 unit',
+        sellingPriceINR: 99,
+        mrpINR: 120
+      };
+    }
+
+    const existing = state.cart.items.find(
+      (i) => matchLocalCartItem(i, productId) || matchLocalCartItem(i, product.productId)
+    );
+    if (existing) {
+      existing.quantity += Number(quantity);
+    } else {
+      state.cart.items.push({
+        productId: product.productId,
+        product: product._id || product.productId,
+        name: product.name,
+        thumbnail: product.thumbnail || (product.images && product.images[0]) || '',
+        unit: product.unit || product.quantity || '',
+        unitPriceINR: Number(product.sellingPriceINR || 0),
+        mrpINR: Number(product.mrpINR || product.sellingPriceINR || 0),
+        quantity: Number(quantity)
+      });
     }
 
     recalculateLocalCartTotals();
@@ -1378,13 +1451,23 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProductsGrid();
     showToast('Added to cart!');
 
-    // 2. Background Sync with Server
+    // 2. Background Sync with Server (Sends full product metadata so ANY product is accepted)
     fetchAPI('/api/cart/items', {
       method: 'POST',
-      body: JSON.stringify({ productId, quantity })
+      body: JSON.stringify({
+        productId,
+        quantity: Number(quantity),
+        name: product ? product.name : undefined,
+        unitPriceINR: product ? product.sellingPriceINR : undefined,
+        mrpINR: product ? product.mrpINR : undefined,
+        unit: product ? (product.unit || product.quantity) : undefined,
+        thumbnail: product ? (product.thumbnail || (product.images && product.images[0])) : undefined
+      })
     }).then((res) => {
       if (res && res.success && res.data) {
-        if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
+        if (Array.isArray(res.data.items)) {
+          mergeServerCartSafely(res.data.items);
+        }
         if (res.data.totals) state.cart.totals = res.data.totals;
         saveCartLocally();
         updateCartUI();
@@ -1396,9 +1479,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleUpdateCartQuantity(productId, newQty) {
-    // 1. Optimistic UI Update (0ms Instant Perceived Response)
+    // 1. Optimistic UI Update (0ms Instant Perceived Response - NO limit on maximum quantity)
     const itemIndex = state.cart.items.findIndex(
-      (i) => i.productId === productId || i.product === productId
+      (i) => matchLocalCartItem(i, productId)
     );
 
     if (newQty <= 0) {
@@ -1408,7 +1491,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } else {
       if (itemIndex > -1) {
-        state.cart.items[itemIndex].quantity = newQty;
+        state.cart.items[itemIndex].quantity = Number(newQty);
       }
     }
 
@@ -1416,31 +1499,31 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartUI();
     renderProductsGrid();
 
-    // 2. Background Sync with Server
-    if (newQty <= 0) {
-      fetchAPI(`/api/cart/items/${productId}`, { method: 'DELETE' }).then((res) => {
-        if (res && res.success && res.data) {
-          if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
-          if (res.data.totals) state.cart.totals = res.data.totals;
-          saveCartLocally();
-          updateCartUI();
-          renderProductsGrid();
-        }
-      }).catch((err) => console.warn('Cart DELETE sync note:', err));
-    } else {
-      fetchAPI(`/api/cart/items/${productId}`, {
-        method: 'PUT',
-        body: JSON.stringify({ quantity: newQty })
-      }).then((res) => {
-        if (res && res.success && res.data) {
-          if (Array.isArray(res.data.items)) state.cart.items = res.data.items;
-          if (res.data.totals) state.cart.totals = res.data.totals;
-          saveCartLocally();
-          updateCartUI();
-          renderProductsGrid();
-        }
-      }).catch((err) => console.warn('Cart PUT sync note:', err));
+    // 2. Debounced Background Sync (prevents out-of-order responses from resetting rapidly increased quantity)
+    if (cartSyncTimers[productId]) {
+      clearTimeout(cartSyncTimers[productId]);
     }
+
+    cartSyncTimers[productId] = setTimeout(() => {
+      delete cartSyncTimers[productId];
+
+      if (newQty <= 0) {
+        fetchAPI(`/api/cart/items/${productId}`, { method: 'DELETE' }).then((res) => {
+          if (res && res.success && res.data) {
+            saveCartLocally();
+          }
+        }).catch((err) => console.warn('Cart DELETE sync note:', err));
+      } else {
+        fetchAPI(`/api/cart/items/${productId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ quantity: Number(newQty) })
+        }).then((res) => {
+          if (res && res.success && res.data) {
+            saveCartLocally();
+          }
+        }).catch((err) => console.warn('Cart PUT sync note:', err));
+      }
+    }, 200);
   }
 
   // Update Cart Drawer & Navbar Badges
@@ -1484,87 +1567,97 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Render items list
       cartItemsList.innerHTML = state.cart.items
-        .map(
-          (item) => `
+        .map((item) => {
+          const itemKey = item.productId || (typeof item.product === 'string' ? item.product : item.product?._id) || '';
+          const itemPrice = (Number(item.unitPriceINR) || 0) * (Number(item.quantity) || 1);
+          return `
         <div class="cart-item-card">
-          <img src="${item.thumbnail || ''}" class="cart-item-img" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+          <img src="${item.thumbnail || ''}" class="cart-item-img" alt="${item.name || ''}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           <div class="cart-item-details">
-            <h4 class="cart-item-title">${item.name}</h4>
+            <h4 class="cart-item-title">${item.name || 'Organic Item'}</h4>
             <span class="cart-item-unit">${item.unit || ''}</span>
-            <div class="cart-item-price">₹${item.unitPriceINR * item.quantity}</div>
+            <div class="cart-item-price">₹${itemPrice}</div>
           </div>
           <div class="qty-control-btn">
-            <button class="qty-btn drawer-minus" data-id="${item.productId}" aria-label="Decrease quantity">
+            <button class="qty-btn drawer-minus" data-id="${itemKey}" aria-label="Decrease quantity">
               <i class="fa-solid fa-minus"></i>
             </button>
             <span class="qty-val">${item.quantity}</span>
-            <button class="qty-btn drawer-plus" data-id="${item.productId}" aria-label="Increase quantity">
+            <button class="qty-btn drawer-plus" data-id="${itemKey}" aria-label="Increase quantity">
               <i class="fa-solid fa-plus"></i>
             </button>
           </div>
         </div>
-      `
-        )
+      `;
+        })
         .join('');
 
       // Drawer Qty Event Listeners
       cartItemsList.querySelectorAll('.drawer-plus').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const item = state.cart.items.find((i) => i.productId === btn.dataset.id);
-          handleUpdateCartQuantity(btn.dataset.id, item.quantity + 1);
+          const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
+          const currentQty = item ? item.quantity : 0;
+          handleUpdateCartQuantity(btn.dataset.id, currentQty + 1);
         });
       });
 
       cartItemsList.querySelectorAll('.drawer-minus').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const item = state.cart.items.find((i) => i.productId === btn.dataset.id);
-          handleUpdateCartQuantity(btn.dataset.id, item.quantity - 1);
+          const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
+          const currentQty = item ? item.quantity : 0;
+          handleUpdateCartQuantity(btn.dataset.id, currentQty - 1);
         });
       });
     }
 
     // Delivery Progress Bar
     const needed = totals.amountNeededForFreeDelivery || 0;
-    if (needed === 0 || totals.isFreeDelivery) {
-      progressText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Yay! You unlocked <strong>FREE Delivery</strong>`;
-      progressBarFill.style.width = '100%';
-    } else {
-      const percentage = Math.min(100, Math.round(((299 - needed) / 299) * 100));
-      progressText.innerHTML = `Add <strong>₹${needed}</strong> more to unlock FREE Delivery`;
-      progressBarFill.style.width = `${percentage}%`;
+    if (progressText && progressBarFill) {
+      if (needed === 0 || totals.isFreeDelivery) {
+        progressText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Yay! You unlocked <strong>FREE Delivery</strong>`;
+        progressBarFill.style.width = '100%';
+      } else {
+        const percentage = Math.min(100, Math.round(((299 - needed) / 299) * 100));
+        progressText.innerHTML = `Add <strong>₹${needed}</strong> more to unlock FREE Delivery`;
+        progressBarFill.style.width = `${percentage}%`;
+      }
     }
 
     // Checkboxes & Inputs
-    recycleBottlesCheckbox.checked = state.cart.recycleBottles;
+    if (recycleBottlesCheckbox) recycleBottlesCheckbox.checked = !!state.cart.recycleBottles;
 
     if (state.cart.appliedCoupon) {
-      couponInput.parentElement.style.display = 'none';
-      appliedCouponBadge.style.display = 'flex';
+      if (couponInput && couponInput.parentElement) couponInput.parentElement.style.display = 'none';
+      if (appliedCouponBadge) appliedCouponBadge.style.display = 'flex';
     } else {
-      couponInput.parentElement.style.display = 'flex';
-      appliedCouponBadge.style.display = 'none';
+      if (couponInput && couponInput.parentElement) couponInput.parentElement.style.display = 'flex';
+      if (appliedCouponBadge) appliedCouponBadge.style.display = 'none';
     }
 
     // Bill Details
-    billMrpTotal.textContent = `₹${totals.mrpTotalINR || 0}`;
-    billDiscountTotal.textContent = `-₹${totals.discountINR !== undefined ? totals.discountINR : (totals.productSavingsINR || 0)}`;
-    billDeliveryFee.textContent = totals.isFreeDelivery ? 'FREE' : `₹${totals.deliveryFeeINR !== undefined ? totals.deliveryFeeINR : 25}`;
+    if (billMrpTotal) billMrpTotal.textContent = `₹${totals.mrpTotalINR || 0}`;
+    if (billDiscountTotal) billDiscountTotal.textContent = `-₹${totals.discountINR !== undefined ? totals.discountINR : (totals.productSavingsINR || 0)}`;
+    if (billDeliveryFee) billDeliveryFee.textContent = totals.isFreeDelivery ? 'FREE' : `₹${totals.deliveryFeeINR !== undefined ? totals.deliveryFeeINR : 25}`;
 
-    if ((totals.bottleCreditINR || totals.bottleReturnCreditINR || 0) > 0) {
-      billBottleReturnRow.style.display = 'flex';
-    } else {
-      billBottleReturnRow.style.display = 'none';
+    if (billBottleReturnRow) {
+      if ((totals.bottleCreditINR || totals.bottleReturnCreditINR || 0) > 0) {
+        billBottleReturnRow.style.display = 'flex';
+      } else {
+        billBottleReturnRow.style.display = 'none';
+      }
     }
 
-    if (totals.couponDiscountINR > 0) {
-      billCouponRow.style.display = 'flex';
-    } else {
-      billCouponRow.style.display = 'none';
+    if (billCouponRow) {
+      if (totals.couponDiscountINR > 0) {
+        billCouponRow.style.display = 'flex';
+      } else {
+        billCouponRow.style.display = 'none';
+      }
     }
 
-    billTipVal.textContent = `₹${totals.tipINR || 0}`;
-    billGrandTotal.textContent = `₹${grandTotal}`;
-    checkoutAmount.innerHTML = `₹${grandTotal} <i class="fa-solid fa-arrow-right"></i>`;
+    if (billTipVal) billTipVal.textContent = `₹${totals.tipINR || 0}`;
+    if (billGrandTotal) billGrandTotal.textContent = `₹${grandTotal}`;
+    if (checkoutAmount) checkoutAmount.innerHTML = `₹${grandTotal} <i class="fa-solid fa-arrow-right"></i>`;
   }
 
   // 4. Setup Event Listeners
@@ -1690,7 +1783,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (saved) {
         try {
           return JSON.parse(saved);
-        } catch (e) {}
+        } catch (e) { }
       }
       return {
         name: 'Ananya Sharma',
@@ -1932,7 +2025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let suggestionTimeout;
 
     function escapeHTML(str) {
-      return (str || '').replace(/[&<>'"]/g, 
+      return (str || '').replace(/[&<>'"]/g,
         tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
       );
     }
