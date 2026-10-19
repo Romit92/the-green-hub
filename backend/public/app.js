@@ -1959,14 +1959,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. Update Action Box (Add / Stepper)
     updateProductDetailActionBox();
 
-    // 8. Open Modal
+    // 8. Open Modal & Lock Background Scrolling
+    const modalBody = productDetailModalOverlay.querySelector('.product-detail-modal-body');
+    if (modalBody) {
+      modalBody.scrollTop = 0;
+    }
     productDetailModalOverlay.classList.add('active');
+    document.documentElement.classList.add('product-detail-open');
+    document.body.classList.add('modal-open', 'product-detail-open');
+    document.body.style.overflow = 'hidden';
   }
 
   function closeProductDetailModal() {
     activeDetailProductId = null;
     if (productDetailModalOverlay) {
       productDetailModalOverlay.classList.remove('active');
+    }
+    document.documentElement.classList.remove('product-detail-open');
+    document.body.classList.remove('product-detail-open');
+
+    // Only restore body overflow if no other modal or cart drawer is open
+    const otherModalOpen = document.querySelector('.modal-overlay.active:not(#productDetailModalOverlay)');
+    const cartOpen = cartDrawer && cartDrawer.classList.contains('active');
+    if (!otherModalOpen && !cartOpen) {
+      document.body.classList.remove('modal-open');
+      document.body.style.overflow = '';
     }
   }
 
@@ -1997,6 +2014,29 @@ document.addEventListener('DOMContentLoaded', () => {
       productDetailModalOverlay.addEventListener('click', (e) => {
         if (e.target === productDetailModalOverlay) closeProductDetailModal();
       });
+
+      // Isolate wheel scrolling: prevents scroll from leaking to background
+      productDetailModalOverlay.addEventListener('wheel', (e) => {
+        const modalBody = productDetailModalOverlay.querySelector('.product-detail-modal-body');
+        if (!modalBody || !modalBody.contains(e.target)) {
+          e.preventDefault();
+          return;
+        }
+        const { scrollTop, scrollHeight, clientHeight } = modalBody;
+        const isAtTop = scrollTop <= 0;
+        const isAtBottom = Math.ceil(scrollTop + clientHeight) >= scrollHeight - 1;
+        if ((isAtTop && e.deltaY < 0) || (isAtBottom && e.deltaY > 0)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Isolate touch dragging on backdrop
+      productDetailModalOverlay.addEventListener('touchmove', (e) => {
+        const modalBody = productDetailModalOverlay.querySelector('.product-detail-modal-body');
+        if (!modalBody || !modalBody.contains(e.target)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
     }
     if (detailViewCartBtn) {
       detailViewCartBtn.addEventListener('click', () => {
@@ -2004,6 +2044,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cartDrawer && cartOverlay) {
           cartDrawer.classList.add('active');
           cartOverlay.classList.add('active');
+          document.body.classList.add('cart-open');
+          document.body.style.overflow = 'hidden';
         }
       });
     }

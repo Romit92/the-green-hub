@@ -1777,6 +1777,11 @@ body.non-veg-theme .qty-control-btn {
   z-index: 10050 !important;
 }
 
+#productDetailModalOverlay {
+  overscroll-behavior: contain !important;
+  touch-action: none;
+}
+
 #orderSuccessModal {
   z-index: 10100 !important;
 }
@@ -2966,6 +2971,13 @@ input:checked+.slider:before {
 /* ==========================================================================
    EXTENDED PRODUCT DETAIL MODAL STYLES
    ========================================================================== */
+html.product-detail-open,
+body.product-detail-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
+}
+
 .product-detail-modal-card {
   max-width: 880px !important;
   width: 95% !important;
@@ -2979,6 +2991,8 @@ input:checked+.slider:before {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 50px rgba(16, 185, 129, 0.2) !important;
   overflow: hidden !important;
   text-align: left !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y;
 }
 
 .product-detail-modal-header {
@@ -3045,14 +3059,32 @@ input:checked+.slider:before {
 }
 
 .product-detail-modal-body {
-  overflow-y: auto;
-  padding: 20px 4px 8px 0;
+  overflow-y: auto !important;
+  padding: 20px 8px 8px 0;
   flex: 1 1 auto;
-  -ms-overflow-style: none;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
 }
 
 .product-detail-modal-body::-webkit-scrollbar {
-  display: none !important;
+  width: 6px;
+  display: block !important;
+}
+
+.product-detail-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.product-detail-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+
+.product-detail-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.65);
 }
 
 .product-detail-grid {
@@ -3067,6 +3099,8 @@ input:checked+.slider:before {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  position: sticky;
+  top: 0;
 }
 
 .detail-image-card {
@@ -4369,6 +4403,10 @@ input:checked+.slider:before {
   .product-detail-grid {
     grid-template-columns: 1fr !important;
     gap: 18px !important;
+  }
+
+  .detail-media-column {
+    position: static !important;
   }
 
   .detail-product-title {
