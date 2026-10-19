@@ -22,7 +22,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=5.0">
+  <link rel="stylesheet" href="styles.css?v=5.1">
 </head>
 
 <body>
@@ -693,6 +693,155 @@
     </div>
   </div>
 
+  <!-- Extended Product Detail Modal -->
+  <div class="modal-overlay" id="productDetailModalOverlay">
+    <div class="modal-card product-detail-modal-card">
+      <!-- Modal Top Navigation Bar -->
+      <div class="product-detail-modal-header">
+        <div class="detail-header-meta">
+          <span class="detail-category-chip" id="detailCategoryChip">
+            <i class="fa-solid fa-leaf"></i> <span id="detailCategoryName">Grocery & Grains</span>
+          </span>
+          <span class="detail-diet-badge" id="detailDietBadge">
+            <span class="diet-dot-icon"></span>
+            <span id="detailDietLabel">100% Pure Veg</span>
+          </span>
+        </div>
+        <button class="close-drawer-btn" id="closeProductDetailBtn" aria-label="Close product view" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="product-detail-modal-body">
+        <!-- 2-Column Responsive Layout -->
+        <div class="product-detail-grid">
+          <!-- Column 1: Image Showcase & Visual Highlights -->
+          <div class="detail-media-column">
+            <div class="detail-image-card" id="detailImageCard">
+              <div class="detail-floating-badges">
+                <span class="detail-discount-tag" id="detailDiscountTag">14% OFF</span>
+                <span class="detail-quality-tag" id="detailQualityTag">100% Whole Wheat</span>
+              </div>
+              <div class="detail-img-container">
+                <img src="" id="detailProductImg" alt="Product Image" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+              </div>
+              <div class="detail-speed-pill">
+                <i class="fa-solid fa-bolt"></i> Delivered in <strong>10-15 mins</strong> from Dark Store
+              </div>
+            </div>
+
+            <!-- Quick Trust Highlights Row -->
+            <div class="detail-trust-row">
+              <div class="trust-mini-card">
+                <i class="fa-solid fa-seedling"></i>
+                <span>100% Natural</span>
+              </div>
+              <div class="trust-mini-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Quality Tested</span>
+              </div>
+              <div class="trust-mini-card">
+                <i class="fa-solid fa-snowflake"></i>
+                <span>Chilled Pack</span>
+              </div>
+              <div class="trust-mini-card">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Instant Return</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Product Specifications, Pricing & Cart Action -->
+          <div class="detail-info-column">
+            <div class="detail-brand-badge" id="detailProductBrand">Greenly Organics</div>
+            <h2 class="detail-product-title" id="detailProductTitle">100% Sharbati Whole Wheat Chakki Atta</h2>
+            
+            <div class="detail-meta-row">
+              <div class="detail-rating-pill">
+                <i class="fa-solid fa-star"></i>
+                <span id="detailRatingValue">4.8</span>
+                <span class="detail-review-count" id="detailReviewCount">(390 reviews)</span>
+              </div>
+              <span class="detail-divider">•</span>
+              <span class="detail-pack-pill" id="detailProductPack">5 kg • Stone Ground Flour</span>
+              <span class="detail-divider">•</span>
+              <span class="detail-stock-status in-stock"><i class="fa-solid fa-circle-check"></i> In Stock</span>
+            </div>
+
+            <!-- Price & Offer Box -->
+            <div class="detail-price-card">
+              <div class="price-main-row">
+                <span class="detail-selling-price" id="detailSellingPrice">₹245</span>
+                <span class="detail-mrp-price" id="detailMrpPrice">₹285</span>
+                <span class="detail-save-pill" id="detailSavePill">Save ₹40</span>
+              </div>
+              <span class="detail-tax-label">Inclusive of all taxes & free delivery eligible above ₹299</span>
+            </div>
+
+            <!-- Action Section: Cart Controls Synced with App -->
+            <div class="detail-action-section">
+              <div class="detail-action-box" id="detailActionBox">
+                <!-- Dynamically populated: Add to Cart button or Stepper - 1 + -->
+              </div>
+              <button class="detail-view-cart-btn" id="detailViewCartBtn" type="button">
+                <i class="fa-solid fa-basket-shopping"></i> View Cart (<span id="detailCartCount">0</span>)
+              </button>
+            </div>
+
+            <!-- Accordion / Detail Info Tabs -->
+            <div class="detail-accordion-group">
+              <div class="detail-info-card">
+                <div class="detail-info-header">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <h4>Product Description & Origin</h4>
+                </div>
+                <p class="detail-desc-text" id="detailProductDesc">
+                  Slow traditional stone-chakki milled from pristine MP Sharbati golden wheat grains. Keeps rotis pillowy soft for hours.
+                </p>
+              </div>
+
+              <div class="detail-info-card">
+                <div class="detail-info-header">
+                  <i class="fa-solid fa-wheat-awn"></i>
+                  <h4>Key Benefits & Highlights</h4>
+                </div>
+                <ul class="detail-features-list" id="detailFeaturesList">
+                  <li><i class="fa-solid fa-check"></i> 100% Whole Wheat with zero maida or adulterants</li>
+                  <li><i class="fa-solid fa-check"></i> Traditional slow chakki ground to retain fiber & nutrients</li>
+                  <li><i class="fa-solid fa-check"></i> Makes exceptionally soft rotis with prolonged softness</li>
+                  <li><i class="fa-solid fa-check"></i> Packed under stringent hygiene standards</li>
+                </ul>
+              </div>
+
+              <div class="detail-specs-table">
+                <div class="spec-row">
+                  <span class="spec-label">Subcategory</span>
+                  <span class="spec-val" id="detailSubcategory">Atta & Flours</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Shelf Life</span>
+                  <span class="spec-val" id="detailShelfLife">6 Months from packaging</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Storage Advice</span>
+                  <span class="spec-val">Store in a cool, dry place in an airtight container</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">Country of Origin</span>
+                  <span class="spec-val">India (Himachal & Madhya Pradesh)</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-label">FSSAI Certified</span>
+                  <span class="spec-val">10020043003289 (Govt. Verified)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
@@ -808,7 +957,7 @@
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=5.0"></script>
+  <script src="app.js?v=5.1"></script>
 </body>
 
 </html>

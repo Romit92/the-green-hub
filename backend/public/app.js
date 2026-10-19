@@ -627,6 +627,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const profileVegToggle = document.getElementById('profileVegToggle');
   const profileLogoutBtn = document.getElementById('profileLogoutBtn');
 
+  // Extended Product Detail Modal DOM
+  const productDetailModalOverlay = document.getElementById('productDetailModalOverlay');
+  const closeProductDetailBtn = document.getElementById('closeProductDetailBtn');
+  const detailCategoryName = document.getElementById('detailCategoryName');
+  const detailDietBadge = document.getElementById('detailDietBadge');
+  const detailDietLabel = document.getElementById('detailDietLabel');
+  const detailImageCard = document.getElementById('detailImageCard');
+  const detailDiscountTag = document.getElementById('detailDiscountTag');
+  const detailQualityTag = document.getElementById('detailQualityTag');
+  const detailProductImg = document.getElementById('detailProductImg');
+  const detailProductBrand = document.getElementById('detailProductBrand');
+  const detailProductTitle = document.getElementById('detailProductTitle');
+  const detailRatingValue = document.getElementById('detailRatingValue');
+  const detailReviewCount = document.getElementById('detailReviewCount');
+  const detailProductPack = document.getElementById('detailProductPack');
+  const detailSellingPrice = document.getElementById('detailSellingPrice');
+  const detailMrpPrice = document.getElementById('detailMrpPrice');
+  const detailSavePill = document.getElementById('detailSavePill');
+  const detailActionBox = document.getElementById('detailActionBox');
+  const detailViewCartBtn = document.getElementById('detailViewCartBtn');
+  const detailCartCount = document.getElementById('detailCartCount');
+  const detailProductDesc = document.getElementById('detailProductDesc');
+  const detailFeaturesList = document.getElementById('detailFeaturesList');
+  const detailSubcategory = document.getElementById('detailSubcategory');
+  const detailShelfLife = document.getElementById('detailShelfLife');
+  let activeDetailProductId = null;
+
   // Helper: Toast Notifications
   function showToast(message, icon = 'fa-circle-check') {
     const toast = document.createElement('div');
@@ -1352,13 +1379,28 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .join('');
 
-    // Attach Product Card Event Listeners
+    // Card Click -> Open Extended Product Detail View
+    productsGrid.querySelectorAll('.product-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        // If clicking on action buttons or stepper, don't trigger modal
+        if (e.target.closest('.action-box') || e.target.closest('.add-cart-btn') || e.target.closest('.qty-control-btn') || e.target.closest('.qty-btn')) {
+          return;
+        }
+        openProductDetailModal(card.dataset.id);
+      });
+    });
+
+    // Attach Product Card Event Listeners with stopPropagation
     productsGrid.querySelectorAll('.add-cart-btn').forEach((btn) => {
-      btn.addEventListener('click', () => handleAddToCart(btn.dataset.id, 1));
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleAddToCart(btn.dataset.id, 1);
+      });
     });
 
     productsGrid.querySelectorAll('.btn-plus').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
         const currentQty = item ? item.quantity : 0;
         if (currentQty >= MAX_CART_ITEM_LIMIT) {
@@ -1370,7 +1412,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     productsGrid.querySelectorAll('.btn-minus').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
         const currentQty = item ? item.quantity : 0;
         handleUpdateCartQuantity(btn.dataset.id, currentQty - 1);
@@ -1692,6 +1735,239 @@ document.addEventListener('DOMContentLoaded', () => {
     if (billTipVal) billTipVal.textContent = `₹${totals.tipINR || 0}`;
     if (billGrandTotal) billGrandTotal.textContent = `₹${grandTotal}`;
     if (checkoutAmount) checkoutAmount.innerHTML = `₹${grandTotal} <i class="fa-solid fa-arrow-right"></i>`;
+
+    // Sync extended product modal action box if open
+    updateProductDetailActionBox();
+  }
+
+  // ==========================================================================
+  // EXTENDED PRODUCT DETAIL MODAL CONTROLLER
+  // ==========================================================================
+  function updateProductDetailActionBox() {
+    if (!activeDetailProductId || !detailActionBox) return;
+
+    const cartItem = state.cart.items.find((i) => matchLocalCartItem(i, activeDetailProductId));
+    const qtyInCart = cartItem ? cartItem.quantity : 0;
+    const totalCartCount = state.cart.items.reduce((sum, i) => sum + i.quantity, 0);
+
+    if (detailCartCount) {
+      detailCartCount.textContent = totalCartCount;
+    }
+
+    if (qtyInCart > 0) {
+      detailActionBox.innerHTML = `
+        <div class="detail-big-stepper">
+          <button class="step-btn detail-step-minus" type="button" aria-label="Decrease quantity">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+          <span class="step-val">${qtyInCart} in basket</span>
+          <button class="step-btn detail-step-plus" type="button" aria-label="Increase quantity">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      `;
+
+      const minusBtn = detailActionBox.querySelector('.detail-step-minus');
+      const plusBtn = detailActionBox.querySelector('.detail-step-plus');
+
+      minusBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleUpdateCartQuantity(activeDetailProductId, qtyInCart - 1);
+        updateProductDetailActionBox();
+      });
+
+      plusBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (qtyInCart >= MAX_CART_ITEM_LIMIT) {
+          showToast(`Cart limit of ${MAX_CART_ITEM_LIMIT} reached`, 'fa-circle-exclamation');
+          return;
+        }
+        handleUpdateCartQuantity(activeDetailProductId, Math.min(MAX_CART_ITEM_LIMIT, qtyInCart + 1));
+        updateProductDetailActionBox();
+      });
+    } else {
+      detailActionBox.innerHTML = `
+        <button class="detail-big-add-btn" type="button">
+          <i class="fa-solid fa-plus"></i> Add to Basket
+        </button>
+      `;
+
+      const addBtn = detailActionBox.querySelector('.detail-big-add-btn');
+      addBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleAddToCart(activeDetailProductId, 1);
+        updateProductDetailActionBox();
+      });
+    }
+  }
+
+  function openProductDetailModal(productId) {
+    if (!productId || !productDetailModalOverlay) return;
+
+    const source = (state.allProducts && state.allProducts.length > 0) ? state.allProducts : FALLBACK_PRODUCTS_CATALOG;
+    const p = source.find((item) => item.productId === productId || item._id === productId || matchLocalCartItem(item, productId));
+
+    if (!p) return;
+
+    activeDetailProductId = p.productId || productId;
+
+    // 1. Title, Brand, Pack Size
+    if (detailProductTitle) detailProductTitle.textContent = p.name || 'Organic Product';
+    if (detailProductBrand) detailProductBrand.textContent = p.brand || 'Greenly Organics';
+    const weightStr = p.quantity || p.unit || '';
+    const unitExtra = p.unit && p.quantity && p.unit !== p.quantity ? ` • ${p.unit}` : '';
+    if (detailProductPack) detailProductPack.textContent = `${weightStr}${unitExtra}`;
+
+    // 2. Category & Diet Badge
+    if (detailCategoryName) {
+      const catObj = state.categories?.find((c) => c.categoryId === p.categoryId || c.id === p.categoryId);
+      detailCategoryName.textContent = catObj ? catObj.name : (p.subcategory || 'Grocery & Essentials');
+    }
+    if (detailSubcategory) {
+      detailSubcategory.textContent = p.subcategory || 'Daily Essentials';
+    }
+
+    const isVeg = p.vegetarian !== false && p.dietType !== 'non-veg';
+    if (detailDietBadge && detailDietLabel) {
+      if (isVeg) {
+        detailDietBadge.className = 'detail-diet-badge';
+        detailDietLabel.textContent = '100% Pure Veg';
+      } else {
+        detailDietBadge.className = 'detail-diet-badge non-veg';
+        detailDietLabel.textContent = 'Fresh Non-Veg';
+      }
+    }
+
+    // 3. Pricing, Discount & Savings
+    const mrp = Number(p.mrpINR || p.sellingPriceINR || 0);
+    const sp = Number(p.sellingPriceINR || 0);
+    const discount = (mrp > sp && mrp > 0) ? Math.round(((mrp - sp) / mrp) * 100) : 0;
+    const savings = Math.max(0, mrp - sp);
+
+    if (detailSellingPrice) detailSellingPrice.textContent = `₹${sp}`;
+    if (detailMrpPrice) {
+      if (mrp > sp) {
+        detailMrpPrice.textContent = `₹${mrp}`;
+        detailMrpPrice.style.display = 'inline';
+      } else {
+        detailMrpPrice.style.display = 'none';
+      }
+    }
+    if (detailSavePill) {
+      if (savings > 0) {
+        detailSavePill.textContent = `Save ₹${savings} (${discount}% OFF)`;
+        detailSavePill.style.display = 'inline-block';
+      } else {
+        detailSavePill.style.display = 'none';
+      }
+    }
+    if (detailDiscountTag) {
+      if (discount > 0) {
+        detailDiscountTag.textContent = `${discount}% OFF`;
+        detailDiscountTag.style.display = 'inline-block';
+      } else {
+        detailDiscountTag.style.display = 'none';
+      }
+    }
+    if (detailQualityTag) {
+      detailQualityTag.textContent = p.badge || (isVeg ? '100% Organic' : 'Fresh Harvest');
+    }
+
+    // 4. Rating & Reviews
+    if (detailRatingValue) detailRatingValue.textContent = p.rating || '4.8';
+    if (detailReviewCount) detailReviewCount.textContent = `(${p.reviewCount || 340} reviews)`;
+
+    // 5. Image Showcase & Dynamic Ambient Gradient
+    const imageSrc = (p.productId === 'p_shimla_apples' || (p.name && p.name.toLowerCase().includes('apple')))
+      ? 'images/apples.jpg'
+      : (p.productId === 'p_red_tomatoes' || (p.name && p.name.toLowerCase().includes('tomato')))
+        ? 'images/tomatoes.jpg'
+        : (p.thumbnail || (p.images && p.images[0]) || '');
+
+    if (detailProductImg) {
+      detailProductImg.src = imageSrc;
+      detailProductImg.alt = p.name || 'Product Image';
+    }
+
+    if (detailImageCard) {
+      detailImageCard.style = getCardThemeStyle(p);
+    }
+
+    // 6. Description & Category Specific Highlights
+    if (detailProductDesc) {
+      detailProductDesc.textContent = p.description || 'Pristine quality harvest certified organic and pesticide-free. Freshly packed to preserve natural taste, vital minerals and wholesome nutrition.';
+    }
+
+    // Dynamic Features based on Category/Product
+    if (detailFeaturesList) {
+      const lower = (p.name || '').toLowerCase();
+      let features = [];
+      if (lower.includes('atta') || lower.includes('flour') || lower.includes('wheat')) {
+        features = [
+          '100% Whole Wheat with zero maida or synthetic additives',
+          'Traditional slow chakki ground to retain fiber, wheat germ & bran',
+          'Yields exceptionally pillowy soft rotis that stay fresh for hours',
+          'Hygienically packaged in multi-layer moisture-proof protection'
+        ];
+      } else if (lower.includes('milk') || lower.includes('paneer') || lower.includes('dahi') || lower.includes('dairy')) {
+        features = [
+          '100% Pure single-origin whole milk with zero synthetic preservatives',
+          'Chilled at 4°C within 1 hour of milking to retain enzymes & natural taste',
+          'No hormone injections or adulterants — laboratory tested daily',
+          'Packed in sterilized eco-friendly containers / returnable bottles'
+        ];
+      } else if (lower.includes('ghee') || lower.includes('oil')) {
+        features = [
+          'Traditional cold-pressed / Vedic Bilona cultured method',
+          'Unrefined, non-deodorized, with pure natural aroma & rich golden color',
+          'Packed with essential Omega-3 fatty acids and natural antioxidants',
+          'Ideal for daily healthy cooking, Ayurvedic routines & traditional sweets'
+        ];
+      } else if (lower.includes('apple') || lower.includes('tomato') || lower.includes('spinach') || lower.includes('veg')) {
+        features = [
+          'Farm fresh produce harvested within 18 hours of dispatch',
+          'Ozone purified to eliminate 99.9% surface residues and impurities',
+          'Zero chemical ripening agents or toxic pesticide treatments',
+          'Hand-sorted by experienced agronomists for crispness & premium grade'
+        ];
+      } else {
+        features = [
+          '100% Natural ingredients responsibly sourced from verified farmers',
+          'Purity and quality verified through rigorous dark store inspections',
+          'Free from artificial colors, high-fructose corn syrups or fillers',
+          'Express dispatched in eco-friendly paper/compostable packaging'
+        ];
+      }
+
+      detailFeaturesList.innerHTML = features
+        .map((f) => `<li><i class="fa-solid fa-check"></i> ${f}</li>`)
+        .join('');
+    }
+
+    // Shelf life advice
+    if (detailShelfLife) {
+      const lower = (p.name || '').toLowerCase();
+      if (lower.includes('milk') || lower.includes('paneer') || lower.includes('dahi')) {
+        detailShelfLife.textContent = '3 to 5 Days (Keep refrigerated at 4°C)';
+      } else if (lower.includes('atta') || lower.includes('rice') || lower.includes('dal') || lower.includes('oil') || lower.includes('ghee')) {
+        detailShelfLife.textContent = '6 to 9 Months from packaging date';
+      } else {
+        detailShelfLife.textContent = 'Consume fresh within 3-5 days';
+      }
+    }
+
+    // 7. Update Action Box (Add / Stepper)
+    updateProductDetailActionBox();
+
+    // 8. Open Modal
+    productDetailModalOverlay.classList.add('active');
+  }
+
+  function closeProductDetailModal() {
+    activeDetailProductId = null;
+    if (productDetailModalOverlay) {
+      productDetailModalOverlay.classList.remove('active');
+    }
   }
 
   // 4. Setup Event Listeners
@@ -1712,6 +1988,30 @@ document.addEventListener('DOMContentLoaded', () => {
         loadProducts();
       });
     }
+
+    // Extended Product Detail Modal Listeners
+    if (closeProductDetailBtn) {
+      closeProductDetailBtn.addEventListener('click', closeProductDetailModal);
+    }
+    if (productDetailModalOverlay) {
+      productDetailModalOverlay.addEventListener('click', (e) => {
+        if (e.target === productDetailModalOverlay) closeProductDetailModal();
+      });
+    }
+    if (detailViewCartBtn) {
+      detailViewCartBtn.addEventListener('click', () => {
+        closeProductDetailModal();
+        if (cartDrawer && cartOverlay) {
+          cartDrawer.classList.add('active');
+          cartOverlay.classList.add('active');
+        }
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && productDetailModalOverlay && productDetailModalOverlay.classList.contains('active')) {
+        closeProductDetailModal();
+      }
+    });
 
     // Location Selector & Address Modal
     if (locationSelector) {
