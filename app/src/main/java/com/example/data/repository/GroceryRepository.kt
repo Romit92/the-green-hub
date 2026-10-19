@@ -88,7 +88,7 @@ class GroceryRepository(private val database: AppDatabase) {
 
     suspend fun addToCart(product: Product, quantityToAdd: Int = 1) {
         val existing = cartDao.getCartItem(product.id)
-        val newQty = (existing?.quantity ?: 0) + quantityToAdd
+        val newQty = ((existing?.quantity ?: 0) + quantityToAdd).coerceAtMost(100)
         if (newQty > 0) {
             cartDao.insertOrUpdate(
                 CartItemEntity(
@@ -113,7 +113,8 @@ class GroceryRepository(private val database: AppDatabase) {
         } else {
             val existing = cartDao.getCartItem(productId)
             if (existing != null) {
-                cartDao.insertOrUpdate(existing.copy(quantity = newQuantity))
+                val clampedQty = newQuantity.coerceAtMost(100)
+                cartDao.insertOrUpdate(existing.copy(quantity = clampedQty))
             }
         }
     }

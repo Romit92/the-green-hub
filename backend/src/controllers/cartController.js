@@ -47,11 +47,24 @@ const getOrCreateCart = async (req) => {
   return cart;
 };
 
+// Maximum allowed quantity per product in cart
+const MAX_ITEM_QUANTITY = 100;
+
 // @desc Get current cart with server-calculated totals
 // @route GET /api/cart
 const getCart = async (req, res, next) => {
   try {
     const cart = await getOrCreateCart(req);
+    let modified = false;
+    for (const item of cart.items) {
+      if (item.quantity > MAX_ITEM_QUANTITY) {
+        item.quantity = MAX_ITEM_QUANTITY;
+        modified = true;
+      }
+    }
+    if (modified) {
+      await cart.save();
+    }
     const totals = CartService.calculateTotals(cart);
 
     return ApiResponse.success(
@@ -82,7 +95,7 @@ const addItem = async (req, res, next) => {
       return ApiResponse.error(res, 'Please provide productId', 400);
     }
 
-    const requestedQty = Math.max(1, Number(quantity) || 1);
+    const requestedQty = Math.min(MAX_ITEM_QUANTITY, Math.max(1, Number(quantity) || 1));
 
     // Cross-mapping to seamlessly support all ID variants
     const ID_ALIASES = {
@@ -154,7 +167,10 @@ const addItem = async (req, res, next) => {
     );
 
     if (existingIndex > -1) {
-      cart.items[existingIndex].quantity += requestedQty;
+      cart.items[existingIndex].quantity = Math.min(
+        MAX_ITEM_QUANTITY,
+        cart.items[existingIndex].quantity + requestedQty
+      );
     } else {
       cart.items.push({
         product: product._id,
@@ -223,12 +239,13 @@ const updateQuantity = async (req, res, next) => {
       return ApiResponse.error(res, 'Quantity is required', 400);
     }
 
+    const targetQty = Math.min(MAX_ITEM_QUANTITY, Number(quantity));
     const cart = await getOrCreateCart(req);
     const itemIndex = cart.items.findIndex((item) => matchCartItem(item, productId));
 
     if (itemIndex === -1) {
       // If client updates an item not yet recorded on server, add it instead of throwing 404
-      if (Number(quantity) > 0) {
+      if (targetQty > 0) {
         const product = seedProducts.find((p) => p.productId === productId || p.slug === productId) || {
           _id: 'item_' + productId,
           productId,
@@ -243,17 +260,17 @@ const updateQuantity = async (req, res, next) => {
           productId: product.productId || productId,
           name: product.name,
           thumbnail: product.thumbnail || '',
-          quantity: Number(quantity),
+          quantity: targetQty,
           unit: product.unit || '1 pc',
           unitPriceINR: product.sellingPriceINR || 99,
           mrpINR: product.mrpINR || 120
         });
       }
     } else {
-      if (Number(quantity) <= 0) {
+      if (targetQty <= 0) {
         cart.items.splice(itemIndex, 1);
       } else {
-        cart.items[itemIndex].quantity = Number(quantity);
+        cart.items[itemIndex].quantity = targetQty;
       }
     }
 

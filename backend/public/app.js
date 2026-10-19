@@ -372,6 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
+  // Cart item maximum limit
+  const MAX_CART_ITEM_LIMIT = 100;
+
   // Standard ID Aliases for frontend/backend cross-compatibility
   const ID_ALIASES = {
     p_sharbati_atta: 'p_chakki_atta',
@@ -428,7 +431,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
-          state.cart.items = parsed.items;
+          state.cart.items = parsed.items.map((item) => ({
+            ...item,
+            quantity: Math.min(MAX_CART_ITEM_LIMIT, Math.max(1, Number(item.quantity || 1)))
+          }));
           state.cart.appliedCoupon = parsed.appliedCoupon || null;
           state.cart.recycleBottles = parsed.recycleBottles || false;
           state.cart.tipINR = parsed.tipINR !== undefined ? parsed.tipINR : 20;
@@ -1355,7 +1361,11 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
         const currentQty = item ? item.quantity : 0;
-        handleUpdateCartQuantity(btn.dataset.id, currentQty + 1);
+        if (currentQty >= MAX_CART_ITEM_LIMIT) {
+          showToast(`Cart limit of ${MAX_CART_ITEM_LIMIT} reached`, 'fa-circle-exclamation');
+          return;
+        }
+        handleUpdateCartQuantity(btn.dataset.id, Math.min(MAX_CART_ITEM_LIMIT, currentQty + 1));
       });
     });
 
@@ -1375,12 +1385,22 @@ document.addEventListener('DOMContentLoaded', () => {
   function mergeServerCartSafely(serverItems) {
     if (!Array.isArray(serverItems)) return;
     serverItems.forEach((sItem) => {
-      const existing = state.cart.items.find((i) => matchLocalCartItem(i, sItem.productId));
+      const existing = state.cart.items.find((i) => matchLocalCartItem(i, sItem.productId) || matchLocalCartItem(i, sItem.product));
+      const sQty = Math.min(MAX_CART_ITEM_LIMIT, Math.max(1, Number(sItem.quantity || 1)));
       if (existing) {
-        // Keep whichever quantity is higher to respect ongoing user clicks
-        existing.quantity = Math.max(existing.quantity, Number(sItem.quantity || 1));
+        // Keep whichever quantity is higher but strictly capped at MAX_CART_ITEM_LIMIT (100)
+        existing.quantity = Math.min(MAX_CART_ITEM_LIMIT, Math.max(existing.quantity, sQty));
       } else {
-        state.cart.items.push(sItem);
+        state.cart.items.push({
+          productId: sItem.productId || (typeof sItem.product === 'string' ? sItem.product : sItem.product?._id),
+          product: sItem.product,
+          name: sItem.name || 'Organic Product',
+          thumbnail: sItem.thumbnail || '',
+          unit: sItem.unit || '1 unit',
+          unitPriceINR: Number(sItem.unitPriceINR || sItem.priceINR || 0),
+          mrpINR: Number(sItem.mrpINR || sItem.unitPriceINR || 0),
+          quantity: sQty
+        });
       }
     });
     recalculateLocalCartTotals();
@@ -1432,7 +1452,11 @@ document.addEventListener('DOMContentLoaded', () => {
       (i) => matchLocalCartItem(i, productId) || matchLocalCartItem(i, product.productId)
     );
     if (existing) {
-      existing.quantity += Number(quantity);
+      if (existing.quantity >= MAX_CART_ITEM_LIMIT) {
+        showToast(`Cart limit of ${MAX_CART_ITEM_LIMIT} reached for this item`, 'fa-circle-exclamation');
+        return;
+      }
+      existing.quantity = Math.min(MAX_CART_ITEM_LIMIT, existing.quantity + Number(quantity));
     } else {
       state.cart.items.push({
         productId: product.productId,
@@ -1442,7 +1466,7 @@ document.addEventListener('DOMContentLoaded', () => {
         unit: product.unit || product.quantity || '',
         unitPriceINR: Number(product.sellingPriceINR || 0),
         mrpINR: Number(product.mrpINR || product.sellingPriceINR || 0),
-        quantity: Number(quantity)
+        quantity: Math.min(MAX_CART_ITEM_LIMIT, Number(quantity))
       });
     }
 
@@ -1479,19 +1503,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function handleUpdateCartQuantity(productId, newQty) {
-    // 1. Optimistic UI Update (0ms Instant Perceived Response - NO limit on maximum quantity)
+    // 1. Optimistic UI Update (Capped strictly at MAX_CART_ITEM_LIMIT = 100)
     const itemIndex = state.cart.items.findIndex(
       (i) => matchLocalCartItem(i, productId)
     );
 
-    if (newQty <= 0) {
+    let sanitizedQty = Number(newQty);
+    if (sanitizedQty > MAX_CART_ITEM_LIMIT) {
+      sanitizedQty = MAX_CART_ITEM_LIMIT;
+      showToast(`Cart limit is ${MAX_CART_ITEM_LIMIT} items`, 'fa-circle-exclamation');
+    }
+
+    if (sanitizedQty <= 0) {
       if (itemIndex > -1) {
         state.cart.items.splice(itemIndex, 1);
         showToast('Item removed from cart', 'fa-trash');
       }
     } else {
       if (itemIndex > -1) {
-        state.cart.items[itemIndex].quantity = Number(newQty);
+        state.cart.items[itemIndex].quantity = sanitizedQty;
       }
     }
 
@@ -1597,7 +1627,11 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
           const item = state.cart.items.find((i) => matchLocalCartItem(i, btn.dataset.id));
           const currentQty = item ? item.quantity : 0;
-          handleUpdateCartQuantity(btn.dataset.id, currentQty + 1);
+          if (currentQty >= MAX_CART_ITEM_LIMIT) {
+            showToast(`Cart limit of ${MAX_CART_ITEM_LIMIT} reached`, 'fa-circle-exclamation');
+            return;
+          }
+          handleUpdateCartQuantity(btn.dataset.id, Math.min(MAX_CART_ITEM_LIMIT, currentQty + 1));
         });
       });
 
