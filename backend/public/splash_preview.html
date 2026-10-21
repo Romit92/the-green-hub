@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenly App Opening Phase (Splash Screen) Mockup & Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0B1410;
+      --card-dark: #121E18;
+      --primary: #10B981;
+      --primary-dark: #059669;
+      --amber: #D97706;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border-dark: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+    }
+
+    .header {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .action-btn {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: #1B2C23;
+      border-color: rgba(16, 185, 129, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.active {
+      background: #10B981;
+      color: #064E3B;
+      border-color: #10B981;
+      font-weight: 700;
+    }
+
+    /* Comparison Container */
+    .comparison-wrapper {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .screen-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .col-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .col-title h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .col-title span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Device Mockup Shell */
+    .phone-mockup {
+      width: 320px;
+      height: 640px;
+      border-radius: 40px;
+      padding: 12px;
+      background: #1F2937;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease;
+    }
+
+    /* Light Theme (matching user screenshot) */
+    .theme-light .phone-screen {
+      background: #F8FAF9;
+      color: #111827;
+    }
+
+    /* Dark Theme Option */
+    .theme-dark .phone-screen {
+      background: #0D1612;
+      color: #FFFFFF;
+    }
+
+    /* Notch & Status Bar */
+    .status-bar {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.65;
+      z-index: 2;
+    }
+
+    /* Logo Squircle */
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .logo-box svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    /* Center layout for Option 1 (New Desired Design) */
+    .splash-center-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 30px;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 20px;
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .theme-light .brand-title {
+      color: #111827;
+    }
+
+    .theme-dark .brand-title {
+      color: #FFFFFF;
+    }
+
+    .tagline-elegant {
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .theme-light .tagline-elegant {
+      color: #4B5563;
+    }
+
+    .theme-dark .tagline-elegant {
+      color: #9CA3AF;
+    }
+
+    .ampersand {
+      color: #D97706; /* Elegant warm amber */
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+    }
+
+    /* Bottom footer spacer for home indicator */
+    .home-indicator {
+      width: 100px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 2px;
+      margin: 12px auto 8px;
+      z-index: 2;
+    }
+
+    .theme-dark .home-indicator {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Layout for Before screen (User's original screenshot) */
+    .original-layout .splash-center-content {
+      padding-bottom: 0;
+    }
+
+    .original-layout .original-bottom-text {
+      text-align: center;
+      padding: 0 16px 26px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1F2937;
+      letter-spacing: -0.01em;
+    }
+
+    .theme-dark .original-layout .original-bottom-text {
+      color: #D1D5DB;
+    }
+
+    /* Animation Keyframes */
+    @keyframes pulseEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .animate-entrance {
+      animation: pulseEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Direct link back to app */
+    .back-nav {
+      margin-top: 48px;
+      text-align: center;
+    }
+
+    .back-nav a {
+      color: #10B981;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .back-nav a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="theme-light">
+
+  <div class="header">
+    <div class="badge-pill">
+      <i class="fa-solid fa-sparkles"></i> Opening Phase UI Refinement
+    </div>
+    <h1>Greenly Opening Splash Screen</h1>
+    <p>
+      Refined layout positioning the <strong>Greenly</strong> title directly below the centered logo, accompanied by an elegant, balanced <strong>Premium Grocery & Daily Essentials</strong> subtitle.
+    </p>
+  </div>
+
+  <div class="controls-bar">
+    <button class="action-btn" id="replayBtn" onclick="triggerReplay()">
+      <i class="fa-solid fa-rotate-right"></i> Replay Animation
+    </button>
+    <button class="action-btn active" id="lightModeBtn" onclick="setTheme('light')">
+      <i class="fa-solid fa-sun"></i> Pristine Light Mode
+    </button>
+    <button class="action-btn" id="darkModeBtn" onclick="setTheme('dark')">
+      <i class="fa-solid fa-moon"></i> Luxury Dark Mode
+    </button>
+  </div>
+
+  <div class="comparison-wrapper">
+
+    <!-- Desired New Design (After) -->
+    <div class="screen-col">
+      <div class="col-title">
+        <h3>Updated Design (Requested)</h3>
+        <span>Brand & elegant tagline placed directly beneath logo</span>
+      </div>
+
+      <div class="phone-mockup">
+        <div class="phone-screen" id="newScreen">
+          <!-- Status Bar -->
+          <div class="status-bar">
+            <span>9:41</span>
+            <div>
+              <i class="fa-solid fa-signal" style="font-size: 10px; margin-right: 4px;"></i>
+              <i class="fa-solid fa-wifi" style="font-size: 10px; margin-right: 4px;"></i>
+              <i class="fa-solid fa-battery-full" style="font-size: 11px;"></i>
+            </div>
+          </div>
+
+          <!-- Centered Brand Group -->
+          <div class="splash-center-content animate-entrance" id="animatedGroup">
+            <div class="logo-box">
+              <!-- Crisp SVG Seedling Sprout -->
+              <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#FFFFFF" transform="translate(0, 16)">
+                  <rect x="236" y="240" width="40" height="124" rx="20"/>
+                  <path d="M 246 254 C 220 250 130 220 120 140 C 200 125 250 175 254 232 Z"/>
+                  <path d="M 266 254 C 292 250 382 220 392 140 C 312 125 262 175 258 232 Z"/>
+                </g>
+              </svg>
+            </div>
+
+            <h2 class="brand-title">Greenly</h2>
+
+            <div class="tagline-elegant">
+              <span>Premium Grocery</span>
+              <span class="ampersand">&amp;</span>
+              <span>Daily Essentials</span>
+            </div>
+          </div>
+
+          <!-- Bottom Home Indicator -->
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Original Screenshot Layout (Before) -->
+    <div class="screen-col">
+      <div class="col-title">
+        <h3>Previous Layout (Before)</h3>
+        <span>Text separated and anchored at bottom edge</span>
+      </div>
+
+      <div class="phone-mockup">
+        <div class="phone-screen original-layout">
+          <!-- Status Bar -->
+          <div class="status-bar">
+            <span>9:41</span>
+            <div>
+              <i class="fa-solid fa-signal" style="font-size: 10px; margin-right: 4px;"></i>
+              <i class="fa-solid fa-wifi" style="font-size: 10px; margin-right: 4px;"></i>
+              <i class="fa-solid fa-battery-full" style="font-size: 11px;"></i>
+            </div>
+          </div>
+
+          <!-- Centered Logo only -->
+          <div class="splash-center-content">
+            <div class="logo-box">
+              <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#FFFFFF" transform="translate(0, 16)">
+                  <rect x="236" y="240" width="40" height="124" rx="20"/>
+                  <path d="M 246 254 C 220 250 130 220 120 140 C 200 125 250 175 254 232 Z"/>
+                  <path d="M 266 254 C 292 250 382 220 392 140 C 312 125 262 175 258 232 Z"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Separated text at bottom -->
+          <div class="original-bottom-text">
+            Greenly | Premium Grocery &amp; Daily Essentials
+          </div>
+
+          <!-- Bottom Home Indicator -->
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="back-nav">
+    <a href="/">
+      <i class="fa-solid fa-arrow-left"></i> Return to Greenly Storefront
+    </a>
+  </div>
+
+  <script>
+    function triggerReplay() {
+      const group = document.getElementById('animatedGroup');
+      group.classList.remove('animate-entrance');
+      void group.offsetWidth; // Trigger reflow
+      group.classList.add('animate-entrance');
+    }
+
+    function setTheme(theme) {
+      document.body.className = theme === 'dark' ? 'theme-dark' : 'theme-light';
+      document.getElementById('lightModeBtn').classList.toggle('active', theme === 'light');
+      document.getElementById('darkModeBtn').classList.toggle('active', theme === 'dark');
+    }
+  </script>
+</body>
+</html>

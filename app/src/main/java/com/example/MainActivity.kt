@@ -28,6 +28,7 @@ import com.example.ui.screens.OrderTrackingScreen
 import com.example.ui.screens.OrdersHistoryScreen
 import com.example.ui.screens.ProductDetailScreen
 import com.example.ui.screens.ProfileScreen
+import com.example.ui.screens.SplashScreen
 import com.example.ui.theme.GreenlyTheme
 import com.example.ui.viewmodel.GroceryViewModel
 
@@ -79,9 +80,19 @@ fun GreenlyApp(viewModel: GroceryViewModel) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "home",
+            startDestination = "splash",
             modifier = Modifier.padding(innerPadding)
         ) {
+            composable("splash") {
+                SplashScreen(
+                    onTimeout = {
+                        navController.navigate("home") {
+                            popUpTo("splash") { inclusive = true }
+                        }
+                    }
+                )
+            }
+
             composable("home") {
                 HomeScreen(
                     viewModel = viewModel,

@@ -90,6 +90,11 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/addresses', addressRoutes);
 
+// Preview routes for opening phase / splash mockup
+app.get(['/splash-preview', '/splash_preview'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'splash_preview.html'));
+});
+
 // 404 Route handler
 app.use('*', (req, res) => {
   res.status(404).json({
