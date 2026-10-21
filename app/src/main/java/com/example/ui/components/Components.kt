@@ -99,96 +99,76 @@ fun ProductCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(20.dp))
             .clickable { onProductClick(product) }
             .testTag("product_card_${product.id}"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
-        Column(modifier = Modifier.padding(10.dp)) {
-            // Top row: Discount badge or Farm tag & Veg dot
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (product.discountPercentage > 0) {
-                    Surface(
-                        color = Color(0xFFE8F5E9),
-                        shape = RoundedCornerShape(6.dp)
-                    ) {
-                        Text(
-                            text = "${product.discountPercentage}% OFF",
-                            color = GreenlyPrimary,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                        )
-                    }
-                } else if (product.badge.isNotBlank()) {
-                    Surface(
-                        color = Color(0xFFF1F8E9),
-                        shape = RoundedCornerShape(6.dp)
-                    ) {
-                        Text(
-                            text = product.badge,
-                            color = GreenlyPrimary,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                            maxLines = 1
-                        )
-                    }
-                } else {
-                    Spacer(modifier = Modifier.width(1.dp))
-                }
-
-                VegIndicator()
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Product Image
+        Column {
+            // Full-bleed top image with discount badge overlay
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(115.dp),
-                contentAlignment = Alignment.Center
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
+                    .background(Color(0xFFF1F5F3))
             ) {
                 AsyncImage(
                     model = product.thumbnail,
                     contentDescription = product.name,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .size(105.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
                 )
+
+                if (product.discountPercentage > 0) {
+                    Surface(
+                        color = Color(0xFFF04438),
+                        shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .align(Alignment.TopStart)
+                    ) {
+                        Text(
+                            text = "${product.discountPercentage}% OFF",
+                            color = Color.White,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            // Card Body with padding
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 10.dp)
+            ) {
+                // Title
+                Text(
+                    text = product.name,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
 
-            // Unit / Weight
-            Text(
-                text = "${product.quantity} • ${product.unit}",
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.outline,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+                Spacer(modifier = Modifier.height(2.dp))
 
-            // Title
-            Text(
-                text = product.name,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
-                lineHeight = 17.sp,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.height(36.dp)
-            )
+                // Unit / Weight
+                Text(
+                    text = "${product.quantity} • ${product.unit}",
+                    fontSize = 11.sp,
+                    color = MaterialTheme.colorScheme.outline,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
 
-            Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
             // Price & Add button row
             Row(

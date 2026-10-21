@@ -1330,48 +1330,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return `
         <div class="product-card" data-id="${p.productId}" style="${themeStyle}">
-          ${discountPercent > 0
-            ? `
-            <div class="card-top-badges">
-              <span class="discount-tag">${discountPercent}% OFF</span>
-            </div>
-          `
-            : ''
-          }
           <div class="product-img-wrapper">
+            ${discountPercent > 0
+              ? `
+              <div class="card-top-badges">
+                <span class="discount-tag">${discountPercent}% OFF</span>
+              </div>
+            `
+              : ''
+            }
             <img src="${imageSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
           </div>
 
-          <div class="product-info">
-            <h3 class="product-name">${p.name}</h3>
-            <span class="product-weight">${p.quantity || p.unit || ''}</span>
-          </div>
-
-          <div class="product-card-footer">
-            <div class="price-box">
-              <span class="selling-price">₹${p.sellingPriceINR}</span>
-              ${p.mrpINR > p.sellingPriceINR ? `<span class="mrp-price">₹${p.mrpINR}</span>` : ''}
+          <div class="product-card-body">
+            <div class="product-info">
+              <h3 class="product-name">${p.name}</h3>
+              <span class="product-weight">${p.quantity || p.unit || ''}</span>
             </div>
 
-            <div class="action-box">
-              ${qtyInCart > 0
-            ? `
-                <div class="qty-control-btn">
-                  <button class="qty-btn btn-minus" data-id="${p.productId}" aria-label="Decrease quantity">
-                    <i class="fa-solid fa-minus"></i>
-                  </button>
-                  <span class="qty-val">${qtyInCart}</span>
-                  <button class="qty-btn btn-plus" data-id="${p.productId}" aria-label="Increase quantity">
+            <div class="product-card-footer">
+              <div class="price-box">
+                <span class="selling-price">₹${p.sellingPriceINR}</span>
+                ${p.mrpINR > p.sellingPriceINR ? `<span class="mrp-price">₹${p.mrpINR}</span>` : ''}
+              </div>
+
+              <div class="action-box">
+                ${qtyInCart > 0
+                  ? `
+                  <div class="qty-control-btn">
+                    <button class="qty-btn btn-minus" data-id="${p.productId}" aria-label="Decrease quantity">
+                      <i class="fa-solid fa-minus"></i>
+                    </button>
+                    <span class="qty-val">${qtyInCart}</span>
+                    <button class="qty-btn btn-plus" data-id="${p.productId}" aria-label="Increase quantity">
+                      <i class="fa-solid fa-plus"></i>
+                    </button>
+                  </div>
+                `
+                  : `
+                  <button class="add-cart-btn squircle-add-btn" data-id="${p.productId}" aria-label="Add ${p.name} to cart" title="Add to basket">
                     <i class="fa-solid fa-plus"></i>
                   </button>
-                </div>
-              `
-            : `
-                <button class="add-cart-btn squircle-add-btn" data-id="${p.productId}" aria-label="Add ${p.name} to cart" title="Add to basket">
-                  <i class="fa-solid fa-plus"></i>
-                </button>
-              `
-          }
+                `
+                }
+              </div>
             </div>
           </div>
         </div>
