@@ -2705,22 +2705,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handle Opening Phase Splash Screen Transition
-  const splashOverlay = document.getElementById('splashScreenOverlay');
-  if (splashOverlay) {
-    const dismissSplash = () => {
-      if (!splashOverlay.classList.contains('splash-hidden')) {
-        splashOverlay.classList.add('splash-hidden');
-        setTimeout(() => {
-          if (splashOverlay.parentNode) splashOverlay.parentNode.removeChild(splashOverlay);
-        }, 700);
-      }
-    };
-
-    setTimeout(dismissSplash, 1400);
-    splashOverlay.addEventListener('click', dismissSplash);
-  }
-
   // Kickstart App
   initApp();
 });

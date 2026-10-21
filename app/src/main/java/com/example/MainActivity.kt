@@ -80,18 +80,9 @@ fun GreenlyApp(viewModel: GroceryViewModel) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "splash",
+            startDestination = "home",
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable("splash") {
-                SplashScreen(
-                    onTimeout = {
-                        navController.navigate("home") {
-                            popUpTo("splash") { inclusive = true }
-                        }
-                    }
-                )
-            }
 
             composable("home") {
                 HomeScreen(
