@@ -22,10 +22,31 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=5.4">
+  <link rel="stylesheet" href="styles.css?v=6.0">
 </head>
 
 <body>
+
+  <!-- Opening Phase Splash Screen -->
+  <div id="splashScreenOverlay" class="splash-screen-overlay">
+    <div class="splash-screen-container">
+      <div class="splash-logo-box">
+        <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FFFFFF" transform="translate(0, 16)">
+            <rect x="236" y="240" width="40" height="124" rx="20"/>
+            <path d="M 246 254 C 220 250 130 220 120 140 C 200 125 250 175 254 232 Z"/>
+            <path d="M 266 254 C 292 250 382 220 392 140 C 312 125 262 175 258 232 Z"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="splash-brand-title">Greenly</h1>
+      <div class="splash-tagline">
+        <span>Premium Grocery</span>
+        <span class="splash-ampersand">&amp;</span>
+        <span>Daily Essentials</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Announcement Bar -->
   <div class="announcement-bar">
@@ -957,7 +978,7 @@
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=5.4"></script>
+  <script src="app.js?v=6.0"></script>
 </body>
 
 </html>
