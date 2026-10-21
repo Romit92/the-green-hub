@@ -1011,36 +1011,36 @@ body.non-veg-theme .qty-control-btn {
   cursor: pointer;
 }
 
-/* Products Grid */
+/* Products Grid - 6 Columns on Desktop */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 14px !important;
 }
 
 .product-card {
-  border-radius: 28px !important;
+  border-radius: 20px !important;
   padding: 0 !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: flex-start !important;
   position: relative !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease !important;
   overflow: hidden !important;
   cursor: pointer !important;
 }
 
 .product-card:hover {
-  transform: translateY(-6px) scale(1.01) !important;
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-5px) scale(1.01) !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.3) !important;
 }
 
 .card-top-badges {
   position: absolute !important;
-  top: 14px !important;
-  left: 14px !important;
+  top: 10px !important;
+  left: 10px !important;
   z-index: 5 !important;
   display: flex !important;
   align-items: center !important;
@@ -1051,13 +1051,13 @@ body.non-veg-theme .qty-control-btn {
   background: #f04438 !important;
   color: #ffffff !important;
   font-family: 'Plus Jakarta Sans', sans-serif !important;
-  font-size: 11px !important;
+  font-size: 10px !important;
   font-weight: 800 !important;
-  padding: 4px 8px !important;
-  border-radius: 8px !important;
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
   letter-spacing: 0.02em !important;
   line-height: 1 !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35) !important;
   display: inline-block !important;
   text-transform: uppercase !important;
 }
@@ -1068,7 +1068,7 @@ body.non-veg-theme .qty-control-btn {
   height: auto !important;
   background: rgba(0, 0, 0, 0.12) !important;
   border: none !important;
-  border-radius: 28px 28px 0 0 !important;
+  border-radius: 20px 20px 0 0 !important;
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1084,7 +1084,7 @@ body.non-veg-theme .qty-control-btn {
   max-height: 100% !important;
   object-fit: cover !important;
   object-position: center center !important;
-  border-radius: 28px 28px 0 0 !important;
+  border-radius: 20px 20px 0 0 !important;
   display: block !important;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
@@ -1094,7 +1094,7 @@ body.non-veg-theme .qty-control-btn {
 }
 
 .product-card-body {
-  padding: 14px 16px 18px !important;
+  padding: 10px 12px 14px !important;
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
@@ -1102,7 +1102,7 @@ body.non-veg-theme .qty-control-btn {
 }
 
 .product-info {
-  margin-bottom: 12px !important;
+  margin-bottom: 10px !important;
   padding: 0 !important;
 }
 
@@ -1112,20 +1112,21 @@ body.non-veg-theme .qty-control-btn {
 
 .product-name {
   font-family: 'Outfit', sans-serif !important;
-  font-size: 19px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
   color: #ffffff !important;
   line-height: 1.25 !important;
-  margin-bottom: 4px !important;
+  margin-bottom: 3px !important;
   display: -webkit-box !important;
   -webkit-line-clamp: 2 !important;
   -webkit-box-orient: vertical !important;
   overflow: hidden !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  min-height: 38px !important;
 }
 
 .product-weight {
-  font-size: 13.5px !important;
+  font-size: 12px !important;
   font-weight: 500 !important;
   color: rgba(255, 255, 255, 0.72) !important;
   display: block !important;
@@ -1138,6 +1139,7 @@ body.non-veg-theme .qty-control-btn {
   border-top: none !important;
   padding-top: 0 !important;
   margin-top: auto !important;
+  gap: 6px !important;
 }
 
 .price-box {
@@ -1148,29 +1150,30 @@ body.non-veg-theme .qty-control-btn {
 
 .selling-price {
   font-family: 'Outfit', sans-serif !important;
-  font-size: 22px !important;
+  font-size: 19px !important;
   font-weight: 800 !important;
   color: #ffffff !important;
   letter-spacing: -0.02em !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  line-height: 1.1 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
 }
 
 .mrp-price {
-  font-size: 12px !important;
+  font-size: 11px !important;
   color: rgba(255, 255, 255, 0.55) !important;
   text-decoration: line-through !important;
 }
 
-/* Squircle Add Button - Matches Image 2 */
+/* Squircle Add Button */
 .squircle-add-btn {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
   padding: 0 !important;
   background: #fbf7f4 !important;
   border: none !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1181,7 +1184,7 @@ body.non-veg-theme .qty-control-btn {
 
 .squircle-add-btn i {
   color: #15622a !important;
-  font-size: 18px !important;
+  font-size: 15px !important;
   font-weight: 900 !important;
   transition: transform 0.18s ease !important;
 }
@@ -4013,31 +4016,31 @@ body.product-detail-open {
 
   /* 2-Column Product Grid on Mobile Phones */
   .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
 
   .product-card {
     padding: 0 !important;
-    border-radius: 22px !important;
+    border-radius: 18px !important;
   }
 
   .card-top-badges {
-    top: 10px !important;
-    left: 10px !important;
+    top: 8px !important;
+    left: 8px !important;
   }
 
   .discount-tag {
-    font-size: 9.5px !important;
-    padding: 3px 6px !important;
-    border-radius: 6px !important;
+    font-size: 9px !important;
+    padding: 2.5px 5px !important;
+    border-radius: 5px !important;
   }
 
   .product-img-wrapper {
     width: 100% !important;
     aspect-ratio: 1 / 1 !important;
     height: auto !important;
-    border-radius: 22px 22px 0 0 !important;
+    border-radius: 18px 18px 0 0 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -4045,23 +4048,23 @@ body.product-detail-open {
   .product-img-wrapper img {
     width: 100% !important;
     height: 100% !important;
-    border-radius: 22px 22px 0 0 !important;
+    border-radius: 18px 18px 0 0 !important;
     object-fit: cover !important;
   }
 
   .product-card-body {
-    padding: 10px 12px 14px !important;
+    padding: 8px 10px 12px !important;
   }
 
   .product-name {
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     line-height: 1.2 !important;
-    min-height: auto !important;
+    min-height: 33px !important;
     margin-bottom: 2px !important;
   }
 
   .product-weight {
-    font-size: 11.5px !important;
+    font-size: 11px !important;
   }
 
   .product-card-footer {
@@ -4073,12 +4076,16 @@ body.product-detail-open {
     font-size: 17px !important;
   }
 
+  .mrp-price {
+    font-size: 10.5px !important;
+  }
+
   .squircle-add-btn {
-    width: 38px !important;
-    height: 38px !important;
-    min-width: 38px !important;
-    min-height: 38px !important;
-    border-radius: 12px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    border-radius: 10px !important;
   }
 
   .squircle-add-btn i {
@@ -4655,22 +4662,22 @@ body.product-detail-open {
     max-width: 440px;
   }
 
-  /* 3 to 4 Column Grid on Tablets */
+  /* 3-Column Grid on Tablets */
   .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
   }
 
   .product-card {
     padding: 0 !important;
-    border-radius: 24px !important;
+    border-radius: 18px !important;
   }
 
   .product-img-wrapper {
     width: 100% !important;
     aspect-ratio: 1 / 1 !important;
     height: auto !important;
-    border-radius: 24px 24px 0 0 !important;
+    border-radius: 18px 18px 0 0 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -4678,12 +4685,22 @@ body.product-detail-open {
   .product-img-wrapper img {
     width: 100% !important;
     height: 100% !important;
-    border-radius: 24px 24px 0 0 !important;
+    border-radius: 18px 18px 0 0 !important;
     object-fit: cover !important;
   }
 
   .product-card-body {
-    padding: 12px 14px 16px !important;
+    padding: 10px 12px 14px !important;
+  }
+
+  .product-name {
+    font-size: 14.5px !important;
+    line-height: 1.25 !important;
+    min-height: 36px !important;
+  }
+
+  .selling-price {
+    font-size: 18px !important;
   }
 
   /* Touch Optimization */
@@ -4795,15 +4812,23 @@ body.product-detail-open {
   }
 
   .main-layout {
-    max-width: 1320px;
+    max-width: 1440px;
     margin: 0 auto;
     padding: 24px 24px 60px;
   }
 
-  /* 5-Column High Density Product Card Grid */
+  /* 6-Column High Density Product Card Grid on Desktop (>= 1200px) */
   .products-grid {
-    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 14px !important;
+  }
+
+  /* Medium Laptop / Small Desktop (1025px - 1199px) -> 4 Columns */
+  @media (max-width: 1199px) {
+    .products-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 14px !important;
+    }
   }
 
   .product-card {
