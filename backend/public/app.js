@@ -1149,7 +1149,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Render Subcategory Chips
   function renderSubcategoryPills() {
-    if (state.selectedCategoryId === 'all') {
+    if (!subcatPillsBar) return;
+
+    if (!state.selectedCategoryId || state.selectedCategoryId === 'all') {
       subcatPillsBar.style.display = 'none';
       return;
     }
@@ -1160,14 +1162,26 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    // Filter out redundant "All ..." entries from subcategories array if present
+    const cleanSubcategories = category.subcategories.filter((sub) => {
+      if (!sub) return false;
+      const s = String(sub).trim().toLowerCase();
+      return !s.startsWith('all ') && s !== 'all' && !s.startsWith('all(');
+    });
+
+    if (cleanSubcategories.length === 0) {
+      subcatPillsBar.style.display = 'none';
+      return;
+    }
+
     subcatPillsBar.style.display = 'flex';
     let html = `
       <div class="subcat-chip ${state.selectedSubcategory === 'all' ? 'active' : ''}" data-subcat="all">
-        All ${category.name}
+        All
       </div>
     `;
 
-    category.subcategories.forEach((sub) => {
+    cleanSubcategories.forEach((sub) => {
       const isActive = state.selectedSubcategory === sub;
       html += `
         <div class="subcat-chip ${isActive ? 'active' : ''}" data-subcat="${sub}">
@@ -1183,6 +1197,11 @@ document.addEventListener('DOMContentLoaded', () => {
         state.selectedSubcategory = chip.dataset.subcat;
         renderSubcategoryPills();
         applyFiltersAndRender();
+        try {
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } catch (e) {
+          // Fallback if scrollIntoView options unsupported
+        }
       });
     });
   }

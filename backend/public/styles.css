@@ -618,9 +618,11 @@ body.non-veg-theme .cat-pill.active {
 }
 
 body.non-veg-theme .subcat-chip.active {
-  background: rgba(225, 29, 72, 0.15);
-  border-color: #e11d48;
-  color: #fda4af;
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%) !important;
+  border-color: #fb7185 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
 }
 
 body.non-veg-theme .add-cart-btn {
@@ -962,33 +964,71 @@ body.non-veg-theme .qty-control-btn {
   flex-wrap: wrap;
 }
 
+/* Subcategory Filter Pills (Dedicated Full-Width Carousel Strip) */
 .subcat-pills-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  overflow-x: auto !important;
+  width: 100% !important;
+  flex: 1 1 100% !important;
+  padding: 4px 2px 2px !important;
+  margin-top: 14px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE / Edge */
+}
+
+.subcat-pills-bar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .subcat-chip {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: var(--transition-fast);
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
 }
 
 .subcat-chip:hover {
-  border-color: var(--border-emerald);
-  color: var(--text-primary);
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+.subcat-chip:active {
+  transform: scale(0.97) !important;
 }
 
 .subcat-chip.active {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: var(--primary);
-  color: var(--primary-light);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
 }
 
 .sort-wrapper {
@@ -4012,6 +4052,20 @@ body.product-detail-open {
     padding: 9px 12px;
     font-size: 12.5px;
     border-radius: var(--radius-md);
+  }
+
+  /* Subcategories on Mobile Phones */
+  .subcat-pills-bar {
+    gap: 8px !important;
+    margin-top: 8px !important;
+    padding-top: 10px !important;
+  }
+
+  .subcat-chip {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 13px !important;
+    font-size: 12px !important;
   }
 
   /* 2-Column Product Grid on Mobile Phones */

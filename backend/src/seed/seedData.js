@@ -13,7 +13,7 @@ const categories = [
     description: 'Fresh farm harvest, organic greens & seasonal fruits',
     image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=600&q=80',
     itemCountText: '120+ Items',
-    subcategories: ['All Fresh', 'Fresh Vegetables', 'Seasonal Fruits', 'Leafy Greens & Herbs', 'Exotic & Organic', 'Hydroponic Produce']
+    subcategories: ['Fresh Vegetables', 'Seasonal Fruits', 'Leafy Greens & Herbs', 'Exotic & Organic', 'Hydroponic Produce']
   },
   {
     categoryId: 'cat_dairy_breakfast',
@@ -22,7 +22,7 @@ const categories = [
     description: 'Farm milk, artisanal paneer, curd, butter & breakfast oats',
     image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80',
     itemCountText: '85+ Items',
-    subcategories: ['All Dairy (42)', 'Milk & Cream', 'Artisanal Paneer & Tofu', 'Curd & Yogurt', 'Butter & Cheese', 'Oats & Cereals']
+    subcategories: ['Milk & Cream', 'Artisanal Paneer & Tofu', 'Curd & Yogurt', 'Butter & Cheese', 'Oats & Cereals']
   },
   {
     categoryId: 'cat_grocery_grains',
@@ -31,7 +31,7 @@ const categories = [
     description: 'Stone-ground atta, basmati rice, organic dals & whole pulses',
     image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',
     itemCountText: '240+ Items',
-    subcategories: ['All Grains (64)', 'Atta & Flours', 'Basmati & Regional Rice', 'Organic Dals & Pulses', 'Whole Spices & Masalas', 'Sugar, Jaggery & Salt']
+    subcategories: ['Atta & Flours', 'Basmati & Regional Rice', 'Organic Dals & Pulses', 'Whole Spices & Masalas', 'Sugar, Jaggery & Salt']
   },
   {
     categoryId: 'cat_oils_ghee',
@@ -40,7 +40,7 @@ const categories = [
     description: 'Cold-pressed wood churned oils & A2 Bilona Vedic cow ghee',
     image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',
     itemCountText: '45+ Items',
-    subcategories: ['All Oils (28)', 'A2 Cow Ghee (Bilona)', 'Cold-Pressed Mustard Oil', 'Wood-Pressed Groundnut', 'Virgin Coconut Oil', 'Extra Virgin Olive Oil']
+    subcategories: ['A2 Cow Ghee (Bilona)', 'Cold-Pressed Mustard Oil', 'Wood-Pressed Groundnut', 'Virgin Coconut Oil', 'Extra Virgin Olive Oil']
   },
   {
     categoryId: 'cat_snacks_munchies',
@@ -49,7 +49,7 @@ const categories = [
     description: 'Roasted dry fruits, vacuum-fried chips & healthy seeds',
     image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80',
     itemCountText: '160+ Items',
-    subcategories: ['All Snacks (54)', 'Dry Fruits & Nuts', 'Roasted Seeds & Berries', 'Vacuum-Fried Crisps', 'Makhana & Healthy Bites', 'Namkeens & Traditional']
+    subcategories: ['Dry Fruits & Nuts', 'Roasted Seeds & Berries', 'Vacuum-Fried Crisps', 'Makhana & Healthy Bites', 'Namkeens & Traditional']
   },
   {
     categoryId: 'cat_beverages',
@@ -58,7 +58,7 @@ const categories = [
     description: 'Single-estate tea, artisanal filter coffee & cold-pressed juices',
     image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80',
     itemCountText: '70+ Items',
-    subcategories: ['All Beverages (38)', 'Green & Herbal Teas', 'Filter Coffee & Roasts', 'Cold-Pressed Juices', 'Coconut Water & Tonics', 'Plant Milk (Almond/Oat)']
+    subcategories: ['Green & Herbal Teas', 'Filter Coffee & Roasts', 'Cold-Pressed Juices', 'Coconut Water & Tonics', 'Plant Milk (Almond/Oat)']
   },
   {
     categoryId: 'cat_bakery_breads',
@@ -67,7 +67,7 @@ const categories = [
     description: 'Freshly baked artisanal sourdough, pav, whole wheat loafs & cookies',
     image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',
     itemCountText: '50+ Items',
-    subcategories: ['All Bakery (26)', 'Artisanal Sourdough', 'Whole Wheat Loaves', 'Fresh Ladi Pav & Buns', 'Gluten-Free Cookies', 'Muffins & Teacakes']
+    subcategories: ['Artisanal Sourdough', 'Whole Wheat Loaves', 'Fresh Ladi Pav & Buns', 'Gluten-Free Cookies', 'Muffins & Teacakes']
   },
   {
     categoryId: 'cat_household_care',
@@ -76,7 +76,7 @@ const categories = [
     description: 'Plant cleaners, herbal soaps & eco scrubbers',
     image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=600&q=80',
     itemCountText: '95+ Items',
-    subcategories: ['All Household (32)', 'Dishwash & Kitchen', 'Laundry & Linens', 'Floor & Surface Cleaners', 'Herbal Soaps & Body', 'Eco Disposal']
+    subcategories: ['Dishwash & Kitchen', 'Laundry & Linens', 'Floor & Surface Cleaners', 'Herbal Soaps & Body', 'Eco Disposal']
   },
   {
     categoryId: 'cat_meat_seafood',
@@ -85,7 +85,7 @@ const categories = [
     description: 'Antibiotic-free tender chicken, farm fresh eggs & wild salmon',
     image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80',
     itemCountText: '60+ Items',
-    subcategories: ['All Meat & Seafood', 'Fresh Chicken', 'Organic Farm Eggs', 'Wild Salmon & Fish', 'Tender Mutton']
+    subcategories: ['Fresh Chicken', 'Organic Farm Eggs', 'Wild Salmon & Fish', 'Tender Mutton']
   }
 ];
 
