@@ -22,7 +22,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=7.1">
+  <link rel="stylesheet" href="styles.css?v=7.2">
 </head>
 
 <body>
@@ -86,8 +86,11 @@
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
           <input type="text" id="searchInput" placeholder="Search fresh apples, paneer, ghee..."
             autocomplete="off">
-          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;">
+          <button class="clear-search-btn" id="clearSearchBtn" style="display: none;" type="button" title="Clear Search">
             <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button class="search-qr-btn" id="searchQrScannerBtn" type="button" title="Scan QR to verify product authenticity">
+            <i class="fa-solid fa-qrcode"></i>
           </button>
           <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
         </div>
@@ -714,6 +717,72 @@
     </div>
   </div>
 
+  <!-- QR Authenticity & Purity Scanner Modal -->
+  <div class="modal-overlay" id="qrScannerModalOverlay" style="display: none;">
+    <div class="modal-card qr-modal-card">
+      <div class="qr-modal-header">
+        <div class="qr-header-title-box">
+          <div class="qr-header-icon-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3>Purity & Origin Scanner</h3>
+            <p>Verify organic farm origin, batch harvest & lab report</p>
+          </div>
+        </div>
+        <button class="qr-close-btn" id="closeQrModalBtn" type="button" title="Close Scanner">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="qr-modal-body">
+        <!-- Interactive Viewfinder Camera Simulation Frame -->
+        <div class="qr-viewfinder-box" id="qrViewfinderBox">
+          <video id="qrVideoElement" playsinline autoplay muted style="display: none;"></video>
+          <div class="qr-scanner-overlay-grid">
+            <div class="corner-bracket top-left"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="corner-bracket bottom-left"></div>
+            <div class="corner-bracket bottom-right"></div>
+            <div class="qr-laser-line"></div>
+          </div>
+          <div class="qr-viewfinder-placeholder" id="qrCameraPlaceholder">
+            <div class="qr-pulse-circle">
+              <i class="fa-solid fa-qrcode qr-cam-icon"></i>
+            </div>
+            <span class="qr-cam-text">Point camera at QR code on product package</span>
+            <button class="btn-start-camera" id="startCameraBtn" type="button">
+              <i class="fa-solid fa-camera"></i> Enable Camera
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Authenticity Test Batch Selector -->
+        <div class="qr-sample-batches-section">
+          <div class="qr-section-label">
+            <i class="fa-solid fa-flask-vial"></i> Test Farm Harvest Batches:
+          </div>
+          <div class="qr-sample-grid">
+            <button class="qr-sample-chip active" data-batch="ghee" type="button">
+              <i class="fa-solid fa-bottle-droplet"></i> A2 Cow Ghee
+            </button>
+            <button class="qr-sample-chip" data-batch="spinach" type="button">
+              <i class="fa-solid fa-leaf"></i> Baby Spinach
+            </button>
+            <button class="qr-sample-chip" data-batch="apple" type="button">
+              <i class="fa-solid fa-apple-whole"></i> Royal Apples
+            </button>
+          </div>
+        </div>
+
+        <!-- Authenticity Certificate Card -->
+        <div class="qr-authenticity-card" id="qrAuthenticityCard">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Extended Product Detail Modal -->
   <div class="modal-overlay" id="productDetailModalOverlay">
     <div class="modal-card product-detail-modal-card">
@@ -978,7 +1047,7 @@
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=7.1"></script>
+  <script src="app.js?v=7.2"></script>
 </body>
 
 </html>

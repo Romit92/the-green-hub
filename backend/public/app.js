@@ -2008,6 +2008,180 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // ==========================================================================
+  // QR AUTHENTICITY & PURITY SCANNER MODULE
+  // ==========================================================================
+  const searchQrScannerBtn = document.getElementById('searchQrScannerBtn');
+  const qrScannerModalOverlay = document.getElementById('qrScannerModalOverlay');
+  const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+  const startCameraBtn = document.getElementById('startCameraBtn');
+  const qrVideoElement = document.getElementById('qrVideoElement');
+  const qrCameraPlaceholder = document.getElementById('qrCameraPlaceholder');
+  const qrAuthenticityCard = document.getElementById('qrAuthenticityCard');
+
+  let activeCameraStream = null;
+  let activeBatchKey = 'ghee';
+
+  const AUTHENTICITY_BATCHES = {
+    ghee: {
+      name: 'Vedic Bilona A2 Gir Cow Ghee (500ml)',
+      batch: 'BATCH #GN-8921-A2',
+      purityScore: '99.9% Adulteration-Free',
+      farm: 'Siddhagiri Natural Vedic Sanctuary, Kolhapur',
+      gps: '16.6341° N, 74.2281° E',
+      harvestDate: 'Today, 04:30 AM (Bilona Churned)',
+      labCert: 'FSSAI Organic #OG-98114 • Zero Palm Oil',
+      coldChain: '4°C Certified Chilled Transit',
+      itemProductId: 'p_a2_cow_ghee'
+    },
+    spinach: {
+      name: 'Organic Hydroponic Baby Spinach (250g)',
+      batch: 'BATCH #SP-4412-HY',
+      purityScore: '100% Pesticide-Free (0.00 ppm)',
+      farm: 'Greenly Smart Hydro-Sanctuary, Doddaballapura',
+      gps: '13.2929° N, 77.5428° E',
+      harvestDate: 'Today, 05:15 AM (Soil-Less Harvest)',
+      labCert: 'NABL Accredited • Zero Nitrate Residue',
+      coldChain: 'Clean Room Packaged at 6°C',
+      itemProductId: 'p_organic_spinach'
+    },
+    apple: {
+      name: 'Kinnaur Royal Crisp Apples (4 pcs, ~550g)',
+      batch: 'BATCH #AP-1108-KN',
+      purityScore: '100% Wax-Free Tree Ripened',
+      farm: 'High-Altitude Kinnaur Valley Orchards, HP',
+      gps: '31.6510° N, 78.4754° E',
+      harvestDate: 'Yesterday, 08:00 AM (Tree-Ripened)',
+      labCert: 'Natural Brix 14.2° • FSSAI Certified Safe',
+      coldChain: 'Refrigerated Cold-Chain at 2°C',
+      itemProductId: 'p_fresh_apples'
+    }
+  };
+
+  function renderAuthenticityReport(batchKey) {
+    activeBatchKey = batchKey;
+    const data = AUTHENTICITY_BATCHES[batchKey] || AUTHENTICITY_BATCHES.ghee;
+    if (!qrAuthenticityCard) return;
+
+    qrAuthenticityCard.innerHTML = `
+      <div class="auth-card-top">
+        <div class="auth-product-title-group">
+          <h4>${data.name}</h4>
+          <span class="auth-batch-badge">${data.batch}</span>
+        </div>
+        <div class="auth-verified-pill">
+          <i class="fa-solid fa-circle-check"></i> 100% VERIFIED
+        </div>
+      </div>
+
+      <div class="auth-metrics-grid">
+        <div class="auth-metric-item">
+          <span class="auth-metric-label"><i class="fa-solid fa-seedling"></i> Farm Origin</span>
+          <span class="auth-metric-value">${data.farm}</span>
+        </div>
+        <div class="auth-metric-item">
+          <span class="auth-metric-label"><i class="fa-solid fa-clock"></i> Harvest & Packed</span>
+          <span class="auth-metric-value">${data.harvestDate}</span>
+        </div>
+        <div class="auth-metric-item">
+          <span class="auth-metric-label"><i class="fa-solid fa-microscope"></i> Lab Purity Score</span>
+          <span class="auth-metric-value" style="color: #34d399;">${data.purityScore}</span>
+        </div>
+        <div class="auth-metric-item">
+          <span class="auth-metric-label"><i class="fa-solid fa-snowflake"></i> Cold-Chain Integrity</span>
+          <span class="auth-metric-value">${data.coldChain}</span>
+        </div>
+      </div>
+
+      <div class="auth-action-box">
+        <button class="btn-auth-add-cart" id="btnAuthAddCart" type="button" data-product-id="${data.itemProductId}">
+          <i class="fa-solid fa-cart-plus"></i> Add Verified Fresh Pack to Basket
+        </button>
+      </div>
+    `;
+
+    const addBtn = qrAuthenticityCard.querySelector('#btnAuthAddCart');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const prod = (state.allProducts || []).find((p) => p.productId === data.itemProductId) ||
+                     FALLBACK_PRODUCTS_CATALOG.find((p) => p.productId === data.itemProductId);
+        if (prod) {
+          addToCart(prod);
+          showToast(`Added ${prod.name} to basket!`);
+          closeQrScannerModal();
+          openCartDrawer();
+        } else {
+          showToast(`Verified authentic batch: ${data.name}`);
+        }
+      });
+    }
+  }
+
+  function openQrScannerModal() {
+    if (!qrScannerModalOverlay) return;
+    qrScannerModalOverlay.style.display = 'flex';
+    requestAnimationFrame(() => {
+      qrScannerModalOverlay.classList.add('active');
+    });
+    document.body.classList.add('modal-open');
+    document.body.style.overflow = 'hidden';
+    renderAuthenticityReport(activeBatchKey);
+  }
+
+  function closeQrScannerModal() {
+    stopCameraStream();
+    if (qrScannerModalOverlay) {
+      qrScannerModalOverlay.classList.remove('active');
+      setTimeout(() => {
+        qrScannerModalOverlay.style.display = 'none';
+      }, 250);
+    }
+    const otherModalOpen = document.querySelector('.modal-overlay.active:not(#qrScannerModalOverlay)');
+    const cartOpen = cartDrawer && cartDrawer.classList.contains('active');
+    if (!otherModalOpen && !cartOpen) {
+      document.body.classList.remove('modal-open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  async function startCameraStream() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast('Camera not available on this browser. Testing in batch mode.');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' }
+      });
+      activeCameraStream = stream;
+      if (qrVideoElement) {
+        qrVideoElement.srcObject = stream;
+        qrVideoElement.style.display = 'block';
+        if (qrCameraPlaceholder) {
+          qrCameraPlaceholder.style.display = 'none';
+        }
+      }
+      showToast('Camera active! Align QR code to verify');
+    } catch (err) {
+      console.warn('Camera access denied or unavailable:', err);
+      showToast('Camera access denied. Please allow camera or test batches below.');
+    }
+  }
+
+  function stopCameraStream() {
+    if (activeCameraStream) {
+      activeCameraStream.getTracks().forEach((track) => track.stop());
+      activeCameraStream = null;
+    }
+    if (qrVideoElement) {
+      qrVideoElement.style.display = 'none';
+      qrVideoElement.srcObject = null;
+    }
+    if (qrCameraPlaceholder) {
+      qrCameraPlaceholder.style.display = 'flex';
+    }
+  }
+
   // 4. Setup Event Listeners
   function setupEventListeners() {
     // Diet Toggle Buttons (Pure Veg / Pure Non-Veg)
@@ -2026,6 +2200,35 @@ document.addEventListener('DOMContentLoaded', () => {
         loadProducts();
       });
     }
+
+    // QR Scanner Trigger & Modal Listeners
+    if (searchQrScannerBtn) {
+      searchQrScannerBtn.addEventListener('click', openQrScannerModal);
+    }
+
+    if (closeQrModalBtn) {
+      closeQrModalBtn.addEventListener('click', closeQrScannerModal);
+    }
+
+    if (startCameraBtn) {
+      startCameraBtn.addEventListener('click', startCameraStream);
+    }
+
+    if (qrScannerModalOverlay) {
+      qrScannerModalOverlay.addEventListener('click', (e) => {
+        if (e.target === qrScannerModalOverlay) {
+          closeQrScannerModal();
+        }
+      });
+    }
+
+    document.querySelectorAll('.qr-sample-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.qr-sample-chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderAuthenticityReport(chip.dataset.batch);
+      });
+    });
 
     // Extended Product Detail Modal Listeners
     if (closeProductDetailBtn) {
