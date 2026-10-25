@@ -571,7 +571,7 @@
 
   <!-- Header Bar -->
   <header class="cat-nav-header">
-    <a href="index.html" class="cat-back-btn" id="catBackHomeBtn" aria-label="Back to store">
+    <a href="index.html?nosplash=1" class="cat-back-btn" id="catBackHomeBtn" aria-label="Back to store">
       <i class="fa-solid fa-arrow-left"></i>
     </a>
 
@@ -653,7 +653,7 @@
 
   <!-- Mobile Bottom Navigation Dock -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation">
-    <a href="index.html" class="mobile-nav-item" id="navHome">
+    <a href="index.html?nosplash=1" class="mobile-nav-item" id="navHome">
       <i class="fa-solid fa-leaf"></i>
       <span>Home</span>
     </a>
@@ -661,18 +661,18 @@
       <i class="fa-solid fa-table-cells-large"></i>
       <span>Categories</span>
     </a>
-    <a href="index.html?open=orders" class="mobile-nav-item" id="navOrders">
+    <a href="index.html?open=orders&nosplash=1" class="mobile-nav-item" id="navOrders">
       <i class="fa-solid fa-receipt"></i>
       <span>Orders</span>
     </a>
-    <a href="index.html?open=cart" class="mobile-nav-item" id="navCart">
+    <a href="index.html?open=cart&nosplash=1" class="mobile-nav-item" id="navCart">
       <div class="mobile-nav-cart-wrapper">
         <i class="fa-solid fa-basket-shopping"></i>
         <span class="mobile-nav-badge" id="dockCartBadge">0</span>
       </div>
       <span>Cart</span>
     </a>
-    <a href="index.html?open=profile" class="mobile-nav-item" id="navProfile">
+    <a href="index.html?open=profile&nosplash=1" class="mobile-nav-item" id="navProfile">
       <i class="fa-solid fa-user"></i>
       <span>Profile</span>
     </a>
@@ -831,8 +831,28 @@
 
         try {
           const prodRes = await fetch('/api/products').then(r => r.json());
-          if (prodRes && prodRes.success && Array.isArray(prodRes.data) && prodRes.data.length) {
-            state.products = prodRes.data;
+          let prods = [];
+          if (prodRes && prodRes.success) {
+            if (Array.isArray(prodRes.data)) {
+              prods = prodRes.data;
+            } else if (prodRes.data && Array.isArray(prodRes.data.products)) {
+              prods = prodRes.data.products;
+            }
+          }
+          if (prods.length > 0) {
+            state.products = prods.map(p => ({
+              productId: p.productId || p._id,
+              name: p.name,
+              categoryId: p.categoryId,
+              subcategory: p.subcategory || '',
+              price: p.sellingPriceINR !== undefined ? p.sellingPriceINR : (p.price || 0),
+              originalPrice: p.mrpINR !== undefined ? p.mrpINR : (p.originalPrice || p.price),
+              discount: p.discountPercentage ? `${p.discountPercentage}% OFF` : (p.discount || ''),
+              unit: p.quantity || p.unit || 'Standard',
+              image: p.thumbnail || (p.images && p.images[0]) || p.image || 'images/apples.jpg',
+              isVeg: p.vegetarian !== undefined ? p.vegetarian : (p.isVeg !== undefined ? p.isVeg : true),
+              rating: p.rating || 4.8
+            }));
           }
         } catch (e) { }
 
@@ -1065,10 +1085,15 @@
         // Header Cart click -> go to cart on index
         if (catHeaderCartBtn) {
           catHeaderCartBtn.addEventListener('click', () => {
-            window.location.href = 'index.html?open=cart';
+            window.location.href = 'index.html?open=cart&nosplash=1';
           });
         }
       }
+
+      // Mark splash as seen so navigating to index never flashes splash
+      try {
+        sessionStorage.setItem('greenly_splash_seen', 'true');
+      } catch (e) { }
 
       // Initialize
       loadCart();

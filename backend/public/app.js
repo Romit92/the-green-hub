@@ -3144,20 +3144,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // Handle Opening Phase Splash Screen Transition
   const splashOverlay = document.getElementById('splashScreenOverlay');
   if (splashOverlay) {
-    const dismissSplash = () => {
-      if (!splashOverlay.classList.contains('splash-hidden')) {
-        splashOverlay.classList.add('splash-hidden');
-        setTimeout(() => {
-          if (splashOverlay.parentNode) splashOverlay.parentNode.removeChild(splashOverlay);
-        }, 700);
-      }
-    };
-
-    if (window.location.search.includes('nosplash')) {
+    const hasSeenSplash = sessionStorage.getItem('greenly_splash_seen');
+    if (hasSeenSplash || window.location.search.includes('nosplash')) {
       splashOverlay.style.display = 'none';
       if (splashOverlay.parentNode) splashOverlay.parentNode.removeChild(splashOverlay);
     } else {
-      setTimeout(dismissSplash, 2000);
+      sessionStorage.setItem('greenly_splash_seen', 'true');
+      const dismissSplash = () => {
+        if (!splashOverlay.classList.contains('splash-hidden')) {
+          splashOverlay.classList.add('splash-hidden');
+          setTimeout(() => {
+            if (splashOverlay.parentNode) splashOverlay.parentNode.removeChild(splashOverlay);
+          }, 400);
+        }
+      };
+      setTimeout(dismissSplash, 1200);
       splashOverlay.addEventListener('click', dismissSplash);
     }
   }
@@ -3166,11 +3167,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initApp().then(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('open') === 'orders') {
-      setTimeout(openOrdersModal, 300);
+      setTimeout(openOrdersModal, 100);
     } else if (params.get('open') === 'cart') {
-      setTimeout(openCartDrawer, 300);
+      setTimeout(openCartDrawer, 100);
     } else if (params.get('open') === 'profile') {
-      setTimeout(openProfileModal, 300);
+      setTimeout(openProfileModal, 100);
     } else if (params.get('open') === 'categories' || window.location.search.includes('opencat=1')) {
       window.location.href = 'categories.html';
     }

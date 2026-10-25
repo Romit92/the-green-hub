@@ -22,7 +22,15 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=9.0">
+  <link rel="stylesheet" href="styles.css?v=9.1">
+  <script>
+    if (sessionStorage.getItem('greenly_splash_seen') || window.location.search.includes('nosplash')) {
+      document.documentElement.classList.add('no-splash');
+    }
+  </script>
+  <style>
+    html.no-splash #splashScreenOverlay { display: none !important; }
+  </style>
 </head>
 
 <body>
