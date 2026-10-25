@@ -90,6 +90,11 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/addresses', addressRoutes);
 
+// Dedicated Categories dual-pane page route
+app.get(['/categories', '/category', '/departments'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'categories.html'));
+});
+
 // Preview routes for opening phase / splash mockup
 app.get(['/splash-preview', '/splash_preview'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'splash_preview.html'));

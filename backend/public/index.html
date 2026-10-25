@@ -22,7 +22,7 @@
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="styles.css?v=7.3">
+  <link rel="stylesheet" href="styles.css?v=8.2">
 </head>
 
 <body>
@@ -89,13 +89,18 @@
           <button class="clear-search-btn" id="clearSearchBtn" style="display: none;" type="button" title="Clear Search">
             <i class="fa-solid fa-xmark"></i>
           </button>
-          <button class="search-qr-btn" id="searchQrScannerBtn" type="button" title="Scan QR to verify product authenticity">
-            <i class="fa-solid fa-qrcode"></i>
-          </button>
+          <a href="categories.html" class="search-qr-btn" id="searchQrScannerBtn" title="Explore Categories">
+            <i class="fa-solid fa-table-cells-large"></i>
+          </a>
           <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown" style="display: none;"></div>
         </div>
 
         <div class="nav-actions">
+          <a href="categories.html" class="nav-action-btn" id="categoriesHeaderBtn" title="Browse Categories">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Categories</span>
+          </a>
+
           <button class="nav-action-btn" id="ordersHistoryBtn" type="button" title="My Orders">
             <i class="fa-solid fa-receipt"></i>
             <span>My Orders</span>
@@ -147,45 +152,40 @@
       </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="categories-section">
+    <!-- Popular / Fresh Essentials Header -->
+    <section class="products-showcase-section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Explore Categories</h2>
-          <p class="section-subtitle">Handpicked daily necessities</p>
+          <h2 class="section-title">Fresh Essentials for You</h2>
+          <p class="section-subtitle">Delivered in 15 minutes straight from farm &amp; source</p>
         </div>
-        <button class="view-all-btn" id="resetCategoryFilterBtn">
-          Show All Items <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </div>
-
-      <!-- Categories Pills Scrollbar -->
-      <div class="category-pills-bar" id="categoryPillsBar">
-        <!-- Rendered dynamically via JavaScript -->
       </div>
     </section>
 
     <!-- Filter & Sort Bar -->
     <section class="toolbar-section">
       <div class="toolbar-container">
-        <div class="toolbar-filters-group">
-          <!-- Diet Type Filter Pills -->
-          <div class="diet-filter-wrapper" id="dietFilterWrapper">
-            <button class="diet-filter-btn active" data-diet="all" type="button">All</button>
-            <button class="diet-filter-btn" data-diet="veg" type="button">Veg</button>
-            <button class="diet-filter-btn" data-diet="non-veg" type="button">Non-Veg</button>
+        <!-- Single Horizontal Row for Diet Filter & Sort Dropdown -->
+        <div class="toolbar-controls-row">
+          <div class="toolbar-filters-group">
+            <!-- Diet Type Filter Pills -->
+            <div class="diet-filter-wrapper" id="dietFilterWrapper">
+              <button class="diet-filter-btn active" data-diet="all" type="button">All</button>
+              <button class="diet-filter-btn" data-diet="veg" type="button">Veg</button>
+              <button class="diet-filter-btn" data-diet="non-veg" type="button">Non-Veg</button>
+            </div>
           </div>
-        </div>
 
-        <!-- Sort Select -->
-        <div class="sort-wrapper">
-          <select id="sortSelect">
-            <option value="default">Relevance & Featured</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="discount">Highest Discount</option>
-            <option value="rating">Top Rated</option>
-          </select>
+          <!-- Sort Select -->
+          <div class="sort-wrapper">
+            <select id="sortSelect">
+              <option value="default">Relevance &amp; Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
         </div>
 
         <!-- Subcategory Filter Pills (Dedicated Full-Width Strip) -->
@@ -1021,14 +1021,14 @@
 
   <!-- Mobile Bottom Navigation Bar (Phone & Tablet) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
-    <button class="mobile-nav-item active" id="mobileNavHomeBtn" type="button">
+    <a href="index.html" class="mobile-nav-item active" id="mobileNavHomeBtn">
       <i class="fa-solid fa-leaf"></i>
       <span>Home</span>
-    </button>
-    <button class="mobile-nav-item" id="mobileNavCategoriesBtn" type="button">
+    </a>
+    <a href="categories.html" class="mobile-nav-item" id="mobileNavCategoriesBtn">
       <i class="fa-solid fa-table-cells-large"></i>
       <span>Categories</span>
-    </button>
+    </a>
     <button class="mobile-nav-item" id="mobileNavOrdersBtn" type="button">
       <i class="fa-solid fa-receipt"></i>
       <span>Orders</span>
@@ -1047,7 +1047,7 @@
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=7.3"></script>
+  <script src="app.js?v=8.4"></script>
 </body>
 
 </html>

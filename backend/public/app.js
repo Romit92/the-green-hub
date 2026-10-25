@@ -503,7 +503,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const locationSelector = document.getElementById('locationSelector');
   const ordersHistoryBtn = document.getElementById('ordersHistoryBtn');
   const categoryPillsBar = document.getElementById('categoryPillsBar');
+  const homeCategoryGrid = document.getElementById('homeCategoryGrid');
   const subcatPillsBar = document.getElementById('subcatPillsBar');
+  const openCatDrawerBtn = document.getElementById('openCatDrawerBtn');
+  const categoryDrawerOverlay = document.getElementById('categoryDrawerOverlay');
+  const categoryBottomSheet = document.getElementById('categoryBottomSheet');
+  const closeCategoryDrawerBtn = document.getElementById('closeCategoryDrawerBtn');
+  const categorySheetBody = document.getElementById('categorySheetBody');
+  const categoryLeftRail = document.getElementById('categoryLeftRail');
+  const leftRailList = document.getElementById('leftRailList');
+  const leftRailCatBadge = document.getElementById('leftRailCatBadge');
   const productsGrid = document.getElementById('productsGrid');
   const emptyProductsState = document.getElementById('emptyProductsState');
   const searchInput = document.getElementById('searchInput');
@@ -1076,6 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof closeProfileModal === 'function') closeProfileModal(false);
     if (typeof closeCartDrawer === 'function') closeCartDrawer(false);
     if (typeof closeAddressModal === 'function') closeAddressModal();
+    if (typeof closeCategoryDrawer === 'function') closeCategoryDrawer(false);
     loadOrders();
     ordersModalOverlay.classList.add('active');
     document.body.classList.add('modal-open');
@@ -1111,40 +1121,240 @@ document.addEventListener('DOMContentLoaded', () => {
       ];
     }
     renderCategoriesPills();
+    renderHomeCategoryGrid();
   }
 
-  // Render Category Pills
-  function renderCategoriesPills() {
-    let html = `
-      <div class="cat-pill ${state.selectedCategoryId === 'all' ? 'active' : ''}" data-cat-id="all">
-        <i class="fa-solid fa-border-all"></i>
-        <span class="cat-name">All Items</span>
-      </div>
-    `;
+  // Bottom Sheet Drawer Open/Close Controls (Phone Interface)
+  function openCategoryDrawer() {
+    if (!categoryBottomSheet) return;
+    if (typeof closeProfileModal === 'function') closeProfileModal(false);
+    if (typeof closeCartDrawer === 'function') closeCartDrawer(false);
+    if (typeof closeOrdersModal === 'function') closeOrdersModal(false);
+    if (typeof closeAddressModal === 'function') closeAddressModal();
+    categoryBottomSheet.classList.add('open');
+    if (categoryDrawerOverlay) categoryDrawerOverlay.classList.add('open');
+    document.body.classList.add('modal-open');
+    if (typeof setActiveNavTab === 'function' && mobileNavCategoriesBtn) {
+      setActiveNavTab(mobileNavCategoriesBtn);
+    }
+  }
 
-    state.categories.forEach((cat) => {
-      const isActive = state.selectedCategoryId === cat.categoryId;
-      const imgSrc = cat.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
-      html += `
-        <div class="cat-pill ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
-          <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
-          <span class="cat-name">${cat.name}</span>
-        </div>
+  function closeCategoryDrawer(restoreHome = true) {
+    if (!categoryBottomSheet) return;
+    categoryBottomSheet.classList.remove('open');
+    if (categoryDrawerOverlay) categoryDrawerOverlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    if (restoreHome && typeof setActiveNavTab === 'function' && mobileNavHomeBtn) {
+      setActiveNavTab(mobileNavHomeBtn);
+    }
+  }
+
+  // Unified Category Selection Handler
+  function handleCategorySelect(catId, shouldScroll = true) {
+    state.selectedCategoryId = catId;
+    state.selectedSubcategory = 'all';
+    renderCategoriesPills();
+    renderSubcategoryPills();
+    applyFiltersAndRender();
+    if (shouldScroll) {
+      const target = document.getElementById('catalogDualLayout') || document.getElementById('productsGrid');
+      if (target) {
+        const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+      }
+    }
+  }
+
+  // Default Rich Visual Categories for Home Grid
+  const HOME_DEFAULT_CATEGORIES = [
+    { categoryId: 'cat_fruits_veg', name: 'Fruits & Veggies', image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80', itemCountText: '120+ Items' },
+    { categoryId: 'cat_dairy_breakfast', name: 'Dairy & Breakfast', image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80', itemCountText: '85+ Items' },
+    { categoryId: 'cat_grocery_grains', name: 'Grocery & Atta', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80', itemCountText: '240+ Items' },
+    { categoryId: 'cat_oils_ghee', name: 'Oils & Ghee', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80', itemCountText: '45+ Items' },
+    { categoryId: 'cat_snacks_munchies', name: 'Snacks & Munchies', image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=300&q=80', itemCountText: '160+ Items' },
+    { categoryId: 'cat_beverages', name: 'Beverages', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80', itemCountText: '70+ Items' },
+    { categoryId: 'cat_bakery_breads', name: 'Bakery & Breads', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80', itemCountText: '50+ Items' },
+    { categoryId: 'cat_household_care', name: 'Household & Care', image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80', itemCountText: '95+ Items' },
+    { categoryId: 'cat_meat_seafood', name: 'Meat & Seafood', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=300&q=80', itemCountText: '60+ Items' }
+  ];
+
+  // Render Visual Category Cards Grid on Home Page (Blinkit / Zepto Style)
+  function renderHomeCategoryGrid() {
+    if (!homeCategoryGrid) return;
+
+    const sourceCategories = (state.categories && state.categories.length > 0) 
+      ? state.categories 
+      : HOME_DEFAULT_CATEGORIES;
+
+    const categoriesToRender = sourceCategories.map(cat => {
+      const match = HOME_DEFAULT_CATEGORIES.find(d => d.categoryId === cat.categoryId);
+      return {
+        categoryId: cat.categoryId,
+        name: cat.name || (match ? match.name : 'Category'),
+        image: cat.image || (match ? match.image : 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80'),
+        itemCountText: cat.itemCountText || (match ? match.itemCountText : 'Explore')
+      };
+    });
+
+    let gridHtml = '';
+    categoriesToRender.forEach(cat => {
+      gridHtml += `
+        <a href="categories.html?cat=${encodeURIComponent(cat.categoryId)}" class="home-cat-card" data-cat-id="${cat.categoryId}" title="Browse ${cat.name}">
+          <div class="home-cat-thumb-box">
+            <img src="${cat.image}" alt="${cat.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80'">
+          </div>
+          <div class="home-cat-meta">
+            <span class="home-cat-title">${cat.name}</span>
+            <span class="home-cat-count-badge">${cat.itemCountText}</span>
+          </div>
+        </a>
       `;
     });
 
-    categoryPillsBar.innerHTML = html;
+    // 10th Card: All Departments
+    gridHtml += `
+      <a href="categories.html" class="home-cat-card home-cat-card-all" title="Explore all 9 departments">
+        <div class="home-cat-thumb-box">
+          <i class="fa-solid fa-table-cells-large home-cat-all-icon"></i>
+        </div>
+        <div class="home-cat-meta">
+          <span class="home-cat-title">All Departments</span>
+          <span class="home-cat-count-badge">See All 9+</span>
+        </div>
+      </a>
+    `;
 
-    // Attach Click Handlers
-    categoryPillsBar.querySelectorAll('.cat-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        state.selectedCategoryId = pill.dataset.catId;
-        state.selectedSubcategory = 'all';
-        renderCategoriesPills();
-        renderSubcategoryPills();
-        applyFiltersAndRender();
+    homeCategoryGrid.innerHTML = gridHtml;
+  }
+
+  // Render Category Views (Top Pills, Tablet Left Rail, & Mobile Bottom Sheet Drawer)
+  function renderCategoriesPills() {
+    const isAll = state.selectedCategoryId === 'all' || !state.selectedCategoryId;
+
+    // 1. Top Category Bar (Horizontal Scroll on Phone & Desktop)
+    if (categoryPillsBar) {
+      let pillsHtml = `
+        <div class="cat-pill ${isAll ? 'active' : ''}" data-cat-id="all">
+          <div class="cat-pill-icon"><i class="fa-solid fa-border-all"></i></div>
+          <span class="cat-name">All Items</span>
+        </div>
+      `;
+
+      state.categories.forEach((cat) => {
+        const isActive = state.selectedCategoryId === cat.categoryId;
+        const imgSrc = cat.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
+        pillsHtml += `
+          <div class="cat-pill ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
+            <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+            <div class="cat-pill-text">
+              <span class="cat-name">${cat.name}</span>
+              ${cat.itemCountText ? `<span class="cat-pill-badge">${cat.itemCountText}</span>` : ''}
+            </div>
+          </div>
+        `;
       });
-    });
+      categoryPillsBar.innerHTML = pillsHtml;
+
+      categoryPillsBar.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const catId = pill.dataset.catId;
+          if (catId === 'all') {
+            handleCategorySelect('all');
+          } else {
+            window.location.href = `categories.html?cat=${encodeURIComponent(catId)}`;
+          }
+        });
+      });
+    }
+
+    // 2. Tablet Left-Rail Navigation (Option 2 Pro)
+    if (leftRailList) {
+      if (leftRailCatBadge) {
+        leftRailCatBadge.textContent = state.categories.length;
+      }
+
+      let leftRailHtml = `
+        <div class="left-rail-item ${isAll ? 'active' : ''}" data-cat-id="all">
+          <div class="left-rail-thumb all-items-thumb">
+            <i class="fa-solid fa-border-all"></i>
+          </div>
+          <div class="left-rail-meta">
+            <span class="left-rail-title">All Products</span>
+            <span class="left-rail-count">Entire Catalog</span>
+          </div>
+          ${isAll ? '<div class="left-rail-active-glow"></div>' : ''}
+        </div>
+      `;
+
+      state.categories.forEach((cat) => {
+        const isActive = state.selectedCategoryId === cat.categoryId;
+        const imgSrc = cat.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
+        leftRailHtml += `
+          <div class="left-rail-item ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
+            <div class="left-rail-thumb">
+              <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+            </div>
+            <div class="left-rail-meta">
+              <span class="left-rail-title">${cat.name}</span>
+              <span class="left-rail-count">${cat.itemCountText || 'Available'}</span>
+            </div>
+            ${isActive ? '<div class="left-rail-active-glow"></div>' : ''}
+          </div>
+        `;
+      });
+
+      leftRailList.innerHTML = leftRailHtml;
+
+      leftRailList.querySelectorAll('.left-rail-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          handleCategorySelect(item.dataset.catId);
+        });
+      });
+    }
+
+    // 3. Phone Category Bottom Sheet Drawer (Option 2 Pro)
+    if (categorySheetBody) {
+      let sheetHtml = `
+        <div class="category-sheet-grid">
+          <div class="cat-sheet-card ${isAll ? 'active' : ''}" data-cat-id="all">
+            <div class="cat-sheet-icon-wrap">
+              <i class="fa-solid fa-border-all"></i>
+            </div>
+            <div class="cat-sheet-info">
+              <span class="cat-sheet-title">All Items</span>
+              <span class="cat-sheet-badge">Entire Catalog</span>
+            </div>
+            ${isAll ? '<i class="fa-solid fa-circle-check cat-sheet-check"></i>' : ''}
+          </div>
+      `;
+
+      state.categories.forEach((cat) => {
+        const isActive = state.selectedCategoryId === cat.categoryId;
+        const imgSrc = cat.image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
+        sheetHtml += `
+          <div class="cat-sheet-card ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
+            <div class="cat-sheet-img-wrap">
+              <img src="${imgSrc}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+            </div>
+            <div class="cat-sheet-info">
+              <span class="cat-sheet-title">${cat.name}</span>
+              <span class="cat-sheet-badge">${cat.itemCountText || 'Available'}</span>
+            </div>
+            ${isActive ? '<i class="fa-solid fa-circle-check cat-sheet-check"></i>' : ''}
+          </div>
+        `;
+      });
+
+      sheetHtml += `</div>`;
+      categorySheetBody.innerHTML = sheetHtml;
+
+      categorySheetBody.querySelectorAll('.cat-sheet-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          handleCategorySelect(card.dataset.catId);
+          closeCategoryDrawer(false);
+        });
+      });
+    }
   }
 
   // Render Subcategory Chips
@@ -2344,10 +2554,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openCartDrawer() {
-      // 1. Auto-close profile, orders, and address modals so they never overlap
+      // 1. Auto-close profile, orders, address, and category drawers so they never overlap
       closeProfileModal(false);
       closeOrdersModal(false);
       closeAddressModal();
+      closeCategoryDrawer(false);
 
       // 2. Open cart drawer
       if (cartOverlay) cartOverlay.classList.add('active');
@@ -2416,10 +2627,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openProfileModal() {
-      // 1. Auto-close cart, orders, and address drawers/modals first
+      // 1. Auto-close cart, orders, address, and category drawers/modals first
       closeCartDrawer(false);
       closeOrdersModal(false);
       closeAddressModal();
+      closeCategoryDrawer(false);
 
       // 2. Sync profile details
       syncProfileDisplay();
@@ -2575,18 +2787,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // 2. Categories Button
+    // 2. Categories Button (Navigates to Dedicated Categories Dual-Pane Page)
     if (mobileNavCategoriesBtn) {
-      mobileNavCategoriesBtn.addEventListener('click', () => {
-        closeProfileModal(false);
-        closeCartDrawer(false);
-        closeOrdersModal(false);
-        closeAddressModal();
-        setActiveNavTab(mobileNavCategoriesBtn);
-        const catSection = document.querySelector('.categories-section');
-        if (catSection) {
-          catSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+      mobileNavCategoriesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'categories.html';
+      });
+    }
+
+    if (openCatDrawerBtn) {
+      openCatDrawerBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'categories.html';
       });
     }
 
@@ -2941,10 +3153,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    setTimeout(dismissSplash, 2000);
-    splashOverlay.addEventListener('click', dismissSplash);
+    if (window.location.search.includes('nosplash')) {
+      splashOverlay.style.display = 'none';
+      if (splashOverlay.parentNode) splashOverlay.parentNode.removeChild(splashOverlay);
+    } else {
+      setTimeout(dismissSplash, 2000);
+      splashOverlay.addEventListener('click', dismissSplash);
+    }
   }
 
   // Kickstart App
-  initApp();
+  initApp().then(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') === 'orders') {
+      setTimeout(openOrdersModal, 300);
+    } else if (params.get('open') === 'cart') {
+      setTimeout(openCartDrawer, 300);
+    } else if (params.get('open') === 'profile') {
+      setTimeout(openProfileModal, 300);
+    } else if (params.get('open') === 'categories' || window.location.search.includes('opencat=1')) {
+      window.location.href = 'categories.html';
+    }
+  });
 });

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Upgrade Options - Phone &amp; Tablet Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #050e08;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 30px 24px;
+      min-height: 100vh;
+    }
+    .header-banner {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 36px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .main-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+
+    /* Comparison Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .option-card {
+      background: rgba(13, 31, 21, 0.7);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 24px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .option-card.recommended {
+      border-color: rgba(52, 211, 153, 0.7);
+      box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+    .rec-ribbon {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #06180e;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+    .opt-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #10b981;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .opt-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .opt-desc {
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.4;
+      margin-bottom: 18px;
+      min-height: 38px;
+    }
+
+    /* Device Preview Container inside Card */
+    .preview-box {
+      background: #08150d;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .device-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* OPTION 1: Visual Story Tiles */
+    .opt1-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .opt1-tile {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 8px 4px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .opt1-tile.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .opt1-img-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .opt1-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .opt1-name {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.15;
+      max-width: 65px;
+      white-space: normal;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .opt1-sub {
+      font-size: 9px;
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    /* OPTION 2: Pro Left-Rail Navigation */
+    .opt2-container {
+      display: flex;
+      gap: 10px;
+      height: 200px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .opt2-rail {
+      width: 72px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: hidden;
+    }
+    .opt2-rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 4px;
+      border-radius: 10px;
+      gap: 3px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .opt2-rail-item.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      border-left: 3px solid #10b981;
+    }
+    .opt2-rail-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .opt2-rail-label {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.1;
+      max-width: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .opt2-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt2-chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: hidden;
+    }
+    .opt2-chip {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .opt2-chip.active {
+      background: #10b981;
+      color: #06180e;
+      font-weight: 700;
+    }
+    .opt2-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      flex: 1;
+    }
+    .opt2-mini-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .opt2-mini-card img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .opt2-mini-card-text {
+      font-size: 9px;
+      line-height: 1.2;
+    }
+
+    /* OPTION 3: Glowing Story Avatars */
+    .opt3-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .opt3-ribbon {
+      display: flex;
+      gap: 10px;
+      overflow-x: hidden;
+      padding-bottom: 2px;
+    }
+    .opt3-avatar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .opt3-ring {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+    .opt3-avatar-item.active .opt3-ring {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #059669 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+      transform: scale(1.05);
+    }
+    .opt3-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #08150d;
+    }
+    .opt3-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #d1d5db;
+      text-align: center;
+      max-width: 56px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .opt3-avatar-item.active .opt3-label {
+      color: #34d399;
+      font-weight: 700;
+    }
+    .opt3-subcat-strip {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: hidden;
+    }
+    .opt3-subchip {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+    }
+    .opt3-subchip.active {
+      background: #10b981;
+      color: #06180e;
+      font-weight: 700;
+    }
+
+    /* Benefits List */
+    .benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .benefit-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .benefit-list i {
+      color: #10b981;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <div class="badge-pill"><i class="fa-solid fa-sparkles"></i> UI/UX Architecture Upgrade</div>
+    <h1 class="main-title">Category Navigation Upgrade Options</h1>
+    <p class="subtitle">Curated modern paradigms optimized specifically for phone and tablet touchscreen experiences.</p>
+  </div>
+
+  <div class="showcase-grid">
+
+    <!-- OPTION 1 -->
+    <div class="option-card recommended">
+      <div class="rec-ribbon"><i class="fa-solid fa-star"></i> Recommended</div>
+      <div class="opt-tag">Option 1 • Fast Commerce</div>
+      <h2 class="opt-title">Visual Squircle Tiles (2-Row Grid)</h2>
+      <p class="opt-desc">Blinkit / Zepto style. 8 categories visible instantly without horizontal scrolling on mobile.</p>
+
+      <div class="preview-box">
+        <div class="device-label"><i class="fa-solid fa-mobile-screen"></i> Phone 2-Row Snap Grid Preview</div>
+        <div class="opt1-grid">
+          <!-- Row 1 -->
+          <div class="opt1-tile active">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=200&q=80" alt="Veggies">
+            </div>
+            <span class="opt1-name">Vegetables &amp; Fruits</span>
+            <span class="opt1-sub">120+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=200&q=80" alt="Dairy">
+            </div>
+            <span class="opt1-name">Dairy &amp; Breakfast</span>
+            <span class="opt1-sub">85+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=200&q=80" alt="Atta">
+            </div>
+            <span class="opt1-name">Grocery &amp; Atta</span>
+            <span class="opt1-sub">240+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=200&q=80" alt="Oils">
+            </div>
+            <span class="opt1-name">Cooking Oils &amp; Ghee</span>
+            <span class="opt1-sub">45+ Items</span>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=200&q=80" alt="Snacks">
+            </div>
+            <span class="opt1-name">Snacks &amp; Munchies</span>
+            <span class="opt1-sub">160+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" alt="Beverages">
+            </div>
+            <span class="opt1-name">Cold Drinks &amp; Juices</span>
+            <span class="opt1-sub">70+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80" alt="Bakery">
+            </div>
+            <span class="opt1-name">Fresh Bakery Loaves</span>
+            <span class="opt1-sub">50+ Items</span>
+          </div>
+
+          <div class="opt1-tile">
+            <div class="opt1-img-box">
+              <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=200&q=80" alt="Meats">
+            </div>
+            <span class="opt1-name">Fresh Poultry &amp; Meat</span>
+            <span class="opt1-sub">60+ Items</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="benefit-list">
+        <li><i class="fa-solid fa-check"></i> 8 categories visible at a glance on mobile</li>
+        <li><i class="fa-solid fa-check"></i> High-resolution visual imagery with item count</li>
+        <li><i class="fa-solid fa-check"></i> Automatically expands to 6-8 columns on tablet</li>
+      </ul>
+    </div>
+
+    <!-- OPTION 2 -->
+    <div class="option-card">
+      <div class="opt-tag">Option 2 • Tablet Pro</div>
+      <h2 class="opt-title">Left-Rail Dual-Pane Navigation</h2>
+      <p class="opt-desc">Swiggy Instamart style. Dedicated sticky category sidebar with instant subcategory filtering.</p>
+
+      <div class="preview-box">
+        <div class="device-label"><i class="fa-solid fa-tablet-screen-button"></i> Tablet / Large Phone Dual-Pane</div>
+        <div class="opt2-container">
+          <!-- Sidebar -->
+          <div class="opt2-rail">
+            <div class="opt2-rail-item active">
+              <img class="opt2-rail-icon" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=100&q=80" alt="Veggies">
+              <span class="opt2-rail-label">Produce</span>
+            </div>
+            <div class="opt2-rail-item">
+              <img class="opt2-rail-icon" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=100&q=80" alt="Dairy">
+              <span class="opt2-rail-label">Dairy</span>
+            </div>
+            <div class="opt2-rail-item">
+              <img class="opt2-rail-icon" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=100&q=80" alt="Atta">
+              <span class="opt2-rail-label">Atta &amp; Dal</span>
+            </div>
+            <div class="opt2-rail-item">
+              <img class="opt2-rail-icon" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=100&q=80" alt="Oils">
+              <span class="opt2-rail-label">Oils</span>
+            </div>
+          </div>
+
+          <!-- Content Right -->
+          <div class="opt2-content">
+            <div class="opt2-chips">
+              <span class="opt2-chip active">All Veggies</span>
+              <span class="opt2-chip">Greens &amp; Herbs</span>
+              <span class="opt2-chip">Organic</span>
+            </div>
+            <div class="opt2-mini-grid">
+              <div class="opt2-mini-card">
+                <img src="images/apples.jpg" alt="Apples" onerror="this.src='https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100'">
+                <div class="opt2-mini-card-text">
+                  <strong>Shimla Apples</strong><br>
+                  <span style="color:#10b981;font-weight:700">₹119</span>
+                </div>
+              </div>
+              <div class="opt2-mini-card">
+                <img src="images/tomatoes.jpg" alt="Tomatoes" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'">
+                <div class="opt2-mini-card-text">
+                  <strong>Tomatoes</strong><br>
+                  <span style="color:#10b981;font-weight:700">₹32</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="benefit-list">
+        <li><i class="fa-solid fa-check"></i> Native iPad / Tablet dual-pane POS layout</li>
+        <li><i class="fa-solid fa-check"></i> Zero page switching; instant category switching</li>
+        <li><i class="fa-solid fa-check"></i> Subcategories always anchored above catalog</li>
+      </ul>
+    </div>
+
+    <!-- OPTION 3 -->
+    <div class="option-card">
+      <div class="opt-tag">Option 3 • Luxury Boutique</div>
+      <h2 class="opt-title">Luminous Story Avatar Ribbon</h2>
+      <p class="opt-desc">Instagram-style glowing avatar rings with automatic accordion subcategory expansion.</p>
+
+      <div class="preview-box">
+        <div class="device-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Phone &amp; Tablet Story Ribbon</div>
+        <div class="opt3-container">
+          <div class="opt3-ribbon">
+            <div class="opt3-avatar-item active">
+              <div class="opt3-ring">
+                <img class="opt3-img" src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=150&q=80" alt="Veggies">
+              </div>
+              <span class="opt3-label">Produce</span>
+            </div>
+
+            <div class="opt3-avatar-item">
+              <div class="opt3-ring">
+                <img class="opt3-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=150&q=80" alt="Dairy">
+              </div>
+              <span class="opt3-label">Dairy</span>
+            </div>
+
+            <div class="opt3-avatar-item">
+              <div class="opt3-ring">
+                <img class="opt3-img" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=150&q=80" alt="Grains">
+              </div>
+              <span class="opt3-label">Atta &amp; Dal</span>
+            </div>
+
+            <div class="opt3-avatar-item">
+              <div class="opt3-ring">
+                <img class="opt3-img" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=150&q=80" alt="Oils">
+              </div>
+              <span class="opt3-label">Oils</span>
+            </div>
+
+            <div class="opt3-avatar-item">
+              <div class="opt3-ring">
+                <img class="opt3-img" src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=150&q=80" alt="Snacks">
+              </div>
+              <span class="opt3-label">Snacks</span>
+            </div>
+          </div>
+
+          <!-- Expanding Subcategory Strip -->
+          <div class="opt3-subcat-strip">
+            <span class="opt3-subchip active">All Fresh</span>
+            <span class="opt3-subchip">Seasonal Fruits</span>
+            <span class="opt3-subchip">Hydroponic</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="benefit-list">
+        <li><i class="fa-solid fa-check"></i> Organic boutique aesthetics with radiant neon halo</li>
+        <li><i class="fa-solid fa-check"></i> Subcategories smoothly reveal on tap</li>
+        <li><i class="fa-solid fa-check"></i> Compact vertical height preserves screen real estate</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>

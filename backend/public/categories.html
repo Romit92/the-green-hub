@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Greenly - All Categories &amp; Departments</title>
+  <meta name="description"
+    content="Explore all grocery departments, fresh produce, dairy, grains, bakery, and kitchen essentials in a fast dual-pane browser.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=8.5">
+
+  <style>
+    /* Dedicated Categories Page Layout */
+    body.categories-page {
+      background: #050e08;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Header for Categories Page */
+    .cat-nav-header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 17, 11, 0.92);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 62px;
+      box-sizing: border-box;
+    }
+
+    .cat-back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .cat-back-btn:hover {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .cat-header-info {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .cat-header-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .cat-header-sub {
+      font-size: 10.5px;
+      color: #34d399;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-header-search-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .cat-header-search-wrap i {
+      position: absolute;
+      left: 14px;
+      color: #9ca3af;
+      font-size: 13.5px;
+      pointer-events: none;
+    }
+
+    .cat-header-search-wrap input {
+      width: 100%;
+      height: 40px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 9999px;
+      padding: 0 16px 0 38px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .cat-header-search-wrap input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .cat-header-cart {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.12) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .cat-header-cart:hover {
+      background: rgba(16, 185, 129, 0.3);
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .cat-header-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #10b981;
+      color: #06180e;
+      font-size: 10.5px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Dual-Pane Core Container */
+    .cat-dual-viewport {
+      display: flex;
+      height: calc(100vh - 62px);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    /* Left Sidebar Rail */
+    .cat-rail-sidebar {
+      width: 95px;
+      flex-shrink: 0;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #08170f;
+      border-right: 1px solid rgba(52, 211, 153, 0.2);
+      padding: 10px 4px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-sizing: border-box;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .cat-rail-sidebar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 4px 6px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      background: transparent;
+      border: 1px solid transparent;
+      user-select: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rail-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(52, 211, 153, 0.2);
+    }
+
+    .rail-item.active {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.14) 100%);
+      border-color: rgba(52, 211, 153, 0.6);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    .rail-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3.5px;
+      background: #10b981;
+      border-radius: 0 4px 4px 0;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .rail-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .rail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rail-thumb.all-thumb {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #34d399;
+      font-size: 16px;
+    }
+
+    .rail-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #d1d5db;
+      line-height: 1.2;
+      max-width: 82px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rail-item.active .rail-title {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .rail-count-badge {
+      display: none;
+    }
+
+    /* Right Main Content Pane */
+    .cat-main-pane {
+      flex: 1;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 12px 100px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Department Strip (Title + Single-Row Toolbar) */
+    .dept-top-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(13, 31, 21, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .dept-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dept-name-group h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .dept-count-tag {
+      font-size: 11px;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    /* Toolbar Single Line */
+    .dept-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    /* Subcategory Chips Carousel */
+    .subcat-chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .subcat-chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subcat-chip {
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d1d5db;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .subcat-chip:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #ffffff;
+    }
+
+    .subcat-chip.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.2) 100%);
+      border-color: #10b981;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Products Grid inside Categories Page */
+    .dept-products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    /* Empty state */
+    .dept-empty-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+      text-align: center;
+      gap: 10px;
+      color: #9ca3af;
+    }
+
+    .dept-empty-view i {
+      font-size: 38px;
+      color: #34d399;
+      opacity: 0.6;
+    }
+
+    .dept-empty-view h3 {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .dept-empty-view p {
+      font-size: 12px;
+      max-width: 280px;
+      margin: 0;
+    }
+
+    /* =========================================================================
+       TABLET STYLES (769px to 1024px)
+       ========================================================================= */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .cat-nav-header {
+        height: 68px;
+        padding: 10px 24px;
+        gap: 18px;
+      }
+
+      .cat-header-title {
+        font-size: 20px;
+      }
+
+      .cat-dual-viewport {
+        height: calc(100vh - 68px);
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+
+      .cat-rail-sidebar {
+        width: 220px;
+        border-right: none;
+        border-radius: 20px;
+        background: rgba(10, 24, 16, 0.85);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        margin: 12px 14px 100px 0;
+        height: calc(100% - 112px);
+        padding: 12px 8px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+
+      .rail-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        text-align: left;
+      }
+
+      .rail-title {
+        font-size: 12.5px;
+        max-width: none;
+        -webkit-line-clamp: 1;
+      }
+
+      .rail-count-badge {
+        display: block;
+        font-size: 10px;
+        color: #9ca3af;
+        font-weight: 600;
+      }
+
+      .rail-item.active .rail-count-badge {
+        color: #34d399;
+      }
+
+      .cat-main-pane {
+        padding: 12px 0 100px;
+      }
+
+      .dept-products-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px;
+      }
+    }
+
+    /* =========================================================================
+       DESKTOP STYLES (min-width: 1025px)
+       ========================================================================= */
+    @media (min-width: 1025px) {
+      .cat-nav-header {
+        height: 72px;
+        padding: 12px 40px;
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+
+      .cat-dual-viewport {
+        height: calc(100vh - 72px);
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 40px;
+        box-sizing: border-box;
+      }
+
+      .cat-rail-sidebar {
+        width: 240px;
+        border-right: none;
+        border-radius: 22px;
+        background: rgba(10, 24, 16, 0.85);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+        margin: 16px 20px 40px 0;
+        height: calc(100% - 56px);
+        padding: 14px 10px;
+      }
+
+      .rail-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        text-align: left;
+      }
+
+      .rail-title {
+        font-size: 13px;
+        max-width: none;
+        -webkit-line-clamp: 1;
+      }
+
+      .rail-count-badge {
+        display: block;
+        font-size: 10.5px;
+        color: #9ca3af;
+      }
+
+      .rail-item.active .rail-count-badge {
+        color: #34d399;
+      }
+
+      .cat-main-pane {
+        padding: 16px 0 40px;
+      }
+
+      .dept-products-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body class="categories-page">
+
+  <!-- Header Bar -->
+  <header class="cat-nav-header">
+    <a href="index.html" class="cat-back-btn" id="catBackHomeBtn" aria-label="Back to store">
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="cat-header-info">
+      <span class="cat-header-title">Categories</span>
+      <span class="cat-header-sub" id="catHeaderCount">9 Departments</span>
+    </div>
+
+    <div class="cat-header-search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="catSearchInput" placeholder="Search in this department..." autocomplete="off">
+    </div>
+
+    <button class="cat-header-cart" id="catHeaderCartBtn" type="button" aria-label="View basket">
+      <i class="fa-solid fa-basket-shopping"></i>
+      <span class="cat-header-badge" id="catHeaderBadge">0</span>
+    </button>
+  </header>
+
+  <!-- Dual-Pane Viewport -->
+  <div class="cat-dual-viewport">
+
+    <!-- Left Rail: Category Sidebar -->
+    <aside class="cat-rail-sidebar" id="catRailSidebar" aria-label="Departments">
+      <!-- Populated via JavaScript -->
+    </aside>
+
+    <!-- Right Pane: Department Catalog -->
+    <main class="cat-main-pane" id="catMainPane">
+
+      <!-- Department Top Bar -->
+      <div class="dept-top-bar">
+        <div class="dept-top-row">
+          <div class="dept-name-group">
+            <h1 id="deptActiveName">Fruits &amp; Vegetables</h1>
+            <span class="dept-count-tag" id="deptActiveCount">120+ Items available</span>
+          </div>
+        </div>
+
+        <!-- Toolbar Single Row (Diet capsule toggle + Sort dropdown) -->
+        <div class="dept-controls-row">
+          <div class="diet-filter-wrapper" id="deptDietFilterWrapper">
+            <button class="diet-filter-btn active" data-diet="all" type="button">All</button>
+            <button class="diet-filter-btn" data-diet="veg" type="button">Veg</button>
+            <button class="diet-filter-btn" data-diet="non-veg" type="button">Non-Veg</button>
+          </div>
+
+          <div class="sort-wrapper">
+            <select id="deptSortSelect">
+              <option value="default">Relevance &amp; Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subcategory Horizontal Carousel -->
+      <div class="subcat-chips-scroll" id="deptSubcatStrip" style="display: none;">
+        <!-- Subcategory pills -->
+      </div>
+
+      <!-- Products Grid -->
+      <div class="dept-products-grid" id="deptProductsGrid">
+        <!-- Rendered via JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="dept-empty-view" id="deptEmptyView" style="display: none;">
+        <i class="fa-solid fa-basket-shopping-slash"></i>
+        <h3>No matching products in this department</h3>
+        <p>Try resetting the diet filter or searching with different keywords.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation">
+    <a href="index.html" class="mobile-nav-item" id="navHome">
+      <i class="fa-solid fa-leaf"></i>
+      <span>Home</span>
+    </a>
+    <a href="categories.html" class="mobile-nav-item active" id="navCategories">
+      <i class="fa-solid fa-table-cells-large"></i>
+      <span>Categories</span>
+    </a>
+    <a href="index.html?open=orders" class="mobile-nav-item" id="navOrders">
+      <i class="fa-solid fa-receipt"></i>
+      <span>Orders</span>
+    </a>
+    <a href="index.html?open=cart" class="mobile-nav-item" id="navCart">
+      <div class="mobile-nav-cart-wrapper">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="mobile-nav-badge" id="dockCartBadge">0</span>
+      </div>
+      <span>Cart</span>
+    </a>
+    <a href="index.html?open=profile" class="mobile-nav-item" id="navProfile">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    (function () {
+      // Fallback Data if API is syncing
+      const FALLBACK_CATEGORIES = [
+        { categoryId: 'all', name: 'All Products', icon: 'fa-border-all', itemCountText: 'Entire Catalog' },
+        { categoryId: 'cat_fruits_veg', name: 'Fruits & Veggies', image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=80', itemCountText: '120+ Items', subcategories: ['Fresh Vegetables', 'Seasonal Fruits', 'Leafy Greens & Herbs', 'Exotic & Organic', 'Hydroponic Produce'] },
+        { categoryId: 'cat_dairy_breakfast', name: 'Dairy & Breakfast', image: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=300&q=80', itemCountText: '85+ Items', subcategories: ['Milk & Cream', 'Artisanal Paneer & Tofu', 'Curd & Yogurt', 'Butter & Cheese', 'Oats & Cereals'] },
+        { categoryId: 'cat_grocery_grains', name: 'Grocery & Atta', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80', itemCountText: '240+ Items', subcategories: ['Atta & Flours', 'Basmati & Rice', 'Organic Dals & Pulses', 'Whole Spices'] },
+        { categoryId: 'cat_oils_ghee', name: 'Oils & Ghee', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80', itemCountText: '45+ Items', subcategories: ['A2 Cow Ghee', 'Cold-Pressed Mustard', 'Wood-Pressed Groundnut', 'Virgin Coconut'] },
+        { categoryId: 'cat_snacks_munchies', name: 'Snacks & Munchies', image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=300&q=80', itemCountText: '160+ Items', subcategories: ['Dry Fruits & Nuts', 'Roasted Seeds', 'Vacuum Crisps', 'Healthy Makhana'] },
+        { categoryId: 'cat_beverages', name: 'Beverages', image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80', itemCountText: '70+ Items', subcategories: ['Single-Estate Teas', 'Filter Coffee Roasts', 'Cold-Pressed Juices', 'Coconut Water'] },
+        { categoryId: 'cat_bakery_breads', name: 'Bakery & Breads', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80', itemCountText: '50+ Items', subcategories: ['Artisanal Sourdough', 'Whole Wheat Loaves', 'Fresh Ladi Pav', 'Gluten-Free Cookies'] },
+        { categoryId: 'cat_household_care', name: 'Household & Care', image: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=300&q=80', itemCountText: '95+ Items', subcategories: ['Dishwash Eco', 'Laundry Liquids', 'Floor Surface', 'Herbal Soaps'] },
+        { categoryId: 'cat_meat_seafood', name: 'Meat & Seafood', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=300&q=80', itemCountText: '60+ Items', subcategories: ['Fresh Chicken', 'Organic Farm Eggs', 'Wild Salmon Fish', 'Tender Cuts'] }
+      ];
+
+      const FALLBACK_PRODUCTS = [
+        { productId: 'p_shimla_apple', name: 'Fresh Shimla Royal Apples', categoryId: 'cat_fruits_veg', subcategory: 'Seasonal Fruits', price: 119, originalPrice: 140, discount: '15% OFF', unit: '500 g', image: 'images/apples.jpg', isVeg: true, rating: 4.8 },
+        { productId: 'p_hybrid_tomato', name: 'Country Red Hybrid Tomatoes', categoryId: 'cat_fruits_veg', subcategory: 'Fresh Vegetables', price: 32, originalPrice: 40, discount: '20% OFF', unit: '1 kg', image: 'images/tomatoes.jpg', isVeg: true, rating: 4.7 },
+        { productId: 'p_spinach_palak', name: 'Hydroponic Tender Baby Spinach (Palak)', categoryId: 'cat_fruits_veg', subcategory: 'Leafy Greens & Herbs', price: 36, originalPrice: 45, discount: '20% OFF', unit: '250 g', image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_a2_milk_bottle', name: 'Farm-Fresh Whole A2 Cow Milk', categoryId: 'cat_dairy_breakfast', subcategory: 'Milk & Cream', price: 74, originalPrice: 85, discount: '13% OFF', unit: '1 Litre Glass Bottle', image: 'images/milk.jpg', isVeg: true, rating: 4.9 },
+        { productId: 'p_artisanal_paneer', name: 'Artisanal Fresh Malai Paneer', categoryId: 'cat_dairy_breakfast', subcategory: 'Artisanal Paneer & Tofu', price: 109, originalPrice: 130, discount: '16% OFF', unit: '200 g', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_greek_yogurt_berry', name: 'Organic Greek Yogurt with Wild Berries', categoryId: 'cat_dairy_breakfast', subcategory: 'Curd & Yogurt', price: 89, originalPrice: 110, discount: '20% OFF', unit: '150 g', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_stoneground_chakki_atta', name: 'Stone-Ground Sharbati Whole Wheat Atta', categoryId: 'cat_grocery_grains', subcategory: 'Atta & Flours', price: 285, originalPrice: 320, discount: '11% OFF', unit: '5 kg Eco Bag', image: 'images/flour.jpg', isVeg: true, rating: 4.9 },
+        { productId: 'p_daawat_basmati_rice', name: 'Aged Himalayan Traditional Basmati Rice', categoryId: 'cat_grocery_grains', subcategory: 'Basmati & Rice', price: 175, originalPrice: 210, discount: '17% OFF', unit: '1 kg', image: 'images/rice.jpg', isVeg: true, rating: 4.8 },
+        { productId: 'p_organic_toor_dal', name: 'Organic Unpolished Arhar/Toor Dal', categoryId: 'cat_grocery_grains', subcategory: 'Organic Dals & Pulses', price: 135, originalPrice: 160, discount: '15% OFF', unit: '1 kg', image: 'https://images.unsplash.com/photo-1585994192701-f1a505c817ea?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.7 },
+        { productId: 'p_a2_bilona_ghee', name: 'A2 Gir Cow Vedic Bilona Cultured Ghee', categoryId: 'cat_oils_ghee', subcategory: 'A2 Cow Ghee', price: 940, originalPrice: 1100, discount: '15% OFF', unit: '500 ml Glass Jar', image: 'images/ghee.jpg', isVeg: true, rating: 5.0 },
+        { productId: 'p_coldpressed_mustard', name: 'Kachi Ghani Cold-Pressed Mustard Oil', categoryId: 'cat_oils_ghee', subcategory: 'Cold-Pressed Mustard', price: 185, originalPrice: 220, discount: '16% OFF', unit: '1 Litre Tin', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_jumbo_california_almonds', name: 'Premium Roasted Jumbo California Almonds', categoryId: 'cat_snacks_munchies', subcategory: 'Dry Fruits & Nuts', price: 299, originalPrice: 360, discount: '17% OFF', unit: '250 g Pouch', image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_peri_peri_makhana', name: 'Roasted Foxnuts / Makhana (Peri Peri)', categoryId: 'cat_snacks_munchies', subcategory: 'Healthy Makhana', price: 99, originalPrice: 130, discount: '24% OFF', unit: '80 g', image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.6 },
+        { productId: 'p_darjeeling_first_flush', name: 'Single-Estate Darjeeling First Flush Tea', categoryId: 'cat_beverages', subcategory: 'Single-Estate Teas', price: 340, originalPrice: 420, discount: '19% OFF', unit: '100 g Tin', image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_fresh_chicken_breast', name: 'Fresh Antibiotic-Free Chicken Breast', categoryId: 'cat_meat_seafood', subcategory: 'Fresh Chicken', price: 219, originalPrice: 260, discount: '15% OFF', unit: '500 g', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80', isVeg: false, rating: 4.8 },
+        { productId: 'p_organic_brown_eggs', name: 'Farm-Fresh Free Range Organic Brown Eggs', categoryId: 'cat_meat_seafood', subcategory: 'Organic Farm Eggs', price: 95, originalPrice: 110, discount: '14% OFF', unit: 'Pack of 6', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80', isVeg: false, rating: 4.9 }
+      ];
+
+      // State Management
+      const state = {
+        categories: [...FALLBACK_CATEGORIES],
+        products: [...FALLBACK_PRODUCTS],
+        selectedCategoryId: 'cat_fruits_veg',
+        selectedSubcategory: 'all',
+        dietFilter: 'all',
+        sort: 'default',
+        searchQuery: '',
+        cart: { items: [] }
+      };
+
+      // Read URL Query params (e.g. ?cat=cat_dairy_breakfast)
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCat = urlParams.get('cat');
+      if (paramCat) {
+        state.selectedCategoryId = paramCat;
+      }
+
+      // DOM Elements
+      const catRailSidebar = document.getElementById('catRailSidebar');
+      const deptActiveName = document.getElementById('deptActiveName');
+      const deptActiveCount = document.getElementById('deptActiveCount');
+      const deptSubcatStrip = document.getElementById('deptSubcatStrip');
+      const deptProductsGrid = document.getElementById('deptProductsGrid');
+      const deptEmptyView = document.getElementById('deptEmptyView');
+      const deptSortSelect = document.getElementById('deptSortSelect');
+      const catSearchInput = document.getElementById('catSearchInput');
+      const catHeaderBadge = document.getElementById('catHeaderBadge');
+      const dockCartBadge = document.getElementById('dockCartBadge');
+      const catHeaderCartBtn = document.getElementById('catHeaderCartBtn');
+      const catHeaderCount = document.getElementById('catHeaderCount');
+
+      // Load Cart from localStorage
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem('greenly_cart_cache');
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && Array.isArray(data.items)) {
+              state.cart = data;
+            }
+          }
+        } catch (e) { }
+        updateCartBadges();
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem('greenly_cart_cache', JSON.stringify(state.cart));
+        } catch (e) { }
+        updateCartBadges();
+      }
+
+      function updateCartBadges() {
+        const totalCount = (state.cart.items || []).reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+        if (catHeaderBadge) catHeaderBadge.textContent = totalCount;
+        if (dockCartBadge) dockCartBadge.textContent = totalCount;
+      }
+
+      function getItemCartQuantity(productId) {
+        const item = (state.cart.items || []).find((i) => i.productId === productId);
+        return item ? item.quantity : 0;
+      }
+
+      function addToCart(product) {
+        const existing = (state.cart.items || []).find((i) => i.productId === product.productId);
+        if (existing) {
+          existing.quantity = (existing.quantity || 1) + 1;
+        } else {
+          state.cart.items.push({
+            productId: product.productId,
+            name: product.name,
+            price: product.price,
+            originalPrice: product.originalPrice || product.price,
+            unit: product.unit || '',
+            image: product.image,
+            quantity: 1
+          });
+        }
+        saveCart();
+        renderProducts();
+      }
+
+      function updateCartQuantity(productId, delta) {
+        const itemIndex = (state.cart.items || []).findIndex((i) => i.productId === productId);
+        if (itemIndex > -1) {
+          state.cart.items[itemIndex].quantity += delta;
+          if (state.cart.items[itemIndex].quantity <= 0) {
+            state.cart.items.splice(itemIndex, 1);
+          }
+          saveCart();
+          renderProducts();
+        }
+      }
+
+      // Fetch live data from backend
+      async function syncData() {
+        try {
+          const catRes = await fetch('/api/categories').then(r => r.json());
+          if (catRes && catRes.success && Array.isArray(catRes.data) && catRes.data.length) {
+            const apiCategories = catRes.data.map(c => ({
+              categoryId: c.categoryId || c.slug,
+              name: c.name,
+              image: c.image,
+              itemCountText: c.itemCountText || 'Available',
+              subcategories: c.subcategories || []
+            }));
+            state.categories = [
+              { categoryId: 'all', name: 'All Products', icon: 'fa-border-all', itemCountText: 'Entire Catalog' },
+              ...apiCategories
+            ];
+          }
+        } catch (e) { }
+
+        try {
+          const prodRes = await fetch('/api/products').then(r => r.json());
+          if (prodRes && prodRes.success && Array.isArray(prodRes.data) && prodRes.data.length) {
+            state.products = prodRes.data;
+          }
+        } catch (e) { }
+
+        renderSidebar();
+        renderDepartment();
+      }
+
+      // 1. Render Left Sidebar Rail
+      function renderSidebar() {
+        if (!catRailSidebar) return;
+        if (catHeaderCount) catHeaderCount.textContent = `${state.categories.length - 1} Departments`;
+
+        let html = '';
+        state.categories.forEach((cat) => {
+          const isActive = state.selectedCategoryId === cat.categoryId;
+          const isAll = cat.categoryId === 'all';
+
+          html += `
+            <div class="rail-item ${isActive ? 'active' : ''}" data-cat-id="${cat.categoryId}">
+              <div class="rail-thumb ${isAll ? 'all-thumb' : ''}">
+                ${isAll
+              ? `<i class="fa-solid fa-border-all"></i>`
+              : `<img src="${cat.image || 'images/apples.jpg'}" alt="${cat.name}" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=100'">`
+            }
+              </div>
+              <span class="rail-title">${cat.name}</span>
+              <span class="rail-count-badge">${cat.itemCountText || 'Explore'}</span>
+            </div>
+          `;
+        });
+
+        catRailSidebar.innerHTML = html;
+
+        catRailSidebar.querySelectorAll('.rail-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            state.selectedCategoryId = item.dataset.catId;
+            state.selectedSubcategory = 'all';
+            state.searchQuery = '';
+            if (catSearchInput) catSearchInput.value = '';
+            renderSidebar();
+            renderDepartment();
+
+            // Smooth scroll main pane to top
+            const mainPane = document.getElementById('catMainPane');
+            if (mainPane) mainPane.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      // 2. Render Current Department & Subcategories
+      function renderDepartment() {
+        const currentCat = state.categories.find(c => c.categoryId === state.selectedCategoryId) || state.categories[0];
+
+        // Update Title & Count
+        if (deptActiveName) deptActiveName.textContent = currentCat.name;
+        if (deptActiveCount) deptActiveCount.textContent = currentCat.itemCountText || 'Explore quality essentials';
+
+        // Render Subcategories
+        if (deptSubcatStrip) {
+          if (!currentCat.subcategories || currentCat.subcategories.length === 0 || currentCat.categoryId === 'all') {
+            deptSubcatStrip.style.display = 'none';
+          } else {
+            deptSubcatStrip.style.display = 'flex';
+            let subHtml = `
+              <div class="subcat-chip ${state.selectedSubcategory === 'all' ? 'active' : ''}" data-sub="all">
+                All ${currentCat.name.split(' ')[0]}
+              </div>
+            `;
+            currentCat.subcategories.forEach((sub) => {
+              const isSubActive = state.selectedSubcategory.toLowerCase() === String(sub).toLowerCase();
+              subHtml += `
+                <div class="subcat-chip ${isSubActive ? 'active' : ''}" data-sub="${sub}">
+                  ${sub}
+                </div>
+              `;
+            });
+            deptSubcatStrip.innerHTML = subHtml;
+
+            deptSubcatStrip.querySelectorAll('.subcat-chip').forEach((chip) => {
+              chip.addEventListener('click', () => {
+                state.selectedSubcategory = chip.dataset.sub;
+                renderDepartment();
+              });
+            });
+          }
+        }
+
+        renderProducts();
+      }
+
+      // 3. Render Product Cards (Option 2 Glassmorphism)
+      function renderProducts() {
+        if (!deptProductsGrid) return;
+
+        let filtered = [...state.products];
+
+        // Filter by Category
+        if (state.selectedCategoryId && state.selectedCategoryId !== 'all') {
+          filtered = filtered.filter(p => p.categoryId === state.selectedCategoryId);
+        }
+
+        // Filter by Subcategory
+        if (state.selectedSubcategory && state.selectedSubcategory !== 'all') {
+          const subLower = state.selectedSubcategory.toLowerCase();
+          filtered = filtered.filter(p => p.subcategory && p.subcategory.toLowerCase() === subLower);
+        }
+
+        // Filter by Diet
+        if (state.dietFilter === 'veg') {
+          filtered = filtered.filter(p => p.isVeg === true);
+        } else if (state.dietFilter === 'non-veg') {
+          filtered = filtered.filter(p => p.isVeg === false);
+        }
+
+        // Filter by Search Query
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q)));
+        }
+
+        // Sort
+        if (state.sort === 'price_asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        } else if (state.sort === 'price_desc') {
+          filtered.sort((a, b) => b.price - a.price);
+        } else if (state.sort === 'discount') {
+          filtered.sort((a, b) => (b.discount || '').localeCompare(a.discount || ''));
+        }
+
+        // Empty state
+        if (filtered.length === 0) {
+          deptProductsGrid.style.display = 'none';
+          if (deptEmptyView) deptEmptyView.style.display = 'flex';
+          return;
+        }
+
+        deptProductsGrid.style.display = 'grid';
+        if (deptEmptyView) deptEmptyView.style.display = 'none';
+
+        let html = '';
+        filtered.forEach((p) => {
+          const qty = getItemCartQuantity(p.productId);
+          const imgSrc = p.image || 'images/apples.jpg';
+
+          html += `
+            <div class="product-card" data-product-id="${p.productId}">
+              <div class="product-img-wrapper">
+                ${p.discount ? `<span class="discount-badge">${p.discount}</span>` : ''}
+                <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=400'">
+              </div>
+              <div class="product-card-body">
+                <span class="product-unit">${p.unit || 'Standard'}</span>
+                <h3 class="product-name">${p.name}</h3>
+                <div class="product-price-row">
+                  <div class="price-group">
+                    <span class="selling-price">₹${p.price}</span>
+                    ${p.originalPrice && p.originalPrice > p.price ? `<span class="original-price">₹${p.originalPrice}</span>` : ''}
+                  </div>
+                  <div class="card-action-container">
+                    ${qty > 0 ? `
+                      <div class="qty-stepper-bubble">
+                        <button class="stepper-btn minus" data-action="decrease" data-id="${p.productId}" type="button"><i class="fa-solid fa-minus"></i></button>
+                        <span class="stepper-count">${qty}</span>
+                        <button class="stepper-btn plus" data-action="increase" data-id="${p.productId}" type="button"><i class="fa-solid fa-plus"></i></button>
+                      </div>
+                    ` : `
+                      <button class="squircle-add-btn" data-action="add" data-id="${p.productId}" type="button" aria-label="Add ${p.name}">
+                        <i class="fa-solid fa-plus"></i>
+                      </button>
+                    `}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+
+        deptProductsGrid.innerHTML = html;
+
+        // Button Click Handlers
+        deptProductsGrid.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const action = btn.dataset.action;
+            const prodId = btn.dataset.id;
+            const prod = state.products.find(p => p.productId === prodId);
+
+            if (action === 'add' && prod) {
+              addToCart(prod);
+            } else if (action === 'increase') {
+              updateCartQuantity(prodId, 1);
+            } else if (action === 'decrease') {
+              updateCartQuantity(prodId, -1);
+            }
+          });
+        });
+      }
+
+      // Event Listeners for Controls
+      function setupEvents() {
+        // Diet Filter Toggle
+        const dietWrapper = document.getElementById('deptDietFilterWrapper');
+        if (dietWrapper) {
+          dietWrapper.querySelectorAll('.diet-filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              dietWrapper.querySelectorAll('.diet-filter-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              state.dietFilter = btn.dataset.diet;
+              renderProducts();
+            });
+          });
+        }
+
+        // Sort Dropdown
+        if (deptSortSelect) {
+          deptSortSelect.addEventListener('change', (e) => {
+            state.sort = e.target.value;
+            renderProducts();
+          });
+        }
+
+        // Search Input
+        if (catSearchInput) {
+          catSearchInput.addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderProducts();
+          });
+        }
+
+        // Header Cart click -> go to cart on index
+        if (catHeaderCartBtn) {
+          catHeaderCartBtn.addEventListener('click', () => {
+            window.location.href = 'index.html?open=cart';
+          });
+        }
+      }
+
+      // Initialize
+      loadCart();
+      setupEvents();
+      renderSidebar();
+      renderDepartment();
+      syncData();
+    })();
+  </script>
+</body>
+
+</html>

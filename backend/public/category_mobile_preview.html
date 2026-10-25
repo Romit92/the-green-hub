@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Upgrade - Mobile &amp; Tablet Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #06110a;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      min-height: 100vh;
+      align-items: flex-start;
+    }
+
+    /* Device Mockup Wrapper */
+    .device-container {
+      background: #09170e;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(16, 185, 129, 0.2);
+      border-radius: 36px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .device-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6px;
+      font-size: 11px;
+      color: #34d399;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* PHONE CONTAINER */
+    .phone-mock {
+      width: 390px;
+    }
+
+    /* TABLET CONTAINER */
+    .tablet-mock {
+      width: 780px;
+    }
+
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .sec-sub {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .view-all-link {
+      font-size: 11.5px;
+      color: #10b981;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 2-ROW VISUAL SQUIRCLE GRID ON PHONE */
+    .phone-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .phone-cat-tile {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 8px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .phone-cat-tile.active {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.15) 100%);
+      border-color: #10b981;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .cat-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      max-width: 72px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-badge {
+      font-size: 8.5px;
+      color: #34d399;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* TABLET 8-COL VISUAL SQUIRCLE GRID */
+    .tablet-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+    }
+    .tablet-cat-tile {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 10px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .tablet-cat-tile.active {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.15) 100%);
+      border-color: #10b981;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .tablet-cat-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    .tablet-cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tablet-cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      max-width: 78px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SAMPLE PRODUCT PREVIEWS BELOW */
+    .sample-mini-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sample-card {
+      flex: 1;
+      background: linear-gradient(155deg, rgba(22, 52, 36, 0.75) 0%, rgba(10, 26, 18, 0.9) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sample-card img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .sample-card-text {
+      font-size: 11px;
+      line-height: 1.25;
+    }
+    .sample-price {
+      color: #34d399;
+      font-weight: 800;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PHONE MOCKUP -->
+  <div class="device-container phone-mock">
+    <div class="device-header">
+      <span><i class="fa-solid fa-mobile-screen"></i> Phone Interface (Blinkit 2-Row Style)</span>
+      <span>390 × 844</span>
+    </div>
+
+    <div class="sec-header">
+      <div>
+        <h3 class="sec-title">Explore Categories</h3>
+        <p class="sec-sub">8 categories at a glance</p>
+      </div>
+      <a href="#" class="view-all-link">All <i class="fa-solid fa-chevron-right"></i></a>
+    </div>
+
+    <!-- 4x2 Grid (8 items visible instantly) -->
+    <div class="phone-cat-grid">
+      <!-- Row 1 -->
+      <div class="phone-cat-tile active">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=200&q=80" alt="Veggies">
+        </div>
+        <span class="cat-label">Veggies &amp; Fruits</span>
+        <span class="cat-badge">120+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=200&q=80" alt="Dairy">
+        </div>
+        <span class="cat-label">Dairy &amp; Bread</span>
+        <span class="cat-badge">85+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=200&q=80" alt="Atta">
+        </div>
+        <span class="cat-label">Atta &amp; Dals</span>
+        <span class="cat-badge">240+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=200&q=80" alt="Oils">
+        </div>
+        <span class="cat-label">Oils &amp; Ghee</span>
+        <span class="cat-badge">45+ Items</span>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=200&q=80" alt="Snacks">
+        </div>
+        <span class="cat-label">Snacks &amp; Bites</span>
+        <span class="cat-badge">160+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" alt="Drinks">
+        </div>
+        <span class="cat-label">Beverages</span>
+        <span class="cat-badge">70+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80" alt="Bakery">
+        </div>
+        <span class="cat-label">Bakery</span>
+        <span class="cat-badge">50+ Items</span>
+      </div>
+
+      <div class="phone-cat-tile">
+        <div class="cat-thumb">
+          <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=200&q=80" alt="Meats">
+        </div>
+        <span class="cat-label">Meats &amp; Fish</span>
+        <span class="cat-badge">60+ Items</span>
+      </div>
+    </div>
+
+    <!-- Mini Product Row Below -->
+    <div class="sample-mini-row">
+      <div class="sample-card">
+        <img src="images/apples.jpg" alt="Apples" onerror="this.src='https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100'">
+        <div class="sample-card-text">
+          <strong>Shimla Apples</strong><br>
+          <span class="sample-price">₹119</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <img src="images/tomatoes.jpg" alt="Tomatoes" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'">
+        <div class="sample-card-text">
+          <strong>Red Tomatoes</strong><br>
+          <span class="sample-price">₹32</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLET MOCKUP -->
+  <div class="device-container tablet-mock">
+    <div class="device-header">
+      <span><i class="fa-solid fa-tablet-screen-button"></i> Tablet Interface (8-Column Visual Ribbon)</span>
+      <span>780 × 520 (iPad / Android Tablet)</span>
+    </div>
+
+    <div class="sec-header">
+      <div>
+        <h3 class="sec-title">Explore Categories</h3>
+        <p class="sec-sub">Full panoramic visual category ribbon</p>
+      </div>
+      <a href="#" class="view-all-link">View All Items <i class="fa-solid fa-chevron-right"></i></a>
+    </div>
+
+    <!-- 8-Column Ribbon -->
+    <div class="tablet-cat-grid">
+      <div class="tablet-cat-tile active">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=200&q=80" alt="Veggies">
+        </div>
+        <span class="tablet-cat-label">Produce</span>
+        <span class="cat-badge">120+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=200&q=80" alt="Dairy">
+        </div>
+        <span class="tablet-cat-label">Dairy</span>
+        <span class="cat-badge">85+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=200&q=80" alt="Atta">
+        </div>
+        <span class="tablet-cat-label">Atta &amp; Dal</span>
+        <span class="cat-badge">240+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=200&q=80" alt="Oils">
+        </div>
+        <span class="tablet-cat-label">Oils &amp; Ghee</span>
+        <span class="cat-badge">45+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=200&q=80" alt="Snacks">
+        </div>
+        <span class="tablet-cat-label">Snacks</span>
+        <span class="cat-badge">160+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=200&q=80" alt="Drinks">
+        </div>
+        <span class="tablet-cat-label">Beverages</span>
+        <span class="cat-badge">70+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80" alt="Bakery">
+        </div>
+        <span class="tablet-cat-label">Bakery</span>
+        <span class="cat-badge">50+ Items</span>
+      </div>
+
+      <div class="tablet-cat-tile">
+        <div class="tablet-cat-thumb">
+          <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=200&q=80" alt="Meats">
+        </div>
+        <span class="tablet-cat-label">Meats</span>
+        <span class="cat-badge">60+ Items</span>
+      </div>
+    </div>
+
+    <!-- Sample Tablet Mini Row -->
+    <div class="sample-mini-row">
+      <div class="sample-card">
+        <img src="images/apples.jpg" alt="Apples" onerror="this.src='https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100'">
+        <div class="sample-card-text">
+          <strong>Shimla Apples</strong><br>
+          <span class="sample-price">₹119</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <img src="images/tomatoes.jpg" alt="Tomatoes" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'">
+        <div class="sample-card-text">
+          <strong>Country Tomatoes</strong><br>
+          <span class="sample-price">₹32</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=100" alt="Spinach">
+        <div class="sample-card-text">
+          <strong>Baby Spinach</strong><br>
+          <span class="sample-price">₹36</span>
+        </div>
+      </div>
+      <div class="sample-card">
+        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=100" alt="Milk">
+        <div class="sample-card-text">
+          <strong>A2 Whole Milk</strong><br>
+          <span class="sample-price">₹74</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
