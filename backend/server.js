@@ -105,7 +105,15 @@ app.get(['/grid-preview', '/grid_preview'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'grid_preview.html'));
 });
 
-// 404 Route handler
+// SPA / Client-side fallback for any non-API web routes
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next();
+  }
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// 404 Route handler for API endpoints
 app.use('*', (req, res) => {
   res.status(404).json({
     success: false,
