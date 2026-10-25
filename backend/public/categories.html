@@ -401,6 +401,272 @@
       gap: 10px;
     }
 
+    /* Product Cards (Glassmorphism Luxury Design) */
+    .product-card {
+      border-radius: 18px !important;
+      background: linear-gradient(155deg, rgba(22, 52, 36, 0.78) 0%, rgba(10, 26, 18, 0.92) 100%) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(52, 211, 153, 0.35) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      position: relative !important;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px) !important;
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(16, 185, 129, 0.25) !important;
+    }
+
+    .product-img-wrapper {
+      position: relative !important;
+      width: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.25) 100%) !important;
+      overflow: hidden !important;
+      border-radius: 18px 18px 0 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .product-img-wrapper img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.06) !important;
+    }
+
+    /* Top-Left Corner Discount Badge (Visually aligned, slightly offset) */
+    .card-top-badges {
+      position: absolute !important;
+      top: 9px !important;
+      left: 9px !important;
+      z-index: 5 !important;
+      pointer-events: none !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .discount-tag {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+      color: #ffffff !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 10px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.03em !important;
+      padding: 3.5px 7.5px !important;
+      border-radius: 7px !important;
+      line-height: 1 !important;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      display: inline-block !important;
+      text-transform: uppercase !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .product-card-body {
+      padding: 10px 11px 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      box-sizing: border-box !important;
+    }
+
+    .product-info {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 3px !important;
+    }
+
+    .product-weight {
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      color: #9ca3af !important;
+      line-height: 1.2 !important;
+      letter-spacing: 0.01em !important;
+    }
+
+    .product-name {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      line-height: 1.25 !important;
+      margin: 0 !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      min-height: 34px !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    /* Card Bottom Row: Price on Left, Plus / Stepper on Right */
+    .product-card-footer {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      margin-top: auto !important;
+      padding-top: 4px !important;
+      gap: 6px !important;
+      border-top: none !important;
+    }
+
+    .price-box {
+      display: flex !important;
+      align-items: baseline !important;
+      gap: 5px !important;
+      flex-wrap: wrap !important;
+    }
+
+    .selling-price {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      line-height: 1 !important;
+      letter-spacing: -0.01em !important;
+    }
+
+    /* Strikethrough line over previous amount */
+    .mrp-price,
+    .original-price {
+      font-size: 11.5px !important;
+      font-weight: 500 !important;
+      color: rgba(255, 255, 255, 0.5) !important;
+      text-decoration: line-through !important;
+      line-height: 1 !important;
+    }
+
+    .action-box {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      flex-shrink: 0 !important;
+      margin-left: auto !important;
+    }
+
+    /* Squircle Add Button (+ in bottom-right corner) */
+    .squircle-add-btn {
+      width: 34px !important;
+      height: 34px !important;
+      min-width: 34px !important;
+      min-height: 34px !important;
+      border-radius: 11px !important;
+      background: rgba(255, 255, 255, 0.12) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+      backdrop-filter: blur(10px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      color: #ffffff !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3) !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      padding: 0 !important;
+    }
+
+    .squircle-add-btn:hover {
+      background: rgba(16, 185, 129, 0.35) !important;
+      border-color: rgba(52, 211, 153, 0.8) !important;
+      color: #ffffff !important;
+      transform: scale(1.08) !important;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45) !important;
+    }
+
+    .squircle-add-btn:active {
+      transform: scale(0.92) !important;
+    }
+
+    .squircle-add-btn i {
+      font-size: 13.5px !important;
+      color: #ffffff !important;
+      pointer-events: none !important;
+    }
+
+    /* Premium Quantity Stepper (+ / -) */
+    .qty-control-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(5, 150, 105, 0.98) 100%) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(52, 211, 153, 0.7) !important;
+      border-radius: 11px !important;
+      height: 33px !important;
+      padding: 2px !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.4) !important;
+      user-select: none !important;
+      gap: 2px !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    }
+
+    .qty-control-btn:hover {
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .qty-btn {
+      width: 25px !important;
+      height: 25px !important;
+      min-width: 25px !important;
+      min-height: 25px !important;
+      border-radius: 8px !important;
+      background: rgba(0, 0, 0, 0.24) !important;
+      border: none !important;
+      color: #ffffff !important;
+      font-size: 11px !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: background 0.15s ease, transform 0.12s ease !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      outline: none !important;
+    }
+
+    .qty-btn:hover {
+      background: rgba(0, 0, 0, 0.42) !important;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.88) !important;
+      background: rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .qty-btn i {
+      font-size: 10px !important;
+      color: #ffffff !important;
+      pointer-events: none !important;
+      line-height: 1 !important;
+    }
+
+    .qty-val {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      min-width: 18px !important;
+      padding: 0 3px !important;
+      text-align: center !important;
+      line-height: 1 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+    }
+
     /* Empty state */
     .dept-empty-view {
       display: flex;
@@ -696,22 +962,22 @@
       ];
 
       const FALLBACK_PRODUCTS = [
-        { productId: 'p_shimla_apple', name: 'Fresh Shimla Royal Apples', categoryId: 'cat_fruits_veg', subcategory: 'Seasonal Fruits', price: 119, originalPrice: 140, discount: '15% OFF', unit: '500 g', image: 'images/apples.jpg', isVeg: true, rating: 4.8 },
-        { productId: 'p_hybrid_tomato', name: 'Country Red Hybrid Tomatoes', categoryId: 'cat_fruits_veg', subcategory: 'Fresh Vegetables', price: 32, originalPrice: 40, discount: '20% OFF', unit: '1 kg', image: 'images/tomatoes.jpg', isVeg: true, rating: 4.7 },
-        { productId: 'p_spinach_palak', name: 'Hydroponic Tender Baby Spinach (Palak)', categoryId: 'cat_fruits_veg', subcategory: 'Leafy Greens & Herbs', price: 36, originalPrice: 45, discount: '20% OFF', unit: '250 g', image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
-        { productId: 'p_a2_milk_bottle', name: 'Farm-Fresh Whole A2 Cow Milk', categoryId: 'cat_dairy_breakfast', subcategory: 'Milk & Cream', price: 74, originalPrice: 85, discount: '13% OFF', unit: '1 Litre Glass Bottle', image: 'images/milk.jpg', isVeg: true, rating: 4.9 },
-        { productId: 'p_artisanal_paneer', name: 'Artisanal Fresh Malai Paneer', categoryId: 'cat_dairy_breakfast', subcategory: 'Artisanal Paneer & Tofu', price: 109, originalPrice: 130, discount: '16% OFF', unit: '200 g', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
-        { productId: 'p_greek_yogurt_berry', name: 'Organic Greek Yogurt with Wild Berries', categoryId: 'cat_dairy_breakfast', subcategory: 'Curd & Yogurt', price: 89, originalPrice: 110, discount: '20% OFF', unit: '150 g', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
-        { productId: 'p_stoneground_chakki_atta', name: 'Stone-Ground Sharbati Whole Wheat Atta', categoryId: 'cat_grocery_grains', subcategory: 'Atta & Flours', price: 285, originalPrice: 320, discount: '11% OFF', unit: '5 kg Eco Bag', image: 'images/flour.jpg', isVeg: true, rating: 4.9 },
-        { productId: 'p_daawat_basmati_rice', name: 'Aged Himalayan Traditional Basmati Rice', categoryId: 'cat_grocery_grains', subcategory: 'Basmati & Rice', price: 175, originalPrice: 210, discount: '17% OFF', unit: '1 kg', image: 'images/rice.jpg', isVeg: true, rating: 4.8 },
-        { productId: 'p_organic_toor_dal', name: 'Organic Unpolished Arhar/Toor Dal', categoryId: 'cat_grocery_grains', subcategory: 'Organic Dals & Pulses', price: 135, originalPrice: 160, discount: '15% OFF', unit: '1 kg', image: 'https://images.unsplash.com/photo-1585994192701-f1a505c817ea?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.7 },
-        { productId: 'p_a2_bilona_ghee', name: 'A2 Gir Cow Vedic Bilona Cultured Ghee', categoryId: 'cat_oils_ghee', subcategory: 'A2 Cow Ghee', price: 940, originalPrice: 1100, discount: '15% OFF', unit: '500 ml Glass Jar', image: 'images/ghee.jpg', isVeg: true, rating: 5.0 },
-        { productId: 'p_coldpressed_mustard', name: 'Kachi Ghani Cold-Pressed Mustard Oil', categoryId: 'cat_oils_ghee', subcategory: 'Cold-Pressed Mustard', price: 185, originalPrice: 220, discount: '16% OFF', unit: '1 Litre Tin', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
-        { productId: 'p_jumbo_california_almonds', name: 'Premium Roasted Jumbo California Almonds', categoryId: 'cat_snacks_munchies', subcategory: 'Dry Fruits & Nuts', price: 299, originalPrice: 360, discount: '17% OFF', unit: '250 g Pouch', image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
-        { productId: 'p_peri_peri_makhana', name: 'Roasted Foxnuts / Makhana (Peri Peri)', categoryId: 'cat_snacks_munchies', subcategory: 'Healthy Makhana', price: 99, originalPrice: 130, discount: '24% OFF', unit: '80 g', image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.6 },
-        { productId: 'p_darjeeling_first_flush', name: 'Single-Estate Darjeeling First Flush Tea', categoryId: 'cat_beverages', subcategory: 'Single-Estate Teas', price: 340, originalPrice: 420, discount: '19% OFF', unit: '100 g Tin', image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_shimla_apples', name: 'Shimla Apples', categoryId: 'cat_fruits_veg', subcategory: 'Seasonal Fruits', price: 119, originalPrice: 140, discount: '15% OFF', unit: '500 g', image: 'images/apples.jpg', isVeg: true, rating: 4.8 },
+        { productId: 'p_red_tomatoes', name: 'Hybrid Red Tomatoes', categoryId: 'cat_fruits_veg', subcategory: 'Fresh Vegetables', price: 32, originalPrice: 40, discount: '20% OFF', unit: '1 kg', image: 'images/tomatoes.jpg', isVeg: true, rating: 4.7 },
+        { productId: 'p_organic_spinach', name: 'Hydroponic Tender Baby Spinach (Palak)', categoryId: 'cat_fruits_veg', subcategory: 'Leafy Greens & Herbs', price: 36, originalPrice: 45, discount: '20% OFF', unit: '250 g', image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_fresh_cow_milk', name: 'Farm Fresh Whole Cow Milk (Glass Bottle)', categoryId: 'cat_dairy_breakfast', subcategory: 'Milk & Cream', price: 74, originalPrice: 85, discount: '13% OFF', unit: '1 Litre Glass Bottle', image: 'images/milk.jpg', isVeg: true, rating: 4.9 },
+        { productId: 'p_malai_paneer', name: 'Artisanal Fresh Malai Paneer', categoryId: 'cat_dairy_breakfast', subcategory: 'Artisanal Paneer & Tofu', price: 109, originalPrice: 130, discount: '16% OFF', unit: '200 g', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_organic_dahi', name: 'Farm Fresh Organic Set Dahi (Clay Pot)', categoryId: 'cat_dairy_breakfast', subcategory: 'Curd & Yogurt', price: 89, originalPrice: 110, discount: '20% OFF', unit: '150 g', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_sharbati_atta', name: '100% Sharbati Whole Wheat Chakki Atta', categoryId: 'cat_grocery_grains', subcategory: 'Atta & Flours', price: 285, originalPrice: 320, discount: '11% OFF', unit: '5 kg Eco Bag', image: 'images/flour.jpg', isVeg: true, rating: 4.9 },
+        { productId: 'p_basmati_rice', name: 'Aromatic Royal Organic Basmati Rice', categoryId: 'cat_grocery_grains', subcategory: 'Basmati & Rice', price: 175, originalPrice: 210, discount: '17% OFF', unit: '1 kg', image: 'images/rice.jpg', isVeg: true, rating: 4.8 },
+        { productId: 'p_yellow_moong_dal', name: 'Organic Unpolished Yellow Moong Dal', categoryId: 'cat_grocery_grains', subcategory: 'Organic Dals & Pulses', price: 135, originalPrice: 160, discount: '15% OFF', unit: '1 kg', image: 'https://images.unsplash.com/photo-1585994192701-f1a505c817ea?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.7 },
+        { productId: 'p_a2_bilona_ghee', name: 'A2 Desi Gir Cow Cultured Bilona Ghee', categoryId: 'cat_oils_ghee', subcategory: 'A2 Cow Ghee', price: 940, originalPrice: 1100, discount: '15% OFF', unit: '500 ml Glass Jar', image: 'images/ghee.jpg', isVeg: true, rating: 5.0 },
+        { productId: 'p_mustard_oil', name: 'Cold-Pressed Kachi Ghani Mustard Oil', categoryId: 'cat_oils_ghee', subcategory: 'Cold-Pressed Mustard', price: 185, originalPrice: 220, discount: '16% OFF', unit: '1 Litre Tin', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.8 },
+        { productId: 'p_roasted_cashews', name: 'Premium W240 Roasted Jumbo Cashews', categoryId: 'cat_snacks_munchies', subcategory: 'Dry Fruits & Nuts', price: 299, originalPrice: 360, discount: '17% OFF', unit: '250 g Pouch', image: 'https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
+        { productId: 'p_roasted_makhana', name: 'Peri Peri Crunchy Roasted Makhana', categoryId: 'cat_snacks_munchies', subcategory: 'Healthy Makhana', price: 99, originalPrice: 130, discount: '24% OFF', unit: '80 g', image: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.6 },
+        { productId: 'p_green_tea', name: 'Single-Estate Darjeeling Leaf Green Tea', categoryId: 'cat_beverages', subcategory: 'Single-Estate Teas', price: 340, originalPrice: 420, discount: '19% OFF', unit: '100 g Tin', image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80', isVeg: true, rating: 4.9 },
         { productId: 'p_fresh_chicken_breast', name: 'Fresh Antibiotic-Free Chicken Breast', categoryId: 'cat_meat_seafood', subcategory: 'Fresh Chicken', price: 219, originalPrice: 260, discount: '15% OFF', unit: '500 g', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80', isVeg: false, rating: 4.8 },
-        { productId: 'p_organic_brown_eggs', name: 'Farm-Fresh Free Range Organic Brown Eggs', categoryId: 'cat_meat_seafood', subcategory: 'Organic Farm Eggs', price: 95, originalPrice: 110, discount: '14% OFF', unit: 'Pack of 6', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80', isVeg: false, rating: 4.9 }
+        { productId: 'p_organic_farm_eggs', name: 'Farm Organic Brown Eggs (Pack of 6)', categoryId: 'cat_meat_seafood', subcategory: 'Organic Farm Eggs', price: 95, originalPrice: 110, discount: '14% OFF', unit: 'Pack of 6', image: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80', isVeg: false, rating: 4.9 }
       ];
 
       // State Management
@@ -775,17 +1041,18 @@
       }
 
       function getItemCartQuantity(productId) {
-        const item = (state.cart.items || []).find((i) => i.productId === productId);
-        return item ? item.quantity : 0;
+        const item = (state.cart.items || []).find((i) => i.productId === productId || i.id === productId || i._id === productId);
+        return item ? (Number(item.quantity) || 0) : 0;
       }
 
       function addToCart(product) {
-        const existing = (state.cart.items || []).find((i) => i.productId === product.productId);
+        const pId = product.productId || product._id || product.id;
+        const existing = (state.cart.items || []).find((i) => (i.productId && i.productId === pId) || (i.id && i.id === pId) || (i._id && i._id === pId));
         if (existing) {
-          existing.quantity = (existing.quantity || 1) + 1;
+          existing.quantity = (Number(existing.quantity) || 1) + 1;
         } else {
           state.cart.items.push({
-            productId: product.productId,
+            productId: pId,
             name: product.name,
             price: product.price,
             originalPrice: product.originalPrice || product.price,
@@ -799,9 +1066,9 @@
       }
 
       function updateCartQuantity(productId, delta) {
-        const itemIndex = (state.cart.items || []).findIndex((i) => i.productId === productId);
+        const itemIndex = (state.cart.items || []).findIndex((i) => (i.productId && i.productId === productId) || (i.id && i.id === productId) || (i._id && i._id === productId));
         if (itemIndex > -1) {
-          state.cart.items[itemIndex].quantity += delta;
+          state.cart.items[itemIndex].quantity = (Number(state.cart.items[itemIndex].quantity) || 0) + delta;
           if (state.cart.items[itemIndex].quantity <= 0) {
             state.cart.items.splice(itemIndex, 1);
           }
@@ -996,27 +1263,40 @@
         filtered.forEach((p) => {
           const qty = getItemCartQuantity(p.productId);
           const imgSrc = p.image || 'images/apples.jpg';
+          const discountPercent = (p.originalPrice && p.originalPrice > p.price)
+            ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+            : (parseInt(p.discount) || 0);
 
           html += `
             <div class="product-card" data-product-id="${p.productId}">
               <div class="product-img-wrapper">
-                ${p.discount ? `<span class="discount-badge">${p.discount}</span>` : ''}
+                ${discountPercent > 0 ? `
+                  <div class="card-top-badges">
+                    <span class="discount-tag">${discountPercent}% OFF</span>
+                  </div>
+                ` : ''}
                 <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=400'">
               </div>
               <div class="product-card-body">
-                <span class="product-unit">${p.unit || 'Standard'}</span>
-                <h3 class="product-name">${p.name}</h3>
-                <div class="product-price-row">
-                  <div class="price-group">
+                <div class="product-info">
+                  <span class="product-weight">${p.unit || 'Standard'}</span>
+                  <h3 class="product-name" title="${p.name}">${p.name}</h3>
+                </div>
+                <div class="product-card-footer">
+                  <div class="price-box">
                     <span class="selling-price">₹${p.price}</span>
-                    ${p.originalPrice && p.originalPrice > p.price ? `<span class="original-price">₹${p.originalPrice}</span>` : ''}
+                    ${p.originalPrice && p.originalPrice > p.price ? `<span class="mrp-price">₹${p.originalPrice}</span>` : ''}
                   </div>
-                  <div class="card-action-container">
+                  <div class="action-box">
                     ${qty > 0 ? `
-                      <div class="qty-stepper-bubble">
-                        <button class="stepper-btn minus" data-action="decrease" data-id="${p.productId}" type="button"><i class="fa-solid fa-minus"></i></button>
-                        <span class="stepper-count">${qty}</span>
-                        <button class="stepper-btn plus" data-action="increase" data-id="${p.productId}" type="button"><i class="fa-solid fa-plus"></i></button>
+                      <div class="qty-control-btn" aria-label="Quantity selector">
+                        <button class="qty-btn btn-minus" data-action="decrease" data-id="${p.productId}" type="button" aria-label="Decrease quantity">
+                          <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="qty-val">${qty}</span>
+                        <button class="qty-btn btn-plus" data-action="increase" data-id="${p.productId}" type="button" aria-label="Increase quantity">
+                          <i class="fa-solid fa-plus"></i>
+                        </button>
                       </div>
                     ` : `
                       <button class="squircle-add-btn" data-action="add" data-id="${p.productId}" type="button" aria-label="Add ${p.name}">
