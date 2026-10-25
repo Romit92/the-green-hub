@@ -309,16 +309,16 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Department Strip (Title + Single-Row Toolbar) */
+    /* Department Strip (Title + Count) */
     .dept-top-bar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
       background: rgba(13, 31, 21, 0.65);
       border: 1px solid rgba(52, 211, 153, 0.22);
-      border-radius: 18px;
-      padding: 12px 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
 
     .dept-top-row {
@@ -340,16 +340,6 @@
       font-size: 11px;
       color: #34d399;
       font-weight: 700;
-    }
-
-    /* Toolbar Single Line */
-    .dept-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      flex-wrap: nowrap;
     }
 
     /* Subcategory Chips Carousel */
@@ -874,25 +864,6 @@
           <div class="dept-name-group">
             <h1 id="deptActiveName">Fruits &amp; Vegetables</h1>
             <span class="dept-count-tag" id="deptActiveCount">120+ Items available</span>
-          </div>
-        </div>
-
-        <!-- Toolbar Single Row (Diet capsule toggle + Sort dropdown) -->
-        <div class="dept-controls-row">
-          <div class="diet-filter-wrapper" id="deptDietFilterWrapper">
-            <button class="diet-filter-btn active" data-diet="all" type="button">All</button>
-            <button class="diet-filter-btn" data-diet="veg" type="button">Veg</button>
-            <button class="diet-filter-btn" data-diet="non-veg" type="button">Non-Veg</button>
-          </div>
-
-          <div class="sort-wrapper">
-            <select id="deptSortSelect">
-              <option value="default">Relevance &amp; Featured</option>
-              <option value="price_asc">Price: Low to High</option>
-              <option value="price_desc">Price: High to Low</option>
-              <option value="discount">Highest Discount</option>
-              <option value="rating">Top Rated</option>
-            </select>
           </div>
         </div>
       </div>
