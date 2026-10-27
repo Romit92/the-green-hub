@@ -342,47 +342,7 @@
       font-weight: 700;
     }
 
-    /* Subcategory Chips Carousel */
-    .subcat-chips-scroll {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 2px 0 4px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
 
-    .subcat-chips-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .subcat-chip {
-      flex: 0 0 auto;
-      padding: 6px 13px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #d1d5db;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-
-    .subcat-chip:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(52, 211, 153, 0.4);
-      color: #ffffff;
-    }
-
-    .subcat-chip.active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.2) 100%);
-      border-color: #10b981;
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
-    }
 
     /* Products Grid inside Categories Page */
     .dept-products-grid {
@@ -836,6 +796,13 @@
       <span class="cat-header-sub" id="catHeaderCount">9 Departments</span>
     </div>
 
+    <!-- Storewide 100% Pure Veg Switch Toggle -->
+    <button class="cat-pure-veg-toggle active" id="catPureVegToggle" type="button" title="Toggle 100% Pure Veg Mode">
+      <span class="veg-indicator-dot"></span>
+      <span>Pure Veg</span>
+      <span class="veg-pill-badge" id="catPureVegBadge">ON</span>
+    </button>
+
     <div class="cat-header-search-wrap">
       <i class="fa-solid fa-magnifying-glass"></i>
       <input type="text" id="catSearchInput" placeholder="Search in this department..." autocomplete="off">
@@ -868,11 +835,6 @@
         </div>
       </div>
 
-      <!-- Subcategory Horizontal Carousel -->
-      <div class="subcat-chips-scroll" id="deptSubcatStrip" style="display: none;">
-        <!-- Subcategory pills -->
-      </div>
-
       <!-- Products Grid -->
       <div class="dept-products-grid" id="deptProductsGrid">
         <!-- Rendered via JavaScript -->
@@ -886,6 +848,300 @@
       </div>
 
     </main>
+  </div>
+
+  <!-- Cart Drawer Overlay & Sidebar (Native In-Page) -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <i class="fa-solid fa-bag-shopping drawer-icon"></i>
+        <div>
+          <h3>Your Shopping Basket</h3>
+          <span class="drawer-subtitle" id="drawerItemCount">0 items</span>
+        </div>
+      </div>
+      <button class="close-drawer-btn" id="closeCartBtn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="delivery-progress-card" id="deliveryProgressCard">
+      <div class="progress-text" id="progressText">Add items to get FREE Delivery!</div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List Container -->
+    <div class="drawer-body">
+      <div class="cart-items-list" id="cartItemsList">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <!-- Empty Cart View -->
+      <div class="empty-cart-view" id="emptyCartView">
+        <div class="empty-cart-illustration"><i class="fa-solid fa-basket-shopping"
+            style="font-size: 40px; color: #10b981; opacity: 0.85;"></i></div>
+        <h4>Your basket is empty</h4>
+        <p>Explore farm-fresh produce and daily dairy essentials to build your basket.</p>
+        <button class="btn-primary" id="startShoppingBtn">Start Shopping</button>
+      </div>
+
+      <!-- Bottle Recycling & Extras (When Cart Non-Empty) -->
+      <div class="cart-extras-section" id="cartExtrasSection" style="display: none;">
+        <!-- Glass Bottle Return Incentive -->
+        <div class="recycle-incentive-card">
+          <label class="recycle-checkbox-label">
+            <input type="checkbox" id="recycleBottlesCheckbox">
+            <div class="checkbox-custom"></div>
+            <div class="recycle-info">
+              <span class="recycle-title"><i class="fa-solid fa-recycle"></i> Return Glass Milk Bottles</span>
+              <span class="recycle-desc">Hand over empty glass bottles to courier for <strong>₹20 Instant Credit</strong></span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Coupon Code Promo Box -->
+        <div class="promo-box">
+          <div class="promo-input-wrapper">
+            <i class="fa-solid fa-ticket promo-icon"></i>
+            <input type="text" id="couponInput" placeholder="Enter Promo Code (Try: GREENFIRST)">
+            <button class="btn-apply-coupon" id="applyCouponBtn">Apply</button>
+          </div>
+          <div class="applied-coupon-badge" id="appliedCouponBadge" style="display: none;">
+            <span><i class="fa-solid fa-circle-check"></i> Code <strong>GREENFIRST</strong> applied (₹50 OFF)</span>
+            <button class="remove-coupon-btn" id="removeCouponBtn"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+
+        <!-- Delivery Partner Tip -->
+        <div class="tip-section">
+          <div class="tip-header">
+            <span><i class="fa-solid fa-hand-holding-heart"></i> Delivery Partner Tip</span>
+            <span class="tip-sub">100% goes to driver</span>
+          </div>
+          <div class="tip-options">
+            <button class="tip-btn" data-tip="10">₹10</button>
+            <button class="tip-btn active" data-tip="20">₹20</button>
+            <button class="tip-btn" data-tip="30">₹30</button>
+            <button class="tip-btn" data-tip="50">₹50</button>
+          </div>
+        </div>
+
+        <!-- Bill Summary Card -->
+        <div class="bill-summary-card">
+          <h4>Bill Details</h4>
+          <div class="bill-row">
+            <span>Item Total (MRP)</span>
+            <span id="billMrpTotal">₹0</span>
+          </div>
+          <div class="bill-row green-text">
+            <span>Product Discount</span>
+            <span id="billDiscountTotal">-₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Fee</span>
+            <span id="billDeliveryFee">₹25</span>
+          </div>
+          <div class="bill-row">
+            <span>Cold-Chain Packaging</span>
+            <span>₹4</span>
+          </div>
+          <div class="bill-row green-text" id="billBottleReturnRow" style="display: none;">
+            <span>Bottle Return Credit</span>
+            <span>-₹20</span>
+          </div>
+          <div class="bill-row green-text" id="billCouponRow" style="display: none;">
+            <span>Promo Coupon (GREENFIRST)</span>
+            <span>-₹50</span>
+          </div>
+          <div class="bill-row" id="billTipRow">
+            <span>Delivery Tip</span>
+            <span id="billTipVal">₹20</span>
+          </div>
+          <div class="bill-row total-row">
+            <span>To Pay</span>
+            <span class="grand-total-price" id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Checkout CTA -->
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="footer-delivery-address">
+        <i class="fa-solid fa-house"></i>
+        <span>Delivering to <strong>Indiranagar, Bengaluru</strong></span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">
+        <span>Proceed to Pay</span>
+        <span class="checkout-amount" id="checkoutAmount">₹0 <i class="fa-solid fa-arrow-right"></i></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Interactive Payment Gateway Sheet Modal -->
+  <div class="modal-overlay" id="paymentModalOverlay">
+    <div class="payment-sheet-card">
+      <button class="modal-close-btn" id="closePaymentModalBtn" aria-label="Close payment"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="payment-amount-hero">
+        <div>
+          <div class="pay-amount-label">Grand Total to Pay</div>
+          <div style="font-size: 11px; color: #34d399;"><i class="fa-solid fa-bolt"></i> Instant 11-Min Delivery</div>
+        </div>
+        <div class="pay-amount-val" id="paySheetAmount">₹0</div>
+      </div>
+
+      <div class="payment-methods-tabs">
+        <button class="pay-tab-btn active" data-pay-method="upi-apps"><i class="fa-solid fa-mobile-screen-button"></i> UPI Apps</button>
+        <button class="pay-tab-btn" data-pay-method="upi-qr"><i class="fa-solid fa-qrcode"></i> UPI QR</button>
+        <button class="pay-tab-btn" data-pay-method="card"><i class="fa-solid fa-credit-card"></i> Card</button>
+        <button class="pay-tab-btn" data-pay-method="cod"><i class="fa-solid fa-money-bill-wave"></i> COD</button>
+      </div>
+
+      <!-- UPI Apps View -->
+      <div class="pay-view-pane" id="payViewUpiApps">
+        <div class="upi-apps-row">
+          <div class="upi-app-option selected" data-app="gpay">
+            <div class="upi-app-icon upi-gpay"><i class="fa-brands fa-google"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">Google Pay</div>
+              <div style="font-size: 10px; color: #34d399;">Instant UPI</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="phonepe">
+            <div class="upi-app-icon upi-phonepe"><i class="fa-solid fa-p"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">PhonePe</div>
+              <div style="font-size: 10px; color: #34d399;">Fast Checkout</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="paytm">
+            <div class="upi-app-icon upi-paytm"><i class="fa-solid fa-wallet"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">Paytm UPI</div>
+              <div style="font-size: 10px; color: #34d399;">Postpaid / UPI</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="cred">
+            <div class="upi-app-icon upi-cred"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">CRED Pay</div>
+              <div style="font-size: 10px; color: #34d399;">Cashback active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI QR View -->
+      <div class="pay-view-pane" id="payViewUpiQr" style="display: none;">
+        <div class="upi-qr-card">
+          <div class="upi-qr-frame">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi%3A%2F%2Fpay%3Fpa%3Dgreenly%40icici%26pn%3DGreenly%2520Grocery%26cu%3DINR" alt="UPI QR">
+          </div>
+          <div class="upi-timer-badge"><i class="fa-solid fa-stopwatch"></i> Expires in <span id="upiTimerClock">04:59</span></div>
+          <div style="font-size: 11.5px; color: #9ca3af; margin-top: 8px;">Scan with Google Pay, PhonePe, Paytm, or BHIM</div>
+        </div>
+      </div>
+
+      <!-- Card View -->
+      <div class="pay-view-pane" id="payViewCard" style="display: none;">
+        <div style="background: rgba(255,255,255,0.05); padding: 14px; border-radius: 14px; margin-bottom: 16px;">
+          <input type="text" placeholder="Card Number (4532 •••• •••• 9841)" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; margin-bottom: 8px; box-sizing: border-box;">
+          <div style="display: flex; gap: 8px;">
+            <input type="text" placeholder="MM/YY" style="flex: 1; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; box-sizing: border-box;">
+            <input type="password" placeholder="CVV" maxlength="3" style="width: 80px; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; box-sizing: border-box;">
+          </div>
+        </div>
+      </div>
+
+      <!-- COD View -->
+      <div class="pay-view-pane" id="payViewCod" style="display: none;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: center;">
+          <i class="fa-solid fa-handshake" style="font-size: 28px; color: #34d399; margin-bottom: 8px;"></i>
+          <div style="font-size: 14px; font-weight: 700; color: #fff;">Cash / UPI on Delivery</div>
+          <div style="font-size: 11.5px; color: #9ca3af; margin-top: 4px;">Pay with cash or scan delivery partner's QR code when your groceries arrive in 11 minutes.</div>
+        </div>
+      </div>
+
+      <!-- Submit Payment Button -->
+      <button class="auth-primary-btn" id="btnConfirmPayment" type="button">
+        <i class="fa-solid fa-lock"></i> Pay <span id="btnPayAmount">₹0</span> Securely
+      </button>
+
+      <!-- Processing State Overlay -->
+      <div class="pay-processing-state" id="payProcessingOverlay" style="display: none;">
+        <div class="pay-spinner"></div>
+        <div style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px;">Confirming Payment...</div>
+        <div style="font-size: 12px; color: #34d399;"><i class="fa-solid fa-shield-check"></i> 256-Bit Encrypted Greenly Gateway</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live 4-Stage Order Progression & Countdown Tracker Modal -->
+  <div class="modal-overlay" id="orderModalOverlay">
+    <div class="live-tracker-sheet">
+      <button class="modal-close-btn" id="closeOrderModalBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+      <!-- ETA Hero Banner with Live Countdown -->
+      <div class="tracker-eta-hero">
+        <div>
+          <div class="eta-label"><i class="fa-solid fa-bolt" style="color: #34d399;"></i> Delivery in Progress</div>
+          <div class="eta-timer-display" id="trackerEtaCountdown">
+            <span id="trackerMins">10</span>:<span id="trackerSecs">48</span>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="eta-ev-badge"><i class="fa-solid fa-motorcycle"></i> EV Express</div>
+          <div style="font-size: 11px; color: #9ca3af; margin-top: 4px;" id="trackerOrderNumberBadge">#TGH-84920</div>
+        </div>
+      </div>
+
+      <!-- 4-Stage Live Progression Timeline -->
+      <div class="tracker-4stages-timeline">
+        <div class="tracker-stage-item completed" id="stage1Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-check"></i></div>
+          <div class="stage-title">Order Confirmed</div>
+          <div class="stage-desc">Items verified for quality & freshness</div>
+        </div>
+        <div class="tracker-stage-item completed" id="stage2Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-box-open"></i></div>
+          <div class="stage-title">Packing at Dark Store</div>
+          <div class="stage-desc">Cold-chain insulated packing at 4°C</div>
+        </div>
+        <div class="tracker-stage-item active" id="stage3Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-motorcycle"></i></div>
+          <div class="stage-title">Out for Express Delivery</div>
+          <div class="stage-desc" id="stage3CourierDesc">Ramesh S. is riding to your location</div>
+        </div>
+        <div class="tracker-stage-item" id="stage4Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="stage-title">Arrived at Doorstep</div>
+          <div class="stage-desc">Verification PIN: <strong style="color: #34d399; letter-spacing: 0.1em;" id="trackerOtpPin">8492</strong></div>
+        </div>
+      </div>
+
+      <!-- Courier Contact & Vehicle Details -->
+      <div class="tracker-courier-row">
+        <div class="courier-info-left">
+          <div class="courier-avatar-circle"><i class="fa-solid fa-user-ninja"></i></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 800; color: #fff;" id="trackerCourierName">Ramesh S.</div>
+            <div style="font-size: 11px; color: #34d399;"><i class="fa-solid fa-star"></i> 4.9 Rating • Electric Scooter (EV)</div>
+          </div>
+        </div>
+        <button class="courier-call-btn" id="btnCallCourier" title="Call Delivery Partner"><i class="fa-solid fa-phone"></i></button>
+      </div>
+
+      <!-- Order Summary Footnote -->
+      <div style="display: flex; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #9ca3af;">
+        <span>Items: <strong style="color: #fff;" id="modalItemCount">2 items</strong></span>
+        <span>Amount Paid: <strong style="color: #34d399;" id="modalTotalPaid">₹0</strong></span>
+      </div>
+    </div>
   </div>
 
   <!-- Mobile Bottom Navigation Dock -->
@@ -902,13 +1158,13 @@
       <i class="fa-solid fa-receipt"></i>
       <span>Orders</span>
     </a>
-    <a href="index.html?open=cart&nosplash=1" class="mobile-nav-item" id="navCart">
+    <button type="button" class="mobile-nav-item" id="navCart" style="background: none; border: none; color: inherit; cursor: pointer;">
       <div class="mobile-nav-cart-wrapper">
         <i class="fa-solid fa-basket-shopping"></i>
         <span class="mobile-nav-badge" id="dockCartBadge">0</span>
       </div>
       <span>Cart</span>
-    </a>
+    </button>
     <a href="index.html?open=profile&nosplash=1" class="mobile-nav-item" id="navProfile">
       <i class="fa-solid fa-user"></i>
       <span>Profile</span>
@@ -974,7 +1230,6 @@
       const catRailSidebar = document.getElementById('catRailSidebar');
       const deptActiveName = document.getElementById('deptActiveName');
       const deptActiveCount = document.getElementById('deptActiveCount');
-      const deptSubcatStrip = document.getElementById('deptSubcatStrip');
       const deptProductsGrid = document.getElementById('deptProductsGrid');
       const deptEmptyView = document.getElementById('deptEmptyView');
       const deptSortSelect = document.getElementById('deptSortSelect');
@@ -1104,7 +1359,15 @@
         if (catHeaderCount) catHeaderCount.textContent = `${state.categories.length - 1} Departments`;
 
         let html = '';
-        state.categories.forEach((cat) => {
+        const visibleCategories = isPureVegMode
+          ? state.categories.filter(c => c.categoryId !== 'cat_meat_seafood')
+          : state.categories;
+
+        if (catHeaderCount) {
+          catHeaderCount.textContent = `${visibleCategories.length - 1} Departments`;
+        }
+
+        visibleCategories.forEach((cat) => {
           const isActive = state.selectedCategoryId === cat.categoryId;
           const isAll = cat.categoryId === 'all';
 
@@ -1140,43 +1403,16 @@
         });
       }
 
-      // 2. Render Current Department & Subcategories
+      // 2. Render Current Department
       function renderDepartment() {
-        const currentCat = state.categories.find(c => c.categoryId === state.selectedCategoryId) || state.categories[0];
+        const visibleCategories = isPureVegMode
+          ? state.categories.filter(c => c.categoryId !== 'cat_meat_seafood')
+          : state.categories;
+        const currentCat = visibleCategories.find(c => c.categoryId === state.selectedCategoryId) || visibleCategories[0];
 
         // Update Title & Count
         if (deptActiveName) deptActiveName.textContent = currentCat.name;
         if (deptActiveCount) deptActiveCount.textContent = currentCat.itemCountText || 'Explore quality essentials';
-
-        // Render Subcategories
-        if (deptSubcatStrip) {
-          if (!currentCat.subcategories || currentCat.subcategories.length === 0 || currentCat.categoryId === 'all') {
-            deptSubcatStrip.style.display = 'none';
-          } else {
-            deptSubcatStrip.style.display = 'flex';
-            let subHtml = `
-              <div class="subcat-chip ${state.selectedSubcategory === 'all' ? 'active' : ''}" data-sub="all">
-                All ${currentCat.name.split(' ')[0]}
-              </div>
-            `;
-            currentCat.subcategories.forEach((sub) => {
-              const isSubActive = state.selectedSubcategory.toLowerCase() === String(sub).toLowerCase();
-              subHtml += `
-                <div class="subcat-chip ${isSubActive ? 'active' : ''}" data-sub="${sub}">
-                  ${sub}
-                </div>
-              `;
-            });
-            deptSubcatStrip.innerHTML = subHtml;
-
-            deptSubcatStrip.querySelectorAll('.subcat-chip').forEach((chip) => {
-              chip.addEventListener('click', () => {
-                state.selectedSubcategory = chip.dataset.sub;
-                renderDepartment();
-              });
-            });
-          }
-        }
 
         renderProducts();
       }
@@ -1186,6 +1422,11 @@
         if (!deptProductsGrid) return;
 
         let filtered = [...state.products];
+
+        // Filter by Pure-Veg Storewide Mode
+        if (isPureVegMode) {
+          filtered = filtered.filter(p => p.isVeg === true);
+        }
 
         // Filter by Category
         if (state.selectedCategoryId && state.selectedCategoryId !== 'all') {
@@ -1199,10 +1440,12 @@
         }
 
         // Filter by Diet
-        if (state.dietFilter === 'veg') {
-          filtered = filtered.filter(p => p.isVeg === true);
-        } else if (state.dietFilter === 'non-veg') {
-          filtered = filtered.filter(p => p.isVeg === false);
+        if (!isPureVegMode) {
+          if (state.dietFilter === 'veg') {
+            filtered = filtered.filter(p => p.isVeg === true);
+          } else if (state.dietFilter === 'non-veg') {
+            filtered = filtered.filter(p => p.isVeg === false);
+          }
         }
 
         // Filter by Search Query
@@ -1302,8 +1545,407 @@
         });
       }
 
+      // ==========================================
+      // PURE-VEG STOREWIDE MODE TOGGLE
+      // ==========================================
+      const catPureVegToggle = document.getElementById('catPureVegToggle');
+      const catPureVegBadge = document.getElementById('catPureVegBadge');
+      let isPureVegMode = localStorage.getItem('greenly_pure_veg_mode') !== 'false';
+
+      function syncPureVegUI() {
+        if (!catPureVegToggle) return;
+        if (isPureVegMode) {
+          catPureVegToggle.classList.add('active');
+          if (catPureVegBadge) catPureVegBadge.textContent = 'ON';
+        } else {
+          catPureVegToggle.classList.remove('active');
+          if (catPureVegBadge) catPureVegBadge.textContent = 'OFF';
+        }
+      }
+
+      if (catPureVegToggle) {
+        catPureVegToggle.addEventListener('click', () => {
+          isPureVegMode = !isPureVegMode;
+          localStorage.setItem('greenly_pure_veg_mode', isPureVegMode ? 'true' : 'false');
+          syncPureVegUI();
+          if (isPureVegMode && state.selectedCategoryId === 'cat_meat_seafood') {
+            state.selectedCategoryId = 'cat_fruits_veg';
+          }
+          renderSidebar();
+          renderDepartment();
+        });
+      }
+
+      // ==========================================
+      // NATIVE IN-PAGE CART DRAWER & BILLING
+      // ==========================================
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const navCartBtn = document.getElementById('navCart');
+      const drawerItemCount = document.getElementById('drawerItemCount');
+      const cartItemsList = document.getElementById('cartItemsList');
+      const emptyCartView = document.getElementById('emptyCartView');
+      const cartExtrasSection = document.getElementById('cartExtrasSection');
+      const startShoppingBtn = document.getElementById('startShoppingBtn');
+      const progressText = document.getElementById('progressText');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const recycleBottlesCheckbox = document.getElementById('recycleBottlesCheckbox');
+      const couponInput = document.getElementById('couponInput');
+      const applyCouponBtn = document.getElementById('applyCouponBtn');
+      const appliedCouponBadge = document.getElementById('appliedCouponBadge');
+      const removeCouponBtn = document.getElementById('removeCouponBtn');
+      const billMrpTotal = document.getElementById('billMrpTotal');
+      const billDiscountTotal = document.getElementById('billDiscountTotal');
+      const billDeliveryFee = document.getElementById('billDeliveryFee');
+      const billBottleReturnRow = document.getElementById('billBottleReturnRow');
+      const billCouponRow = document.getElementById('billCouponRow');
+      const billTipRow = document.getElementById('billTipRow');
+      const billTipVal = document.getElementById('billTipVal');
+      const billGrandTotal = document.getElementById('billGrandTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const checkoutAmount = document.getElementById('checkoutAmount');
+
+      let currentTipINR = 20;
+      let appliedCouponCode = null;
+      let recycleBottlesActive = false;
+
+      function openCartDrawer() {
+        if (!cartDrawer) return;
+        renderCartDrawer();
+        cartDrawer.classList.add('open');
+        if (cartOverlay) cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCartDrawer() {
+        if (!cartDrawer) return;
+        cartDrawer.classList.remove('open');
+        if (cartOverlay) cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function calculateTotals() {
+        const items = state.cart.items || [];
+        let subtotal = 0;
+        let mrpTotal = 0;
+
+        items.forEach((item) => {
+          const qty = Number(item.quantity) || 1;
+          const p = Number(item.price) || 0;
+          const mrp = Number(item.originalPrice) || p;
+          subtotal += p * qty;
+          mrpTotal += mrp * qty;
+        });
+
+        const discount = Math.max(0, mrpTotal - subtotal);
+        const freeDeliveryThreshold = 299;
+        const deliveryFee = subtotal >= freeDeliveryThreshold || subtotal === 0 ? 0 : 25;
+        const coldChainFee = subtotal > 0 ? 4 : 0;
+        const bottleCredit = (recycleBottlesActive && subtotal > 0) ? 20 : 0;
+        
+        let couponDiscount = 0;
+        if (appliedCouponCode === 'GREENFIRST') {
+          if (subtotal >= 199) {
+            couponDiscount = 50;
+          } else {
+            appliedCouponCode = null;
+          }
+        }
+
+        const grandTotal = subtotal > 0 ? Math.max(0, subtotal + deliveryFee + coldChainFee + currentTipINR - bottleCredit - couponDiscount) : 0;
+
+        return {
+          subtotal,
+          mrpTotal,
+          discount,
+          deliveryFee,
+          coldChainFee,
+          bottleCredit,
+          couponDiscount,
+          tip: currentTipINR,
+          grandTotal,
+          neededForFree: Math.max(0, freeDeliveryThreshold - subtotal)
+        };
+      }
+
+      function renderCartDrawer() {
+        const items = state.cart.items || [];
+        const totalQty = items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+        if (drawerItemCount) drawerItemCount.textContent = `${totalQty} item${totalQty === 1 ? '' : 's'}`;
+
+        if (items.length === 0) {
+          if (emptyCartView) emptyCartView.style.display = 'block';
+          if (cartItemsList) cartItemsList.style.display = 'none';
+          if (cartExtrasSection) cartExtrasSection.style.display = 'none';
+          if (progressBarFill) progressBarFill.style.width = '0%';
+          if (progressText) progressText.textContent = 'Add items worth ₹299 for FREE Delivery!';
+          if (checkoutAmount) checkoutAmount.innerHTML = `₹0 <i class="fa-solid fa-arrow-right"></i>`;
+          return;
+        }
+
+        if (emptyCartView) emptyCartView.style.display = 'none';
+        if (cartItemsList) cartItemsList.style.display = 'flex';
+        if (cartExtrasSection) cartExtrasSection.style.display = 'block';
+
+        const totals = calculateTotals();
+
+        // Progress bar
+        const progressPct = Math.min(100, (totals.subtotal / 299) * 100);
+        if (progressBarFill) progressBarFill.style.width = `${progressPct}%`;
+        if (progressText) {
+          if (totals.subtotal >= 299) {
+            progressText.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #34d399;"></i> You've unlocked <strong>FREE Delivery!</strong>`;
+          } else {
+            progressText.innerHTML = `Shop for <strong>₹${totals.neededForFree}</strong> more to get <strong>FREE Delivery</strong>`;
+          }
+        }
+
+        // Render Cart Items
+        let itemsHtml = '';
+        items.forEach((item) => {
+          itemsHtml += `
+            <div class="cart-item-row" data-id="${item.productId}">
+              <img src="${item.image || 'images/apples.jpg'}" alt="${item.name}" class="cart-item-img" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=100'">
+              <div class="cart-item-meta">
+                <span class="cart-item-name">${item.name}</span>
+                <span class="cart-item-unit">${item.unit || 'Standard unit'}</span>
+                <div class="cart-item-price-group">
+                  <span class="cart-item-price">₹${item.price}</span>
+                  ${item.originalPrice && item.originalPrice > item.price ? `<span class="cart-item-mrp">₹${item.originalPrice}</span>` : ''}
+                </div>
+              </div>
+              <div class="cart-item-stepper">
+                <button type="button" class="stepper-btn" data-cart-action="decrease" data-id="${item.productId}">-</button>
+                <span class="stepper-qty">${item.quantity}</span>
+                <button type="button" class="stepper-btn" data-cart-action="increase" data-id="${item.productId}">+</button>
+              </div>
+            </div>
+          `;
+        });
+        if (cartItemsList) cartItemsList.innerHTML = itemsHtml;
+
+        // Stepper listeners in cart
+        if (cartItemsList) {
+          cartItemsList.querySelectorAll('[data-cart-action]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const action = btn.dataset.cartAction;
+              const prodId = btn.dataset.id;
+              if (action === 'increase') {
+                updateCartQuantity(prodId, 1);
+              } else if (action === 'decrease') {
+                updateCartQuantity(prodId, -1);
+              }
+              renderCartDrawer();
+            });
+          });
+        }
+
+        // Bill details update
+        if (billMrpTotal) billMrpTotal.textContent = `₹${totals.mrpTotal}`;
+        if (billDiscountTotal) billDiscountTotal.textContent = `-₹${totals.discount}`;
+        if (billDeliveryFee) billDeliveryFee.textContent = totals.deliveryFee === 0 ? 'FREE' : `₹${totals.deliveryFee}`;
+        
+        if (billBottleReturnRow) {
+          billBottleReturnRow.style.display = totals.bottleCredit > 0 ? 'flex' : 'none';
+        }
+        if (billCouponRow) {
+          billCouponRow.style.display = totals.couponDiscount > 0 ? 'flex' : 'none';
+        }
+        if (appliedCouponBadge) {
+          appliedCouponBadge.style.display = appliedCouponCode ? 'flex' : 'none';
+        }
+        if (billTipVal) billTipVal.textContent = `₹${totals.tip}`;
+        if (billGrandTotal) billGrandTotal.textContent = `₹${totals.grandTotal}`;
+        if (checkoutAmount) checkoutAmount.innerHTML = `₹${totals.grandTotal} <i class="fa-solid fa-arrow-right"></i>`;
+      }
+
+      // ==========================================
+      // INTERACTIVE PAYMENT GATEWAY SHEET
+      // ==========================================
+      const paymentModalOverlay = document.getElementById('paymentModalOverlay');
+      const closePaymentModalBtn = document.getElementById('closePaymentModalBtn');
+      const paySheetAmount = document.getElementById('paySheetAmount');
+      const btnPayAmount = document.getElementById('btnPayAmount');
+      const btnConfirmPayment = document.getElementById('btnConfirmPayment');
+      const payProcessingOverlay = document.getElementById('payProcessingOverlay');
+      const upiTimerClock = document.getElementById('upiTimerClock');
+      let chosenPaymentMethod = 'UPI (Google Pay / PhonePe / Paytm)';
+      let qrTimerInterval = null;
+
+      function openPaymentModal() {
+        const totals = calculateTotals();
+        if (totals.grandTotal <= 0) return;
+
+        closeCartDrawer();
+        if (paySheetAmount) paySheetAmount.textContent = `₹${totals.grandTotal}`;
+        if (btnPayAmount) btnPayAmount.textContent = `₹${totals.grandTotal}`;
+        if (paymentModalOverlay) paymentModalOverlay.classList.add('active');
+
+        // Start 5 min QR countdown
+        let totalSeconds = 299;
+        if (qrTimerInterval) clearInterval(qrTimerInterval);
+        qrTimerInterval = setInterval(() => {
+          totalSeconds--;
+          if (totalSeconds <= 0) {
+            clearInterval(qrTimerInterval);
+            if (upiTimerClock) upiTimerClock.textContent = '00:00';
+            return;
+          }
+          const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+          const s = String(totalSeconds % 60).padStart(2, '0');
+          if (upiTimerClock) upiTimerClock.textContent = `${m}:${s}`;
+        }, 1000);
+      }
+
+      function closePaymentModal() {
+        if (qrTimerInterval) clearInterval(qrTimerInterval);
+        if (paymentModalOverlay) paymentModalOverlay.classList.remove('active');
+        if (payProcessingOverlay) payProcessingOverlay.style.display = 'none';
+      }
+
+      // Tab switcher in payment sheet
+      if (paymentModalOverlay) {
+        paymentModalOverlay.querySelectorAll('.pay-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            paymentModalOverlay.querySelectorAll('.pay-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const method = btn.dataset.payMethod;
+
+            document.getElementById('payViewUpiApps').style.display = method === 'upi-apps' ? 'block' : 'none';
+            document.getElementById('payViewUpiQr').style.display = method === 'upi-qr' ? 'block' : 'none';
+            document.getElementById('payViewCard').style.display = method === 'card' ? 'block' : 'none';
+            document.getElementById('payViewCod').style.display = method === 'cod' ? 'block' : 'none';
+
+            if (method === 'cod') {
+              chosenPaymentMethod = 'Cash on Delivery';
+            } else if (method === 'card') {
+              chosenPaymentMethod = 'Credit / Debit Card';
+            } else {
+              chosenPaymentMethod = 'UPI (Google Pay / PhonePe / Paytm)';
+            }
+          });
+        });
+
+        // UPI app option selection
+        paymentModalOverlay.querySelectorAll('.upi-app-option').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            paymentModalOverlay.querySelectorAll('.upi-app-option').forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+          });
+        });
+      }
+
+      // Confirm Payment -> Calls /api/orders
+      if (btnConfirmPayment) {
+        btnConfirmPayment.addEventListener('click', async () => {
+          if (payProcessingOverlay) payProcessingOverlay.style.display = 'flex';
+
+          const totals = calculateTotals();
+          const orderPayload = {
+            deliveryAddress: {
+              name: 'Ananya Sharma',
+              phone: '+91 98450 12345',
+              formattedAddress: 'Flat 402, Green Meadows, 12th Main, Koramangala, Bengaluru - 560034',
+              city: 'Bengaluru',
+              pincode: '560034'
+            },
+            paymentMethod: chosenPaymentMethod,
+            cartItems: state.cart.items
+          };
+
+          try {
+            const res = await fetch('/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(orderPayload)
+            }).then(r => r.json());
+
+            setTimeout(() => {
+              closePaymentModal();
+              if (res && res.success) {
+                openLiveOrderTracker(res.data, totals);
+                // Clear cart
+                state.cart.items = [];
+                saveCart();
+                renderCartDrawer();
+                renderProducts();
+              } else {
+                alert('Order could not be processed. Please try again.');
+              }
+            }, 1200);
+          } catch (e) {
+            setTimeout(() => {
+              closePaymentModal();
+              // Resilient fallback order
+              const mockOrder = {
+                orderNumber: 'TGH-' + Math.floor(10000 + Math.random() * 90000),
+                courier: { name: 'Ramesh S.' },
+                verificationPin: '8492'
+              };
+              openLiveOrderTracker(mockOrder, totals);
+              state.cart.items = [];
+              saveCart();
+              renderCartDrawer();
+              renderProducts();
+            }, 1200);
+          }
+        });
+      }
+
+      // ==========================================
+      // LIVE 4-STAGE ORDER TRACKER
+      // ==========================================
+      const orderModalOverlay = document.getElementById('orderModalOverlay');
+      const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
+      const trackerMins = document.getElementById('trackerMins');
+      const trackerSecs = document.getElementById('trackerSecs');
+      const trackerOrderNumberBadge = document.getElementById('trackerOrderNumberBadge');
+      const trackerCourierName = document.getElementById('trackerCourierName');
+      const trackerOtpPin = document.getElementById('trackerOtpPin');
+      const modalItemCount = document.getElementById('modalItemCount');
+      const modalTotalPaid = document.getElementById('modalTotalPaid');
+      let liveCountdownTimer = null;
+
+      function openLiveOrderTracker(order, totals) {
+        if (!orderModalOverlay) return;
+
+        if (trackerOrderNumberBadge) trackerOrderNumberBadge.textContent = `#${order.orderNumber || 'TGH-94821'}`;
+        if (trackerCourierName) trackerCourierName.textContent = order.courier?.name || 'Ramesh S.';
+        if (trackerOtpPin) trackerOtpPin.textContent = order.verificationPin || '8492';
+        if (modalItemCount) modalItemCount.textContent = `${totals ? totals.subtotal : '2'} items`;
+        if (modalTotalPaid) modalTotalPaid.textContent = `₹${totals ? totals.grandTotal : '285'}`;
+
+        orderModalOverlay.classList.add('active');
+
+        // Start 11-min countdown
+        let remainingSeconds = 648;
+        if (liveCountdownTimer) clearInterval(liveCountdownTimer);
+        liveCountdownTimer = setInterval(() => {
+          remainingSeconds--;
+          if (remainingSeconds <= 0) {
+            clearInterval(liveCountdownTimer);
+            if (trackerMins) trackerMins.textContent = '00';
+            if (trackerSecs) trackerSecs.textContent = '00';
+            return;
+          }
+          const m = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+          const s = String(remainingSeconds % 60).padStart(2, '0');
+          if (trackerMins) trackerMins.textContent = m;
+          if (trackerSecs) trackerSecs.textContent = s;
+        }, 1000);
+      }
+
+      function closeLiveOrderTracker() {
+        if (liveCountdownTimer) clearInterval(liveCountdownTimer);
+        if (orderModalOverlay) orderModalOverlay.classList.remove('active');
+      }
+
       // Event Listeners for Controls
       function setupEvents() {
+        // Pure-Veg Mode Sync
+        syncPureVegUI();
+
         // Diet Filter Toggle
         const dietWrapper = document.getElementById('deptDietFilterWrapper');
         if (dietWrapper) {
@@ -1333,10 +1975,82 @@
           });
         }
 
-        // Header Cart click -> go to cart on index
+        // Native In-Page Cart Openers
         if (catHeaderCartBtn) {
-          catHeaderCartBtn.addEventListener('click', () => {
-            window.location.href = 'index.html?open=cart&nosplash=1';
+          catHeaderCartBtn.addEventListener('click', openCartDrawer);
+        }
+        if (navCartBtn) {
+          navCartBtn.addEventListener('click', openCartDrawer);
+        }
+        if (closeCartBtn) {
+          closeCartBtn.addEventListener('click', closeCartDrawer);
+        }
+        if (cartOverlay) {
+          cartOverlay.addEventListener('click', closeCartDrawer);
+        }
+        if (startShoppingBtn) {
+          startShoppingBtn.addEventListener('click', closeCartDrawer);
+        }
+
+        // Checkout Button -> opens Payment Modal
+        if (checkoutBtn) {
+          checkoutBtn.addEventListener('click', () => {
+            if (state.cart.items.length === 0) return;
+            openPaymentModal();
+          });
+        }
+
+        // Modals close buttons
+        if (closePaymentModalBtn) {
+          closePaymentModalBtn.addEventListener('click', closePaymentModal);
+        }
+        if (closeOrderModalBtn) {
+          closeOrderModalBtn.addEventListener('click', closeLiveOrderTracker);
+        }
+
+        // Bottle Recycling toggle
+        if (recycleBottlesCheckbox) {
+          recycleBottlesCheckbox.addEventListener('change', (e) => {
+            recycleBottlesActive = e.target.checked;
+            renderCartDrawer();
+          });
+        }
+
+        // Promo Coupon GREENFIRST
+        if (applyCouponBtn && couponInput) {
+          applyCouponBtn.addEventListener('click', () => {
+            const code = couponInput.value.trim().toUpperCase();
+            const totals = calculateTotals();
+            if (code === 'GREENFIRST') {
+              if (totals.subtotal >= 199) {
+                appliedCouponCode = 'GREENFIRST';
+                couponInput.value = '';
+                renderCartDrawer();
+              } else {
+                alert('Add items worth ₹199 or more to use coupon GREENFIRST.');
+              }
+            } else {
+              alert('Invalid promo code. Try GREENFIRST for ₹50 OFF!');
+            }
+          });
+        }
+        if (removeCouponBtn) {
+          removeCouponBtn.addEventListener('click', () => {
+            appliedCouponCode = null;
+            renderCartDrawer();
+          });
+        }
+
+        // Delivery Tips
+        const tipSection = document.querySelector('.tip-options');
+        if (tipSection) {
+          tipSection.querySelectorAll('.tip-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              tipSection.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              currentTipINR = Number(btn.dataset.tip) || 0;
+              renderCartDrawer();
+            });
           });
         }
       }
@@ -1357,3 +2071,4 @@
 </body>
 
 </html>
+

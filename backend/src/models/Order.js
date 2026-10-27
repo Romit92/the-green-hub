@@ -12,7 +12,7 @@ const orderItemSchema = new mongoose.Schema({
   },
   thumbnail: {
     type: String,
-    required: true
+    default: ''
   },
   quantity: {
     type: Number,

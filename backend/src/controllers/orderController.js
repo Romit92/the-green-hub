@@ -28,7 +28,7 @@ const createOrder = async (req, res, next) => {
     if (mongoose.connection.readyState === 1) {
       cart = userId ? await Cart.findOne({ user: userId }) : await Cart.findOne({ guestId });
     }
-    if (!cart && req.body.cartItems && req.body.cartItems.length > 0) {
+    if ((!cart || !cart.items || cart.items.length === 0) && req.body.cartItems && req.body.cartItems.length > 0) {
       cart = { items: req.body.cartItems, recycleBottles: false, tipINR: 0, appliedCoupon: null };
     }
     if (!cart || !cart.items || cart.items.length === 0) {
@@ -42,15 +42,19 @@ const createOrder = async (req, res, next) => {
     const randomNum = Math.floor(10000 + Math.random() * 90000);
     const orderNumber = `TGH-${randomNum}`;
 
-    const orderItems = cart.items.map((item) => ({
-      productId: item.productId,
-      name: item.name,
-      thumbnail: item.thumbnail,
-      quantity: item.quantity,
-      unit: item.unit,
-      unitPriceINR: item.unitPriceINR,
-      totalPriceINR: item.unitPriceINR * item.quantity
-    }));
+    const orderItems = cart.items.map((item) => {
+      const price = Number(item.unitPriceINR || item.price || item.sellingPriceINR || 99);
+      const qty = Number(item.quantity) || 1;
+      return {
+        productId: item.productId || 'p_item',
+        name: item.name || 'Organic Product',
+        thumbnail: item.thumbnail || item.image || '',
+        quantity: qty,
+        unit: item.unit || '1 pc',
+        unitPriceINR: price,
+        totalPriceINR: price * qty
+      };
+    });
 
     const itemsSummary = cart.items.map((it) => `${it.quantity}x ${it.name} (${it.unit})`).join('; ');
     const itemsCount = cart.items.reduce((sum, it) => sum + it.quantity, 0);

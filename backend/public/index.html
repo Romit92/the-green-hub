@@ -104,6 +104,13 @@
         </div>
 
         <div class="nav-actions">
+          <!-- Storewide 100% Pure Veg Switch Toggle -->
+          <button class="pure-veg-toggle-btn active" id="pureVegToggleBtn" type="button" title="Toggle 100% Pure Veg Mode">
+            <span class="veg-indicator-dot"></span>
+            <span>Pure Veg</span>
+            <span class="veg-pill-badge" id="pureVegBadge">ON</span>
+          </button>
+
           <a href="categories.html" class="nav-action-btn" id="categoriesHeaderBtn" title="Browse Categories">
             <i class="fa-solid fa-table-cells-large"></i>
             <span>Categories</span>
@@ -350,56 +357,244 @@
     </div>
   </aside>
 
-  <!-- Order Success Modal -->
+  <!-- Interactive Payment Gateway Sheet Modal -->
+  <div class="modal-overlay" id="paymentModalOverlay">
+    <div class="payment-sheet-card">
+      <button class="modal-close-btn" id="closePaymentModalBtn" aria-label="Close payment"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="payment-amount-hero">
+        <div>
+          <div class="pay-amount-label">Grand Total to Pay</div>
+          <div style="font-size: 11px; color: #34d399;"><i class="fa-solid fa-bolt"></i> Instant 11-Min Delivery</div>
+        </div>
+        <div class="pay-amount-val" id="paySheetAmount">₹0</div>
+      </div>
+
+      <div class="payment-methods-tabs">
+        <button class="pay-tab-btn active" data-pay-method="upi-apps"><i class="fa-solid fa-mobile-screen-button"></i> UPI Apps</button>
+        <button class="pay-tab-btn" data-pay-method="upi-qr"><i class="fa-solid fa-qrcode"></i> UPI QR</button>
+        <button class="pay-tab-btn" data-pay-method="card"><i class="fa-solid fa-credit-card"></i> Card</button>
+        <button class="pay-tab-btn" data-pay-method="cod"><i class="fa-solid fa-money-bill-wave"></i> COD</button>
+      </div>
+
+      <!-- UPI Apps View -->
+      <div class="pay-view-pane" id="payViewUpiApps">
+        <div class="upi-apps-row">
+          <div class="upi-app-option selected" data-app="gpay">
+            <div class="upi-app-icon upi-gpay"><i class="fa-brands fa-google"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">Google Pay</div>
+              <div style="font-size: 10px; color: #34d399;">Instant UPI</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="phonepe">
+            <div class="upi-app-icon upi-phonepe"><i class="fa-solid fa-p"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">PhonePe</div>
+              <div style="font-size: 10px; color: #34d399;">Fast Checkout</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="paytm">
+            <div class="upi-app-icon upi-paytm"><i class="fa-solid fa-wallet"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">Paytm UPI</div>
+              <div style="font-size: 10px; color: #34d399;">Postpaid / UPI</div>
+            </div>
+          </div>
+          <div class="upi-app-option" data-app="cred">
+            <div class="upi-app-icon upi-cred"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;">CRED Pay</div>
+              <div style="font-size: 10px; color: #34d399;">Cashback active</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPI QR View -->
+      <div class="pay-view-pane" id="payViewUpiQr" style="display: none;">
+        <div class="upi-qr-card">
+          <div class="upi-qr-frame">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi%3A%2F%2Fpay%3Fpa%3Dgreenly%40icici%26pn%3DGreenly%2520Grocery%26cu%3DINR" alt="UPI QR">
+          </div>
+          <div class="upi-timer-badge"><i class="fa-solid fa-stopwatch"></i> Expires in <span id="upiTimerClock">04:59</span></div>
+          <div style="font-size: 11.5px; color: #9ca3af; margin-top: 8px;">Scan with Google Pay, PhonePe, Paytm, or BHIM</div>
+        </div>
+      </div>
+
+      <!-- Card View -->
+      <div class="pay-view-pane" id="payViewCard" style="display: none;">
+        <div style="background: rgba(255,255,255,0.05); padding: 14px; border-radius: 14px; margin-bottom: 16px;">
+          <input type="text" placeholder="Card Number (4532 •••• •••• 9841)" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; margin-bottom: 8px; box-sizing: border-box;">
+          <div style="display: flex; gap: 8px;">
+            <input type="text" placeholder="MM/YY" style="flex: 1; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; box-sizing: border-box;">
+            <input type="password" placeholder="CVV" maxlength="3" style="width: 80px; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; box-sizing: border-box;">
+          </div>
+        </div>
+      </div>
+
+      <!-- COD View -->
+      <div class="pay-view-pane" id="payViewCod" style="display: none;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(52, 211, 153, 0.3); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: center;">
+          <i class="fa-solid fa-handshake" style="font-size: 28px; color: #34d399; margin-bottom: 8px;"></i>
+          <div style="font-size: 14px; font-weight: 700; color: #fff;">Cash / UPI on Delivery</div>
+          <div style="font-size: 11.5px; color: #9ca3af; margin-top: 4px;">Pay with cash or scan delivery partner's QR code when your groceries arrive in 11 minutes.</div>
+        </div>
+      </div>
+
+      <!-- Submit Payment Button -->
+      <button class="auth-primary-btn" id="btnConfirmPayment" type="button">
+        <i class="fa-solid fa-lock"></i> Pay <span id="btnPayAmount">₹0</span> Securely
+      </button>
+
+      <!-- Processing State Overlay -->
+      <div class="pay-processing-state" id="payProcessingOverlay" style="display: none;">
+        <div class="pay-spinner"></div>
+        <div style="font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px;">Confirming Payment...</div>
+        <div style="font-size: 12px; color: #34d399;"><i class="fa-solid fa-shield-check"></i> 256-Bit Encrypted Greenly Gateway</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live 4-Stage Order Progression & Countdown Tracker Modal -->
   <div class="modal-overlay" id="orderModalOverlay">
-    <div class="modal-card">
-      <div class="modal-success-icon">
-        <i class="fa-solid fa-circle-check"></i>
-      </div>
-      <h2>Order Placed Successfully!</h2>
-      <p class="order-num-text">Order ID: <strong id="modalOrderNum">#GRN-84920</strong></p>
+    <div class="live-tracker-sheet">
+      <button class="modal-close-btn" id="closeModalBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
 
-      <!-- Order Status Timeline -->
-      <div class="order-timeline">
-        <div class="timeline-step completed">
-          <div class="step-icon"><i class="fa-solid fa-check"></i></div>
-          <div class="step-details">
-            <strong>Order Received</strong>
-            <span>Items verified for quality</span>
+      <!-- ETA Hero Banner with Live Countdown -->
+      <div class="tracker-eta-hero">
+        <div>
+          <div class="eta-label"><i class="fa-solid fa-bolt" style="color: #34d399;"></i> Delivery in Progress</div>
+          <div class="eta-timer-display" id="trackerEtaCountdown">
+            <span id="trackerMins">10</span>:<span id="trackerSecs">48</span>
           </div>
         </div>
-        <div class="timeline-step active">
-          <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
-          <div class="step-details">
-            <strong>Packing at Dark Store</strong>
-            <span>Cold-chain packed at 4°C</span>
-          </div>
-        </div>
-        <div class="timeline-step">
-          <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
-          <div class="step-details">
-            <strong>Out for Express Delivery</strong>
-            <span>Estimated in 12 mins</span>
-          </div>
+        <div style="text-align: right;">
+          <div class="eta-ev-badge"><i class="fa-solid fa-motorcycle"></i> EV Express</div>
+          <div style="font-size: 11px; color: #9ca3af; margin-top: 4px;" id="modalOrderNum">#TGH-84920</div>
         </div>
       </div>
 
-      <div class="modal-summary-box">
-        <div class="summary-line">
-          <span>Items Ordered:</span>
-          <strong id="modalItemCount">3 items</strong>
+      <!-- 4-Stage Live Progression Timeline -->
+      <div class="tracker-4stages-timeline">
+        <div class="tracker-stage-item completed" id="stage1Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-check"></i></div>
+          <div class="stage-title">Order Confirmed</div>
+          <div class="stage-desc">Items verified for quality & freshness</div>
         </div>
-        <div class="summary-line">
-          <span>Total Paid:</span>
-          <strong id="modalTotalPaid">₹294</strong>
+        <div class="tracker-stage-item completed" id="stage2Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-box-open"></i></div>
+          <div class="stage-title">Packing at Dark Store</div>
+          <div class="stage-desc">Cold-chain insulated packing at 4°C</div>
         </div>
-        <div class="summary-line">
-          <span>Payment Method:</span>
-          <strong>UPI / Pay on Delivery</strong>
+        <div class="tracker-stage-item active" id="stage3Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-motorcycle"></i></div>
+          <div class="stage-title">Out for Express Delivery</div>
+          <div class="stage-desc" id="stage3CourierDesc">Ramesh S. is riding to your location</div>
+        </div>
+        <div class="tracker-stage-item" id="stage4Node">
+          <div class="tracker-stage-dot"><i class="fa-solid fa-house-chimney"></i></div>
+          <div class="stage-title">Arrived at Doorstep</div>
+          <div class="stage-desc">Verification PIN: <strong style="color: #34d399; letter-spacing: 0.1em;" id="trackerOtpPin">8492</strong></div>
         </div>
       </div>
 
-      <button class="btn-primary" id="closeModalBtn">Back to Shopping</button>
+      <!-- Courier Contact & Vehicle Details -->
+      <div class="tracker-courier-row">
+        <div class="courier-info-left">
+          <div class="courier-avatar-circle"><i class="fa-solid fa-user-ninja"></i></div>
+          <div>
+            <div style="font-size: 14px; font-weight: 800; color: #fff;" id="trackerCourierName">Ramesh S.</div>
+            <div style="font-size: 11px; color: #34d399;"><i class="fa-solid fa-star"></i> 4.9 Rating • Electric Scooter (EV)</div>
+          </div>
+        </div>
+        <button class="courier-call-btn" id="btnCallCourier" title="Call Delivery Partner"><i class="fa-solid fa-phone"></i></button>
+      </div>
+
+      <!-- Order Summary Footnote -->
+      <div style="display: flex; justify-content: space-between; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #9ca3af;">
+        <span>Items: <strong style="color: #fff;" id="modalItemCount">2 items</strong></span>
+        <span>Amount Paid: <strong style="color: #34d399;" id="modalTotalPaid">₹0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Authentication & Quick OTP Modal -->
+  <div class="modal-overlay" id="authModalOverlay">
+    <div class="auth-modal-card">
+      <button class="modal-close-btn" id="closeAuthModalBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+
+      <div class="auth-header">
+        <div class="auth-logo-badge"><i class="fa-solid fa-leaf"></i></div>
+        <h3 class="auth-title">Welcome to Greenly</h3>
+        <p class="auth-sub">Farm-fresh groceries delivered in 11 minutes</p>
+      </div>
+
+      <div class="auth-tabs-row">
+        <button type="button" class="auth-tab-btn active" id="tabAuthPhone"><i class="fa-solid fa-phone"></i> Mobile OTP</button>
+        <button type="button" class="auth-tab-btn" id="tabAuthEmail"><i class="fa-solid fa-envelope"></i> Email / Password</button>
+      </div>
+
+      <!-- Phone OTP Flow View -->
+      <div id="authPhoneView">
+        <div class="auth-input-group" id="phoneInputStep">
+          <label class="auth-input-label">Mobile Number</label>
+          <div class="auth-phone-field">
+            <span class="auth-country-code"><i class="fa-solid fa-flag"></i> +91</span>
+            <input type="tel" id="authPhoneInput" class="auth-input-control" placeholder="Enter 10-digit number" maxlength="10">
+          </div>
+          <button type="button" class="auth-primary-btn" id="btnGetOtp">
+            <span>Get Verification Code</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- 6-digit OTP Input Step -->
+        <div class="auth-input-group" id="phoneOtpStep" style="display: none;">
+          <div style="text-align: center; margin-bottom: 12px;">
+            <div style="font-size: 13px; color: #fff;">Enter OTP sent to <strong id="otpDisplayPhone">+91 ••••••••••</strong></div>
+            <div style="font-size: 11px; color: #34d399; margin-top: 4px;">Use demo code: <strong>123456</strong></div>
+          </div>
+          <div class="otp-box-row">
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="0" autofocus>
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="1">
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="2">
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="3">
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="4">
+            <input type="text" class="otp-digit-input" maxlength="1" data-idx="5">
+          </div>
+          <button type="button" class="auth-primary-btn" id="btnVerifyOtp">
+            <i class="fa-solid fa-circle-check"></i> Verify &amp; Login
+          </button>
+          <button type="button" class="auth-dismiss-guest" id="btnResendOtp">Resend code</button>
+        </div>
+      </div>
+
+      <!-- Email / Password View -->
+      <div id="authEmailView" style="display: none;">
+        <div class="auth-input-group">
+          <label class="auth-input-label">Full Name</label>
+          <div class="auth-regular-field">
+            <input type="text" id="authEmailName" class="auth-input-control" placeholder="Your name (e.g. Rahul Sharma)">
+          </div>
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">Email Address</label>
+          <div class="auth-regular-field">
+            <input type="email" id="authEmailInput" class="auth-input-control" placeholder="name@example.com">
+          </div>
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-input-label">Password</label>
+          <div class="auth-regular-field">
+            <input type="password" id="authPasswordInput" class="auth-input-control" placeholder="••••••••">
+          </div>
+        </div>
+        <button type="button" class="auth-primary-btn" id="btnEmailLogin">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Login / Register
+        </button>
+      </div>
+
+      <button type="button" class="auth-dismiss-guest" id="btnContinueGuest">Continue shopping as Guest</button>
     </div>
   </div>
 
@@ -547,6 +742,17 @@
       <div class="profile-modal-body">
         <!-- View 1: Main Profile Dashboard -->
         <div id="profileMainView">
+          <!-- Guest Login Prompt -->
+          <div class="guest-login-banner" id="guestLoginBanner" style="display: none; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #fff;"><i class="fa-solid fa-user-clock" style="color: #34d399;"></i> Shopping as Guest</div>
+              <div style="font-size: 11px; color: #9ca3af;">Log in with mobile OTP to save addresses &amp; earn eco-credits</div>
+            </div>
+            <button type="button" class="auth-primary-btn" id="btnOpenAuthFromProfile" style="width: auto; padding: 8px 14px; margin: 0; font-size: 12px; white-space: nowrap;">
+              Log In
+            </button>
+          </div>
+
           <!-- User Identity Card -->
           <div class="profile-user-card">
             <div class="profile-avatar-wrap">
