@@ -13,7 +13,7 @@
 @media (max-width: 640px) {
   :root {
     --m-pad: 14px;
-    --m-nav-h: 62px;
+    --m-nav-h: 80px;
     --m-green: #10b981;
     --m-green-soft: #34d399;
     --m-card: rgba(16, 34, 24, 0.92);
@@ -274,23 +274,7 @@
   .products-grid .qty-control-btn .qty-val,
   body.categories-page .qty-control-btn .qty-val { color: #04170d !important; font-weight: 800; font-size: 13px; min-width: 18px; text-align: center; }
 
-  /* ---------------- Bottom nav (docked) ---------------- */
-  .mobile-bottom-nav {
-    left: 0 !important; right: 0 !important; bottom: 0 !important;
-    max-width: none !important; width: 100% !important; margin: 0 !important;
-    height: calc(var(--m-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 0 4px env(safe-area-inset-bottom, 0px) !important;
-    border-radius: 0 !important;
-    background: rgba(8, 17, 11, 0.98) !important;
-    -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important;
-    border: 0 !important;
-    border-top: 1px solid rgba(52, 211, 153, 0.25) !important;
-    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
-    box-sizing: border-box;
-  }
-  .mobile-nav-item { font-size: 11px !important; gap: 4px !important; min-height: 48px; color: rgba(255, 255, 255, 0.62) !important; }
-  .mobile-nav-item i { font-size: 19px !important; }
-  .mobile-nav-item.active { color: var(--m-green-soft) !important; }
+  /* ---------------- Bottom nav: floating glass pill (styles.css) ---------------- */
   .mobile-nav-badge { top: -6px !important; right: -9px !important; }
 
   /* Sticky cart bar sits right above the nav */
