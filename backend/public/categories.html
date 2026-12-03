@@ -780,6 +780,23 @@
         gap: 14px;
       }
     }
+  
+    /* ---- Phone layout: two-row header so nothing is pushed off-screen ---- */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 600px) {
+      .cat-nav-header {
+        height: auto;
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 8px 12px 10px;
+      }
+      .cat-header-info { flex: 1 1 auto; min-width: 0; }
+      .cat-header-search-wrap { order: 5; flex: 1 1 100%; min-width: 0; }
+      .cat-header-search-wrap input { height: 38px; }
+      .cat-header-cart { margin-left: auto; }
+      .cat-pure-veg-toggle { flex-shrink: 0; }
+      .cat-dual-viewport { height: calc(100vh - 104px); height: calc(100dvh - 104px); }
+    }
   </style>
 </head>
 

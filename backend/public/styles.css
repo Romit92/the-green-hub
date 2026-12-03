@@ -3947,7 +3947,7 @@ body.product-detail-open {
 
 .product-detail-grid {
   display: grid;
-  grid-template-columns: 350px 1fr;
+  grid-template-columns: 350px minmax(0, 1fr);
   gap: 30px;
   align-items: start;
 }
@@ -5821,7 +5821,7 @@ body.product-detail-open {
   }
 
   .product-detail-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 18px !important;
   }
 
@@ -7205,3 +7205,37 @@ mark {
 .detail-gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .detail-gallery-thumb.active { border-color: #34d399; opacity: 1; }
 @media (hover: none) { .detail-gallery-nav { display: none !important; } }
+
+/* ---- Responsive hardening (phone first) ---- */
+.product-detail-grid > *,
+.detail-media-column > *,
+.detail-info-column > * { min-width: 0; max-width: 100%; }
+.product-detail-modal-body { overflow-x: hidden; }
+.detail-image-card { max-width: 100%; box-sizing: border-box; }
+img, video { max-width: 100%; }
+
+@media (max-width: 480px) {
+  .detail-image-card { padding: 12px; border-radius: 20px; }
+  .detail-trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-gallery-counter { right: 8px; bottom: 8px; }
+  .detail-gallery-dots { bottom: 10px; }
+  .detail-gallery-thumb { width: 48px; height: 48px; border-radius: 10px; }
+  .detail-quality-tag, .detail-discount-tag { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detail-speed-pill { font-size: 11.5px; padding: 8px 10px; }
+  .detail-meta-row { flex-wrap: wrap; row-gap: 6px; }
+  .detail-product-title { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .product-detail-modal-card { padding-left: 14px !important; padding-right: 14px !important; }
+}
+
+/* Payment sheet close button (was unstyled and floated at the top-left) */
+.payment-sheet-card { position: relative; }
+.payment-sheet-card > .modal-close-btn {
+  position: absolute; top: 10px; right: 12px; z-index: 5;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff; cursor: pointer; font-size: 14px;
+}
+.payment-sheet-card > .payment-amount-hero { margin-top: 30px; }
