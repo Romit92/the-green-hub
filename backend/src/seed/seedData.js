@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const Category = require('../models/Category');
 const Product = require('../models/Product');
+const productGalleries = require('./productImages.json');
 
 dotenv.config();
 
@@ -643,5 +644,15 @@ const seedDB = async () => {
 if (require.main === module) {
   seedDB();
 }
+
+// Attach a 3-7 photo gallery to every product. `thumbnail` and the legacy
+// single-image usage stay in sync with the first gallery image.
+products.forEach((product) => {
+  const gallery = productGalleries[product.productId];
+  if (Array.isArray(gallery) && gallery.length > 0) {
+    product.images = gallery.slice(0, 7);
+    product.thumbnail = product.images[0];
+  }
+});
 
 module.exports = { categories, products };
