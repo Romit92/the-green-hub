@@ -1,37 +1,96 @@
 package com.example.data.repository
 
+import androidx.room.withTransaction
 import com.example.data.local.AppDatabase
+import com.example.data.local.CachedCategoryEntity
+import com.example.data.local.CachedProductEntity
 import com.example.data.local.CartItemEntity
 import com.example.data.local.OrderEntity
 import com.example.data.model.Address
 import com.example.data.model.CartItem
 import com.example.data.model.CartTotals
 import com.example.data.model.Category
-import com.example.data.model.Order
-import com.example.data.model.OrderItem
 import com.example.data.model.Product
+import com.example.data.remote.ApiEnvelope
+import com.example.data.remote.ApiService
+import com.example.data.remote.CartItemRequest
+import com.example.data.remote.CreateOrderRequest
+import com.example.data.remote.DeliveryAddressRequest
+import com.example.data.remote.LoginRequest
+import com.example.data.remote.RegisterRequest
+import com.example.data.remote.SessionStore
+import com.example.data.remote.UpdateStatusRequest
+import com.example.data.remote.UserDto
+import com.example.data.remote.toCategory
+import com.example.data.remote.toEntity
+import com.example.data.remote.toProduct
+import com.google.gson.Gson
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import java.util.UUID
+import retrofit2.HttpException
 
-class GroceryRepository(private val database: AppDatabase) {
+class GroceryRepository(
+    private val database: AppDatabase,
+    private val api: ApiService,
+    private val session: SessionStore
+) {
 
     private val cartDao = database.cartDao()
     private val orderDao = database.orderDao()
+    private val catalogDao = database.catalogDao()
+    private val gson = Gson()
+
+    // Catalog comes from the backend; Room keeps the last good copy for offline use.
+    @Volatile private var categoriesCache: List<Category> = emptyList()
+    @Volatile private var productsCache: List<Product> = emptyList()
 
     // Terms used for vegetarian category compliance
     private val bannedTerms = listOf("meat", "chicken", "mutton", "fish", "seafood", "pork", "beef", "bacon", "prawn")
 
+    suspend fun loadCachedCatalog() {
+        val cachedCategories = catalogDao.getCategories().mapNotNull {
+            try { gson.fromJson(it.json, Category::class.java) } catch (e: Exception) { null }
+        }
+        val cachedProducts = catalogDao.getProducts().mapNotNull {
+            try { gson.fromJson(it.json, Product::class.java) } catch (e: Exception) { null }
+        }
+        if (cachedCategories.isNotEmpty()) categoriesCache = cachedCategories
+        if (cachedProducts.isNotEmpty()) productsCache = cachedProducts
+    }
+
+    // Returns true when the backend answered and the cache was replaced.
+    suspend fun refreshCatalog(): Boolean {
+        return try {
+            val categories = api.getCategories().data.orEmpty().mapNotNull { it.toCategory() }
+            val products = api.getProducts().data?.products.orEmpty().mapNotNull { it.toProduct() }
+            if (categories.isEmpty() && products.isEmpty()) return false
+            database.withTransaction {
+                catalogDao.clearCategories()
+                catalogDao.clearProducts()
+                catalogDao.insertCategories(categories.map { CachedCategoryEntity(it.id, gson.toJson(it)) })
+                catalogDao.insertProducts(products.map { CachedProductEntity(it.id, gson.toJson(it)) })
+            }
+            categoriesCache = categories
+            productsCache = products
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     fun getCategories(): List<Category> {
-        return SampleData.categories
+        return categoriesCache
     }
 
     fun getCategoryById(id: String): Category? {
-        return SampleData.categories.find { it.id == id }
+        return categoriesCache.find { it.id == id }
     }
 
     fun getAllProducts(): List<Product> {
-        return SampleData.products.filter { product: Product ->
+        return productsCache.filter { product: Product ->
             product.vegetarian && bannedTerms.none { product.name.contains(it, ignoreCase = true) }
         }
     }
@@ -170,71 +229,114 @@ class GroceryRepository(private val database: AppDatabase) {
         return orderDao.getOrderByNumber(orderNumber)
     }
 
+    // Pulls the signed-in user's (or this guest's) orders from the backend into the local cache.
+    suspend fun refreshOrders(): Boolean {
+        return try {
+            val orders = api.getOrders().data.orEmpty().mapNotNull { it.toEntity() }
+            database.withTransaction {
+                orderDao.clearOrders()
+                orderDao.insertOrders(orders)
+            }
+            true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    // The backend recalculates totals and returns the real order; throws when it cannot be placed.
     suspend fun placeOrder(
         items: List<CartItem>,
         totals: CartTotals,
         address: Address,
         paymentMethod: String
     ): String {
-        val orderNumber = "TGH-" + (10000 + (Math.random() * 89999).toInt())
-        val itemsSummary = items.joinToString("; ") { "${it.quantity}x ${it.name} (${it.unit})" }
-
-        val orderEntity = OrderEntity(
-            orderNumber = orderNumber,
-            itemsSummary = itemsSummary,
-            itemsCount = items.sumOf { it.quantity },
-            subtotalINR = totals.subtotalINR,
-            discountINR = totals.productSavingsINR,
-            deliveryFeeINR = totals.deliveryFeeINR,
-            coldChainFeeINR = totals.coldChainFeeINR,
-            tipINR = totals.tipINR,
-            couponDiscountINR = totals.couponDiscountINR,
-            totalINR = totals.totalINR,
+        val request = CreateOrderRequest(
+            deliveryAddress = DeliveryAddressRequest(
+                name = address.name,
+                phone = address.phone,
+                formattedAddress = address.formatted,
+                city = address.city,
+                pincode = address.pincode
+            ),
             paymentMethod = paymentMethod,
-            paymentStatus = "Paid Online",
-            orderStatus = "out_for_delivery", // Starts actively on the route to showcase live map and Ramesh S.
-            estimatedDeliveryTime = "11 mins (4:45 PM)",
-            deliveryAddress = address.formatted,
-            courierName = "Ramesh S.",
-            courierRating = 4.9,
-            verificationPin = "8492",
-            createdAt = System.currentTimeMillis()
+            cartItems = items.map {
+                CartItemRequest(
+                    productId = it.productId,
+                    name = it.name,
+                    thumbnail = it.image,
+                    quantity = it.quantity,
+                    unit = it.unit,
+                    unitPriceINR = it.unitPriceINR,
+                    mrpINR = it.mrpINR
+                )
+            },
+            tipINR = totals.tipINR,
+            couponCode = totals.couponCode,
+            recycleBottles = totals.bottleReturnCreditINR > 0
         )
 
-        orderDao.insertOrder(orderEntity)
+        val created = try {
+            api.createOrder(request).data
+        } catch (e: HttpException) {
+            throw Exception(errorMessage(e))
+        }
+        val entity = created?.toEntity() ?: throw Exception("Order was not confirmed by the server")
+
+        orderDao.insertOrder(entity)
         clearCart()
-        return orderNumber
+        return entity.orderNumber
     }
 
     suspend fun updateOrderStatus(orderNumber: String, status: String) {
-        orderDao.updateOrderStatus(orderNumber, status)
+        try {
+            val updated = api.updateOrderStatus(orderNumber, UpdateStatusRequest(status)).data?.toEntity()
+            if (updated != null) {
+                orderDao.insertOrder(updated)
+            } else {
+                orderDao.updateOrderStatus(orderNumber, status)
+            }
+        } catch (e: HttpException) {
+            throw Exception(errorMessage(e))
+        }
     }
 
-    // Seed default sample order if no orders exist yet
-    suspend fun seedInitialOrderIfEmpty() {
-        val count = 0
-        // Insert a demo past completed order so Orders history is visually rich on first launch
-        val initialOrder = OrderEntity(
-            orderNumber = "TGH-78421",
-            itemsSummary = "1x Shimla Apples (500 g); 2x Farm Fresh Whole Cow Milk (1L); 1x Artisanal Sourdough (500 g)",
-            itemsCount = 4,
-            subtotalINR = 398,
-            discountINR = 55,
-            deliveryFeeINR = 0,
-            coldChainFeeINR = 4,
-            tipINR = 20,
-            couponDiscountINR = 50,
-            totalINR = 372,
-            paymentMethod = "UPI • Google Pay",
-            paymentStatus = "Paid",
-            orderStatus = "delivered",
-            estimatedDeliveryTime = "Delivered Yesterday, 5:12 PM",
-            deliveryAddress = SampleData.defaultAddress.formatted,
-            courierName = "Suresh M.",
-            courierRating = 4.95,
-            verificationPin = "5190",
-            createdAt = System.currentTimeMillis() - 86400000L
-        )
-        orderDao.insertOrder(initialOrder)
+    // Auth
+    suspend fun login(email: String, password: String): UserDto {
+        return saveSession { api.login(LoginRequest(email.trim(), password)) }
+    }
+
+    suspend fun register(name: String, email: String, phone: String, password: String): UserDto {
+        return saveSession { api.register(RegisterRequest(name.trim(), email.trim(), phone.trim(), password)) }
+    }
+
+    suspend fun logout() {
+        session.clear()
+        orderDao.clearOrders()
+    }
+
+    fun currentUser(): UserDto? = session.user
+
+    private suspend fun saveSession(call: suspend () -> ApiEnvelope<com.example.data.remote.AuthData>): UserDto {
+        val data = try {
+            call().data
+        } catch (e: HttpException) {
+            throw Exception(errorMessage(e))
+        }
+        val user = data?.user
+        val token = data?.token
+        if (user == null || token == null) throw Exception("Unexpected response from server")
+        session.save(token, user)
+        return user
+    }
+
+    private fun errorMessage(e: HttpException): String {
+        return try {
+            val body = e.response()?.errorBody()?.string()
+            gson.fromJson(body, ApiEnvelope::class.java)?.message ?: "Request failed (${e.code()})"
+        } catch (ex: Exception) {
+            "Request failed (${e.code()})"
+        }
     }
 }
