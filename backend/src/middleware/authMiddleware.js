@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../config/jwt');
 const ApiResponse = require('../utils/apiResponse');
 
 const protect = async (req, res, next) => {
@@ -13,7 +14,7 @@ const protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_greenly_jwt_key_2026');
+    const decoded = jwt.verify(token, getJwtSecret());
     req.user = decoded;
     next();
   } catch (err) {
@@ -29,7 +30,7 @@ const optionalAuth = (req, res, next) => {
 
   if (token) {
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_greenly_jwt_key_2026');
+      const decoded = jwt.verify(token, getJwtSecret());
       req.user = decoded;
     } catch (err) {
       // Continue without user

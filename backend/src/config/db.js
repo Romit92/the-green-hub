@@ -28,6 +28,13 @@ const connectDB = async () => {
       return null;
     }
 
+    // Outside local development, never fall back to a throwaway database.
+    if (process.env.NODE_ENV === 'production') {
+      console.error(`[Greenly DB] MongoDB connection failed: ${error.message}. Set a valid MONGO_URI.`);
+      process.exit(1);
+    }
+
+    console.warn('[Greenly DB] WARNING: using a temporary in-memory database. Data is lost on restart. Set MONGO_URI in backend/.env for persistent data.');
     console.log(`[Greenly DB] External MongoDB unavailable (${error.message}). Initializing MongoMemoryServer...`);
     try {
       const { MongoMemoryServer } = require('mongodb-memory-server');
