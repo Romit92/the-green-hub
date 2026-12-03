@@ -36,6 +36,33 @@ interface OrderDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrder(order: OrderEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertOrders(orders: List<OrderEntity>)
+
+    @Query("DELETE FROM orders")
+    suspend fun clearOrders()
+
     @Query("UPDATE orders SET orderStatus = :status WHERE orderNumber = :orderNumber")
     suspend fun updateOrderStatus(orderNumber: String, status: String)
+}
+
+@Dao
+interface CatalogDao {
+    @Query("SELECT * FROM cached_categories")
+    suspend fun getCategories(): List<CachedCategoryEntity>
+
+    @Query("SELECT * FROM cached_products")
+    suspend fun getProducts(): List<CachedProductEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCategories(items: List<CachedCategoryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProducts(items: List<CachedProductEntity>)
+
+    @Query("DELETE FROM cached_categories")
+    suspend fun clearCategories()
+
+    @Query("DELETE FROM cached_products")
+    suspend fun clearProducts()
 }

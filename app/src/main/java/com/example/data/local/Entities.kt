@@ -39,3 +39,18 @@ data class OrderEntity(
     val verificationPin: String,
     val createdAt: Long
 )
+
+// Cached catalog from the backend. The full model is stored as JSON so the offline cache never drifts from the API shape.
+@Entity(tableName = "cached_categories")
+data class CachedCategoryEntity(
+    @PrimaryKey
+    val id: String,
+    val json: String
+)
+
+@Entity(tableName = "cached_products")
+data class CachedProductEntity(
+    @PrimaryKey
+    val id: String,
+    val json: String
+)

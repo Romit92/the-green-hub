@@ -29,7 +29,12 @@ const createOrder = async (req, res, next) => {
       cart = userId ? await Cart.findOne({ user: userId }) : await Cart.findOne({ guestId });
     }
     if ((!cart || !cart.items || cart.items.length === 0) && req.body.cartItems && req.body.cartItems.length > 0) {
-      cart = { items: req.body.cartItems, recycleBottles: false, tipINR: 0, appliedCoupon: null };
+      cart = {
+        items: req.body.cartItems,
+        recycleBottles: req.body.recycleBottles === true,
+        tipINR: Math.max(0, Number(req.body.tipINR) || 0),
+        appliedCoupon: req.body.couponCode || null
+      };
     }
     if (!cart || !cart.items || cart.items.length === 0) {
       return ApiResponse.error(res, 'Cannot place order with an empty cart', 400);
@@ -79,8 +84,8 @@ const createOrder = async (req, res, next) => {
       orderStatus: ORDER_STATUSES.OUT_FOR_DELIVERY,
       estimatedDeliveryTime: '11 mins (4:45 PM)',
       deliveryAddress: {
-        name: deliveryAddress.name || 'Ananya Sharma',
-        phone: deliveryAddress.phone || '+91 98450 12345',
+        name: deliveryAddress.name || 'Guest',
+        phone: deliveryAddress.phone || 'N/A',
         formattedAddress: formattedAddr,
         city: deliveryAddress.city || 'Bengaluru',
         pincode: deliveryAddress.pincode || '560038'
