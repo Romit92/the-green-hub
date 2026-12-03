@@ -6,13 +6,19 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [CartItemEntity::class, OrderEntity::class],
-    version = 1,
+    entities = [
+        CartItemEntity::class,
+        OrderEntity::class,
+        CachedCategoryEntity::class,
+        CachedProductEntity::class
+    ],
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun cartDao(): CartDao
     abstract fun orderDao(): OrderDao
+    abstract fun catalogDao(): CatalogDao
 
     companion object {
         @Volatile
