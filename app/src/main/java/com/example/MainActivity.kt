@@ -20,6 +20,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ui.components.GreenlyBottomNav
+import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.CartScreen
 import com.example.ui.screens.CategoriesScreen
 import com.example.ui.screens.CategoryProductsScreen
@@ -195,7 +196,18 @@ fun GreenlyApp(viewModel: GroceryViewModel) {
             }
 
             composable("profile") {
-                ProfileScreen(viewModel = viewModel)
+                ProfileScreen(
+                    viewModel = viewModel,
+                    onSignInClick = { navController.navigate("auth") }
+                )
+            }
+
+            composable("auth") {
+                AuthScreen(
+                    viewModel = viewModel,
+                    onBackClick = { navController.popBackStack() },
+                    onSignedIn = { navController.popBackStack() }
+                )
             }
         }
     }
