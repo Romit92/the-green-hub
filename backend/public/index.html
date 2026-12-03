@@ -1027,8 +1027,15 @@
                 <span class="detail-quality-tag" id="detailQualityTag">100% Whole Wheat</span>
               </div>
               <div class="detail-img-container">
-                <img src="" id="detailProductImg" alt="Product Image" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+                <div class="detail-gallery" id="detailGallery" aria-roledescription="carousel" aria-label="Product photos">
+                  <div class="detail-gallery-track" id="detailGalleryTrack"></div>
+                  <button class="detail-gallery-nav prev" id="detailGalleryPrev" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button class="detail-gallery-nav next" id="detailGalleryNext" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+                  <span class="detail-gallery-counter" id="detailGalleryCounter">1 / 1</span>
+                  <div class="detail-gallery-dots" id="detailGalleryDots"></div>
+                </div>
               </div>
+              <div class="detail-gallery-thumbs" id="detailGalleryThumbs"></div>
               <div class="detail-speed-pill">
                 <i class="fa-solid fa-bolt"></i> Delivered in <strong>10-15 mins</strong> from Dark Store
               </div>
@@ -1261,7 +1268,8 @@
   </nav>
 
   <!-- JavaScript App Logic -->
-  <script src="app.js?v=9.0"></script>
+  <script src="galleries.js?v=1.0"></script>
+  <script src="app.js?v=9.1"></script>
 </body>
 
 </html>

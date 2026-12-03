@@ -39,11 +39,15 @@ const productSchema = new mongoose.Schema(
       type: String,
       default: ''
     },
-    images: [
-      {
-        type: String
+    // Photo gallery (3-7 photos recommended); thumbnail mirrors images[0]
+    images: {
+      type: [String],
+      default: [],
+      validate: {
+        validator: (arr) => arr.length <= 7,
+        message: 'A product can have at most 7 images'
       }
-    ],
+    },
     thumbnail: {
       type: String,
       required: true
@@ -135,6 +139,14 @@ const productSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Keep legacy single-image field working: thumbnail falls back to images[0]
+productSchema.pre('validate', function (next) {
+  if (!this.thumbnail && this.images && this.images.length > 0) {
+    this.thumbnail = this.images[0];
+  }
+  next();
+});
 
 // Pre-save validation: Calculate discount percentage
 productSchema.pre('save', function (next) {

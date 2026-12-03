@@ -645,7 +645,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const detailImageCard = document.getElementById('detailImageCard');
   const detailDiscountTag = document.getElementById('detailDiscountTag');
   const detailQualityTag = document.getElementById('detailQualityTag');
-  const detailProductImg = document.getElementById('detailProductImg');
+  const detailGallery = document.getElementById('detailGallery');
+  const detailGalleryTrack = document.getElementById('detailGalleryTrack');
+  const detailGalleryPrev = document.getElementById('detailGalleryPrev');
+  const detailGalleryNext = document.getElementById('detailGalleryNext');
+  const detailGalleryCounter = document.getElementById('detailGalleryCounter');
+  const detailGalleryDots = document.getElementById('detailGalleryDots');
+  const detailGalleryThumbs = document.getElementById('detailGalleryThumbs');
   const detailProductBrand = document.getElementById('detailProductBrand');
   const detailProductTitle = document.getElementById('detailProductTitle');
   const detailRatingValue = document.getElementById('detailRatingValue');
@@ -2058,6 +2064,110 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+
+  // ---- Product photo gallery (3-7 photos, swipeable carousel) ----
+  const GALLERY_FALLBACK_IMG = 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80';
+  let galleryIndex = 0;
+  let galleryCount = 0;
+
+  function getProductGallery(p, primarySrc) {
+    let list = [];
+    if (p && Array.isArray(p.images) && p.images.length > 0) list = p.images.slice();
+    else if (window.PRODUCT_GALLERIES && p && window.PRODUCT_GALLERIES[p.productId]) list = window.PRODUCT_GALLERIES[p.productId].slice();
+    // Keep the local hero photo (apples/tomatoes) first when it is not already in the list
+    if (primarySrc && !list.includes(primarySrc)) list.unshift(primarySrc);
+    if (list.length === 0 && p && p.thumbnail) list.push(p.thumbnail);
+    return list.filter(Boolean).slice(0, 7);
+  }
+
+  function goToGallerySlide(i, smooth = true) {
+    if (!detailGalleryTrack || galleryCount === 0) return;
+    galleryIndex = Math.max(0, Math.min(galleryCount - 1, i));
+    detailGalleryTrack.scrollTo({ left: galleryIndex * detailGalleryTrack.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    syncGalleryUI();
+  }
+
+  function syncGalleryUI() {
+    if (detailGalleryCounter) detailGalleryCounter.textContent = `${galleryIndex + 1} / ${galleryCount}`;
+    if (detailGalleryDots) {
+      detailGalleryDots.querySelectorAll('.detail-gallery-dot').forEach((d, i) => d.classList.toggle('active', i === galleryIndex));
+    }
+    if (detailGalleryThumbs) {
+      detailGalleryThumbs.querySelectorAll('.detail-gallery-thumb').forEach((t, i) => t.classList.toggle('active', i === galleryIndex));
+    }
+    if (detailGalleryPrev) detailGalleryPrev.style.display = galleryCount > 1 && galleryIndex > 0 ? '' : 'none';
+    if (detailGalleryNext) detailGalleryNext.style.display = galleryCount > 1 && galleryIndex < galleryCount - 1 ? '' : 'none';
+  }
+
+  function renderDetailGallery(p, primarySrc) {
+    if (!detailGalleryTrack) return;
+    const imgs = getProductGallery(p, primarySrc);
+    galleryCount = imgs.length || 1;
+    galleryIndex = 0;
+    const alt = (p.name || 'Product').replace(/"/g, '&quot;');
+    const safe = imgs.length ? imgs : [GALLERY_FALLBACK_IMG];
+    detailGalleryTrack.innerHTML = safe
+      .map((src, i) => `<div class="detail-gallery-slide"><img src="${src}" alt="${alt} photo ${i + 1}" ${i === 0 ? '' : 'loading="lazy"'} draggable="false" referrerpolicy="no-referrer"></div>`)
+      .join('');
+    detailGalleryTrack.querySelectorAll('img').forEach((img) => {
+      img.addEventListener('error', () => { img.src = GALLERY_FALLBACK_IMG; }, { once: true });
+    });
+    if (detailGalleryDots) {
+      detailGalleryDots.innerHTML = safe.map((_, i) => `<button type="button" class="detail-gallery-dot" aria-label="Photo ${i + 1}"></button>`).join('');
+      detailGalleryDots.querySelectorAll('.detail-gallery-dot').forEach((d, i) => d.addEventListener('click', () => goToGallerySlide(i)));
+      detailGalleryDots.style.display = safe.length > 1 ? '' : 'none';
+    }
+    if (detailGalleryThumbs) {
+      detailGalleryThumbs.innerHTML = safe
+        .map((src, i) => `<button type="button" class="detail-gallery-thumb" aria-label="Show photo ${i + 1}"><img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`)
+        .join('');
+      detailGalleryThumbs.querySelectorAll('.detail-gallery-thumb').forEach((t, i) => {
+        t.addEventListener('click', () => goToGallerySlide(i));
+        const timg = t.querySelector('img');
+        timg.addEventListener('error', () => { timg.src = GALLERY_FALLBACK_IMG; }, { once: true });
+      });
+      detailGalleryThumbs.style.display = safe.length > 1 ? '' : 'none';
+    }
+    if (detailGallery) detailGallery.classList.remove('zoomed');
+    detailGalleryTrack.scrollLeft = 0;
+    syncGalleryUI();
+  }
+
+  function setupGalleryEvents() {
+    if (!detailGalleryTrack || detailGalleryTrack.dataset.bound) return;
+    detailGalleryTrack.dataset.bound = '1';
+    let raf = null;
+    detailGalleryTrack.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const w = detailGalleryTrack.clientWidth || 1;
+        const i = Math.round(detailGalleryTrack.scrollLeft / w);
+        if (i !== galleryIndex && i >= 0 && i < galleryCount) { galleryIndex = i; syncGalleryUI(); }
+      });
+    }, { passive: true });
+    if (detailGalleryPrev) detailGalleryPrev.addEventListener('click', () => goToGallerySlide(galleryIndex - 1));
+    if (detailGalleryNext) detailGalleryNext.addEventListener('click', () => goToGallerySlide(galleryIndex + 1));
+    // Tap / double-click to zoom in and out
+    detailGalleryTrack.addEventListener('click', (e) => {
+      const slide = e.target.closest('.detail-gallery-slide');
+      if (!slide) return;
+      const img = slide.querySelector('img');
+      const zoomed = detailGallery.classList.toggle('zoomed');
+      if (img) {
+        const r = slide.getBoundingClientRect();
+        img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      }
+      if (!zoomed && img) img.style.transformOrigin = '50% 50%';
+    });
+    // Keyboard arrows while the modal is open
+    document.addEventListener('keydown', (e) => {
+      if (!productDetailModalOverlay || !productDetailModalOverlay.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') goToGallerySlide(galleryIndex - 1);
+      if (e.key === 'ArrowRight') goToGallerySlide(galleryIndex + 1);
+    });
+  }
+
   function openProductDetailModal(productId) {
     if (!productId || !productDetailModalOverlay) return;
 
@@ -2141,10 +2251,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ? 'images/tomatoes.jpg'
         : (p.thumbnail || (p.images && p.images[0]) || '');
 
-    if (detailProductImg) {
-      detailProductImg.src = imageSrc;
-      detailProductImg.alt = p.name || 'Product Image';
-    }
+    setupGalleryEvents();
+    renderDetailGallery(p, imageSrc);
 
     if (detailImageCard) {
       detailImageCard.style = getCardThemeStyle(p);
