@@ -57,9 +57,11 @@ import com.example.ui.viewmodel.GroceryViewModel
 @Composable
 fun ProfileScreen(
     viewModel: GroceryViewModel,
+    onSignInClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val address by viewModel.currentAddress.collectAsState()
+    val user by viewModel.currentUser.collectAsState()
 
     Box(modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -97,7 +99,7 @@ fun ProfileScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "AS",
+                                    text = address.name.split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1).uppercase() }.ifEmpty { "G" },
                                     fontWeight = FontWeight.Black,
                                     fontSize = 20.sp,
                                     color = GreenlyPrimary
@@ -123,12 +125,34 @@ fun ProfileScreen(
                                     color = MaterialTheme.colorScheme.outline
                                 )
                                 Text(
-                                    text = "ananya.sharma@greenly.in",
+                                    text = user?.email ?: "Sign in to sync your orders",
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.outline
                                 )
                             }
                         }
+                    }
+                }
+
+                // Sign in / sign out
+                item {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable {
+                                if (user == null) onSignInClick() else viewModel.logout()
+                            },
+                        color = Color(0xFFE8F5E9),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(
+                            text = if (user == null) "Sign in or create account" else "Sign out",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = GreenlyPrimary,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+                        )
                     }
                 }
 
