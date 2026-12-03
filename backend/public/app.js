@@ -709,6 +709,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.products = [...FALLBACK_PRODUCTS_CATALOG];
     updateThemeUI();
     renderCategoriesPills();
+    renderHomeCategoryGrid();
     applyFiltersAndRender();
     updateCartUI();
     setupEventListeners();
@@ -1043,7 +1044,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="order-date"><i class="fa-regular fa-clock"></i> ${orderDate}</span>
             </div>
             <span class="order-status-badge ${statusClass}">
-              <i class="fa-solid fa-circle-dot"></i> ${order.orderStatus || 'Out for Delivery'}
+              <i class="fa-solid fa-circle-dot"></i> ${String(order.orderStatus || 'Out for Delivery').replace(/_/g, ' ')}
             </span>
           </div>
 
@@ -1630,7 +1631,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `
                   : `
                   <button class="add-cart-btn squircle-add-btn" data-id="${p.productId}" aria-label="Add ${p.name} to cart" title="Add to basket">
-                    <i class="fa-solid fa-plus"></i>
+                    <span class="add-label">ADD</span><i class="fa-solid fa-plus"></i>
                   </button>
                 `
                 }
